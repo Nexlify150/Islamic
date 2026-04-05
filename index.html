@@ -4,1207 +4,760 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Islamic Healing — Find Peace Through Qur'an</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Cinzel:wght@400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
   :root {
     --gold: #c9a84c;
-    --gold-light: #e8c97a;
-    --gold-dim: #8a6e2f;
-    --green-dark: #0a1f0f;
-    --green-mid: #0d2b14;
-    --green-deep: #061209;
-    --green-accent: #1a4d2e;
-    --green-bright: #2d6a4f;
-    --black: #04080a;
-    --text-light: #f0e6c8;
-    --text-dim: #b8a87a;
-    --card-bg: rgba(10, 30, 15, 0.85);
-    --border-gold: rgba(201, 168, 76, 0.35);
+    --gold-light: #f0d080;
+    --gold-dim: #8a6f2e;
+    --green-dark: #0a1f0e;
+    --green-mid: #0f2d14;
+    --green-deep: #071509;
+    --green-accent: #1a4a22;
+    --black: #040a05;
+    --white: #f5f0e8;
+    --glass: rgba(10,31,14,0.72);
+    --card-bg: rgba(12,36,18,0.82);
   }
 
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Raleway', sans-serif;
+  html, body {
+    height: 100%;
+    font-family: 'Lato', sans-serif;
     background: var(--green-deep);
-    color: var(--text-light);
+    color: var(--white);
     overflow-x: hidden;
-    min-height: 100vh;
   }
 
-  /* ========== CANVAS BACKGROUND ========== */
-  #bg-canvas {
+  /* ── CANVAS ── */
+  #starCanvas {
     position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
+    inset: 0;
     z-index: 0;
     pointer-events: none;
   }
 
-  /* ========== NAVBAR ========== */
-  nav {
+  /* ── MOSQUE SVG BG ── */
+  .mosque-bg {
     position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 1000;
-    padding: 14px 40px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(4, 8, 10, 0.75);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border-gold);
-    transition: background 0.4s;
-  }
-
-  .nav-logo {
-    font-family: 'Cinzel Decorative', serif;
-    font-size: 1.15rem;
-    color: var(--gold);
-    letter-spacing: 2px;
-    text-shadow: 0 0 18px rgba(201,168,76,0.5);
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 28px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--text-dim);
-    text-decoration: none;
-    font-size: 0.82rem;
-    font-weight: 500;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    transition: color 0.3s;
-  }
-
-  .nav-links a:hover { color: var(--gold); }
-
-  /* ========== LANDING PAGE ========== */
-  #landing {
-    position: relative;
-    z-index: 1;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 20px;
-    overflow: hidden;
-  }
-
-  .mosque-silhouette {
-    position: absolute;
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 100%;
-    max-width: 1200px;
-    opacity: 0.18;
+    width: min(100vw, 600px);
+    opacity: 0.13;
+    z-index: 1;
     pointer-events: none;
   }
 
-  .landing-bismillah {
-    font-family: 'Amiri', serif;
-    font-size: clamp(1.6rem, 4vw, 2.8rem);
-    color: var(--gold);
-    letter-spacing: 4px;
-    margin-bottom: 18px;
-    text-shadow: 0 0 30px rgba(201,168,76,0.6);
-    animation: fadeSlideDown 1.2s ease forwards;
-    opacity: 0;
-  }
+  /* ── PAGE SYSTEM ── */
+  .page { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.7s ease, transform 0.7s ease; }
+  .page.hidden { opacity: 0; pointer-events: none; transform: scale(0.97); }
+  .page.visible { opacity: 1; pointer-events: all; transform: scale(1); }
 
-  .landing-title {
-    font-family: 'Cinzel Decorative', serif;
-    font-size: clamp(2rem, 6vw, 4.5rem);
-    color: var(--text-light);
-    line-height: 1.2;
-    margin-bottom: 16px;
-    animation: fadeSlideDown 1.4s ease forwards;
-    opacity: 0;
-    text-shadow: 0 4px 30px rgba(0,0,0,0.8);
-  }
+  /* ── ENTRY PAGE ── */
+  #entryPage { background: transparent; }
 
-  .landing-title span { color: var(--gold); }
-
-  .landing-sub {
-    font-size: clamp(1rem, 2.5vw, 1.3rem);
-    color: var(--text-dim);
-    font-weight: 300;
-    letter-spacing: 3px;
-    margin-bottom: 50px;
-    animation: fadeSlideDown 1.6s ease forwards;
-    opacity: 0;
-  }
-
-  .enter-btn {
+  .crescent-wrap {
     position: relative;
-    padding: 16px 52px;
-    background: transparent;
-    border: 1.5px solid var(--gold);
-    color: var(--gold);
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    cursor: pointer;
-    overflow: hidden;
-    transition: color 0.4s;
-    animation: fadeSlideDown 1.8s ease forwards;
-    opacity: 0;
-  }
-
-  .enter-btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--gold);
-    transform: translateX(-101%);
-    transition: transform 0.45s cubic-bezier(0.77,0,0.18,1);
-  }
-
-  .enter-btn:hover { color: var(--black); }
-  .enter-btn:hover::before { transform: translateX(0); }
-
-  .enter-btn span { position: relative; z-index: 1; }
-
-  .scroll-hint {
-    position: absolute;
-    bottom: 30px;
+    margin-bottom: 2rem;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 8px;
-    animation: fadeIn 2.5s ease forwards;
-    opacity: 0;
+    justify-content: center;
   }
 
-  .scroll-hint span {
-    font-size: 0.7rem;
-    letter-spacing: 3px;
-    color: var(--text-dim);
-    text-transform: uppercase;
+  .crescent-svg {
+    width: 90px;
+    height: 90px;
+    filter: drop-shadow(0 0 18px rgba(201,168,76,0.8));
+    animation: floatCrescent 4s ease-in-out infinite;
   }
 
-  .scroll-line {
-    width: 1px;
-    height: 50px;
-    background: linear-gradient(to bottom, var(--gold), transparent);
-    animation: scrollPulse 1.8s ease infinite;
+  @keyframes floatCrescent {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
   }
 
-  @keyframes scrollPulse {
-    0%, 100% { opacity: 0.3; transform: scaleY(1); }
-    50% { opacity: 1; transform: scaleY(1.1); }
+  .entry-content {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    max-width: 420px;
+    width: 100%;
   }
 
-  @keyframes fadeSlideDown {
-    from { opacity: 0; transform: translateY(-30px); }
+  .arabic-deco {
+    font-family: 'Scheherazade New', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    opacity: 0.85;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.2rem;
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes glowPulse {
+    0%,100% { text-shadow: 0 0 8px rgba(201,168,76,0.4); }
+    50% { text-shadow: 0 0 24px rgba(201,168,76,0.9), 0 0 40px rgba(201,168,76,0.4); }
+  }
+
+  .entry-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+    font-weight: 600;
+    color: var(--gold-light);
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+    text-shadow: 0 2px 20px rgba(201,168,76,0.5);
+    animation: fadeSlideUp 1s ease 0.2s both;
+  }
+
+  .entry-subtitle {
+    font-size: clamp(0.95rem, 4vw, 1.15rem);
+    font-weight: 300;
+    color: rgba(245,240,232,0.75);
+    letter-spacing: 0.08em;
+    margin-bottom: 2.5rem;
+    animation: fadeSlideUp 1s ease 0.4s both;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; } to { opacity: 1; }
-  }
-
-  /* ========== SECTION WRAPPER ========== */
-  .section {
-    position: relative;
-    z-index: 1;
-    padding: 80px 40px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .section-header {
-    text-align: center;
-    margin-bottom: 60px;
-  }
-
-  .section-label {
-    font-size: 0.72rem;
-    letter-spacing: 4px;
-    color: var(--gold-dim);
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    display: block;
-  }
-
-  .section-title {
-    font-family: 'Cinzel Decorative', serif;
-    font-size: clamp(1.5rem, 4vw, 2.6rem);
-    color: var(--text-light);
-    line-height: 1.3;
-  }
-
-  .section-title span { color: var(--gold); }
-
-  .gold-divider {
-    width: 80px;
-    height: 2px;
-    background: linear-gradient(to right, transparent, var(--gold), transparent);
-    margin: 20px auto 0;
-  }
-
-  /* ========== DAILY AYAH ========== */
-  #daily-ayah-section {
-    position: relative;
-    z-index: 1;
-    background: linear-gradient(to bottom, var(--green-deep), var(--green-mid));
-    padding: 70px 20px;
-    text-align: center;
-    border-top: 1px solid var(--border-gold);
-    border-bottom: 1px solid var(--border-gold);
-  }
-
-  .ayah-box {
-    max-width: 780px;
-    margin: 0 auto;
-    background: var(--card-bg);
-    border: 1px solid var(--border-gold);
-    border-radius: 4px;
-    padding: 46px 50px;
-    position: relative;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-  }
-
-  .ayah-box::before, .ayah-box::after {
-    content: '❧';
-    position: absolute;
-    color: var(--gold-dim);
-    font-size: 1.8rem;
-    opacity: 0.5;
-  }
-
-  .ayah-box::before { top: 14px; left: 20px; }
-  .ayah-box::after { bottom: 14px; right: 20px; transform: rotate(180deg); }
-
-  #daily-arabic {
-    font-family: 'Amiri', serif;
-    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
-    color: var(--gold-light);
-    direction: rtl;
-    line-height: 2;
-    margin-bottom: 22px;
-    text-shadow: 0 0 20px rgba(201,168,76,0.2);
-    transition: opacity 0.6s;
-  }
-
-  #daily-roman {
-    font-style: italic;
-    color: var(--text-dim);
-    font-size: 0.95rem;
-    margin-bottom: 14px;
-    line-height: 1.8;
-    transition: opacity 0.6s;
-  }
-
-  #daily-meaning {
-    color: var(--text-light);
+  .btn-enter {
+    display: inline-block;
+    padding: 0.9rem 2.4rem;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold), var(--gold-light), var(--gold));
+    background-size: 200% 200%;
+    animation: gradShift 3s ease infinite, fadeSlideUp 1s ease 0.6s both;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Cinzel', serif;
     font-size: 1rem;
-    font-weight: 300;
-    line-height: 1.7;
-    margin-bottom: 28px;
-    transition: opacity 0.6s;
-  }
-
-  #daily-ref {
-    color: var(--gold-dim);
-    font-size: 0.82rem;
-    letter-spacing: 2px;
-    transition: opacity 0.6s;
-  }
-
-  .gen-btn {
-    margin-top: 30px;
-    padding: 13px 40px;
-    background: transparent;
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.82rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--green-deep);
     cursor: pointer;
-    transition: all 0.35s;
+    letter-spacing: 0.12em;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.4), 0 0 0 0 rgba(201,168,76,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
   }
 
-  .gen-btn:hover {
-    background: var(--gold);
-    color: var(--black);
+  .btn-enter:hover, .btn-enter:active {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.6);
   }
 
-  /* ========== CARDS GRID ========== */
-  .category-title {
-    font-family: 'Cinzel Decorative', serif;
-    font-size: 1.1rem;
-    color: var(--gold);
-    letter-spacing: 2px;
-    margin: 60px 0 30px;
+  @keyframes gradShift {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .divider-ornament {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 0.8rem;
+    margin: 1.8rem auto 0;
+    width: 200px;
+    opacity: 0.5;
+  }
+  .divider-ornament span { flex: 1; height: 1px; background: var(--gold); }
+  .divider-ornament .star { font-size: 0.7rem; color: var(--gold); }
+
+  /* ── MAIN PAGE ── */
+  #mainPage {
+    background: transparent;
+    overflow-y: auto;
+    justify-content: flex-start;
+    padding-bottom: 3rem;
   }
 
-  .category-title::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(to right, var(--border-gold), transparent);
+  .main-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.2rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(4,10,5,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
   }
 
+  .header-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.85rem, 3.5vw, 1.1rem);
+    color: var(--gold);
+    letter-spacing: 0.06em;
+  }
+
+  .btn-home {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.1rem;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50px;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+  .btn-home:hover, .btn-home:active { background: rgba(201,168,76,0.25); transform: scale(1.04); }
+
+  .main-intro {
+    text-align: center;
+    padding: 1.8rem 1.5rem 1rem;
+    max-width: 420px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .main-intro h2 {
+    font-family: 'Scheherazade New', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+
+  .main-intro p {
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.65);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── CARDS GRID ── */
   .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 28px;
-    margin-bottom: 20px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 0.5rem 1rem 1rem;
+    max-width: 520px;
+    margin: 0 auto;
+    width: 100%;
   }
 
-  .card {
+  @media (min-width: 600px) {
+    .cards-grid { grid-template-columns: repeat(3, 1fr); max-width: 700px; }
+  }
+  @media (min-width: 900px) {
+    .cards-grid { grid-template-columns: repeat(4, 1fr); max-width: 960px; }
+  }
+
+  .problem-card {
     background: var(--card-bg);
-    border: 1px solid var(--border-gold);
-    border-radius: 3px;
-    padding: 34px 30px;
+    border: 1px solid rgba(201,168,76,0.22);
+    border-radius: 16px;
+    padding: 1.2rem 0.8rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    backdrop-filter: blur(10px);
+    animation: cardAppear 0.6s ease both;
     position: relative;
     overflow: hidden;
-    transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
   }
 
-  .card::before {
+  .problem-card::before {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.06), transparent);
     opacity: 0;
-    transition: opacity 0.35s;
+    transition: opacity 0.3s;
   }
 
-  .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(201,168,76,0.08);
+  .problem-card:hover::before, .problem-card:active::before { opacity: 1; }
+
+  .problem-card:hover, .problem-card:active {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 8px 28px rgba(201,168,76,0.25);
     border-color: rgba(201,168,76,0.55);
   }
 
-  .card:hover::before { opacity: 1; }
-
-  .card-icon {
-    font-size: 1.8rem;
-    margin-bottom: 14px;
-    display: block;
+  @keyframes cardAppear {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  .card-problem {
-    font-family: 'Cinzel Decorative', serif;
-    font-size: 1rem;
+  .card-icon { font-size: 2rem; margin-bottom: 0.6rem; display: block; }
+
+  .card-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.78rem, 3vw, 0.92rem);
     color: var(--gold-light);
-    margin-bottom: 20px;
-    letter-spacing: 1px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
   }
 
   .card-arabic {
-    font-family: 'Amiri', serif;
-    font-size: 1.45rem;
-    color: var(--gold);
-    direction: rtl;
-    line-height: 2;
-    margin-bottom: 16px;
-    padding: 14px;
-    background: rgba(201,168,76,0.05);
-    border-right: 2px solid var(--gold-dim);
-    text-shadow: 0 0 15px rgba(201,168,76,0.15);
+    font-family: 'Scheherazade New', serif;
+    font-size: 0.95rem;
+    color: rgba(201,168,76,0.7);
+    margin-top: 0.3rem;
   }
 
-  .card-roman {
-    font-style: italic;
-    color: var(--text-dim);
-    font-size: 0.85rem;
-    line-height: 1.8;
-    margin-bottom: 12px;
-  }
-
-  .card-meaning {
-    color: var(--text-light);
-    font-size: 0.9rem;
-    font-weight: 300;
-    line-height: 1.7;
-    margin-bottom: 14px;
-  }
-
-  .card-ref {
-    color: var(--gold-dim);
-    font-size: 0.75rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-  }
-
-  /* ========== TASBIH ========== */
-  #tasbih-section {
-    position: relative;
-    z-index: 1;
-    background: linear-gradient(to bottom, var(--green-mid), var(--green-deep));
-    padding: 80px 20px;
-    text-align: center;
-    border-top: 1px solid var(--border-gold);
-  }
-
-  .tasbih-inner {
-    max-width: 500px;
-    margin: 0 auto;
-  }
-
-  .tasbih-display {
-    font-family: 'Cinzel Decorative', serif;
-    font-size: 5rem;
-    color: var(--gold);
-    line-height: 1;
-    margin: 30px 0;
-    text-shadow: 0 0 40px rgba(201,168,76,0.4);
-    transition: transform 0.1s;
-  }
-
-  .tasbih-display.pulse {
-    transform: scale(1.06);
-  }
-
-  .tasbih-word {
-    font-family: 'Amiri', serif;
-    font-size: 2rem;
-    color: var(--text-dim);
-    margin-bottom: 30px;
-    letter-spacing: 3px;
-  }
-
-  .tasbih-btn {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, var(--green-accent), var(--green-dark));
-    border: 2px solid var(--gold-dim);
-    color: var(--gold);
-    font-family: 'Amiri', serif;
-    font-size: 1.4rem;
-    cursor: pointer;
-    box-shadow: 0 0 30px rgba(201,168,76,0.15), inset 0 0 20px rgba(0,0,0,0.4);
-    transition: all 0.2s;
-    position: relative;
-  }
-
-  .tasbih-btn:active {
-    transform: scale(0.94);
-    box-shadow: 0 0 20px rgba(201,168,76,0.3);
-  }
-
-  .tasbih-controls {
-    margin-top: 28px;
-    display: flex;
-    gap: 14px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .tasbih-controls button {
-    padding: 10px 26px;
-    background: transparent;
-    border: 1px solid var(--border-gold);
-    color: var(--text-dim);
-    font-family: 'Raleway', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: all 0.3s;
-  }
-
-  .tasbih-controls button:hover {
-    border-color: var(--gold);
-    color: var(--gold);
-  }
-
-  .tasbih-milestone {
-    margin-top: 16px;
-    font-size: 0.85rem;
-    color: var(--gold-dim);
-    letter-spacing: 1px;
-    min-height: 22px;
-  }
-
-  /* ========== FOOTER ========== */
-  footer {
-    position: relative;
-    z-index: 1;
-    background: var(--black);
-    border-top: 1px solid var(--border-gold);
-    padding: 50px 40px 30px;
-    text-align: center;
-  }
-
-  .footer-arabic {
-    font-family: 'Amiri', serif;
-    font-size: 1.6rem;
-    color: var(--gold);
-    margin-bottom: 10px;
-    text-shadow: 0 0 20px rgba(201,168,76,0.3);
-  }
-
-  .footer-tagline {
-    color: var(--text-dim);
-    font-size: 0.85rem;
-    letter-spacing: 2px;
-    margin-bottom: 28px;
-  }
-
-  .footer-divider {
-    width: 120px;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
-    margin: 0 auto 24px;
-  }
-
-  .footer-copy {
-    color: rgba(176,160,120,0.4);
-    font-size: 0.75rem;
-    letter-spacing: 1px;
-  }
-
-  /* ========== BACK TO TOP ========== */
-  #back-top {
+  /* ── MODAL ── */
+  .modal-overlay {
     position: fixed;
-    bottom: 36px;
-    right: 36px;
-    z-index: 999;
-    width: 46px;
-    height: 46px;
-    background: rgba(10,20,12,0.9);
-    border: 1px solid var(--gold-dim);
+    inset: 0;
+    z-index: 100;
+    background: rgba(4,10,5,0.88);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal-box {
+    background: linear-gradient(160deg, rgba(10,31,14,0.97), rgba(7,21,9,0.99));
+    border: 1px solid rgba(201,168,76,0.35);
+    border-bottom: none;
+    border-radius: 28px 28px 0 0;
+    padding: 1.8rem 1.4rem 2.4rem;
+    width: 100%;
+    max-width: 540px;
+    max-height: 88vh;
+    overflow-y: auto;
+    transform: translateY(40px);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    position: relative;
+  }
+
+  .modal-overlay.open .modal-box { transform: translateY(0); }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.35);
     color: var(--gold);
     font-size: 1.1rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: all 0.4s;
-    backdrop-filter: blur(10px);
+    transition: background 0.2s;
   }
+  .modal-close:hover { background: rgba(201,168,76,0.3); }
 
-  #back-top.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .modal-problem-icon { font-size: 2.4rem; text-align: center; margin-bottom: 0.4rem; }
 
-  #back-top:hover {
-    background: var(--gold);
-    color: var(--black);
-  }
-
-  /* ========== ANIMATIONS ========== */
-  .fade-in-up {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .fade-in-up.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ========== ORNAMENT ========== */
-  .ornament {
+  .modal-problem-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+    color: var(--gold-light);
     text-align: center;
-    color: var(--gold-dim);
-    font-size: 1.4rem;
-    letter-spacing: 10px;
-    margin: 8px 0;
-    opacity: 0.5;
+    margin-bottom: 1.4rem;
+    text-shadow: 0 0 20px rgba(201,168,76,0.4);
   }
 
-  /* ========== RESPONSIVE ========== */
-  @media (max-width: 768px) {
-    nav { padding: 14px 20px; }
-    .nav-links { gap: 16px; }
-    .nav-links a { font-size: 0.72rem; }
-    .section { padding: 60px 20px; }
-    .ayah-box { padding: 30px 22px; }
-    .cards-grid { grid-template-columns: 1fr; }
-    footer { padding: 40px 20px 24px; }
-    #back-top { bottom: 20px; right: 20px; }
+  .modal-section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .modal-ayah-arabic {
+    font-family: 'Scheherazade New', serif;
+    font-size: clamp(1.4rem, 6vw, 2rem);
+    color: var(--gold);
+    text-align: right;
+    direction: rtl;
+    line-height: 1.8;
+    padding: 1rem;
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 12px;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 0 12px rgba(201,168,76,0.25);
+  }
+
+  .modal-transliteration {
+    font-size: clamp(0.82rem, 3.5vw, 0.95rem);
+    color: rgba(245,240,232,0.6);
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+    padding: 0.8rem 1rem;
+    border-left: 2px solid rgba(201,168,76,0.3);
+  }
+
+  .modal-explanation {
+    font-size: clamp(0.88rem, 3.8vw, 1rem);
+    color: rgba(245,240,232,0.88);
+    line-height: 1.75;
+    background: rgba(26,74,34,0.22);
+    border-radius: 12px;
+    padding: 1rem;
+    border: 1px solid rgba(26,74,34,0.5);
+  }
+    .modal-ref {
+    font-size: 0.78rem;
+    color: var(--gold-dim);
+    text-align: center;
+    margin-top: 1rem;
+    letter-spacing: 0.06em;
+  }
+
+  .modal-handle {
+    width: 40px;
+    height: 4px;
+    background: rgba(201,168,76,0.3);
+    border-radius: 2px;
+    margin: 0 auto 1.4rem;
+  }
+
+  /* card stagger delays */
+  .problem-card:nth-child(1) { animation-delay: 0.05s; }
+  .problem-card:nth-child(2) { animation-delay: 0.1s; }
+  .problem-card:nth-child(3) { animation-delay: 0.15s; }
+  .problem-card:nth-child(4) { animation-delay: 0.2s; }
+  .problem-card:nth-child(5) { animation-delay: 0.25s; }
+  .problem-card:nth-child(6) { animation-delay: 0.3s; }
+  .problem-card:nth-child(7) { animation-delay: 0.35s; }
+  .problem-card:nth-child(8) { animation-delay: 0.4s; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--green-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+  /* floating dots */
+  .float-particle {
+    position: fixed;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.5), transparent);
+    pointer-events: none;
+    z-index: 1;
+    animation: particleFloat linear infinite;
+  }
+
+  @keyframes particleFloat {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
   }
 </style>
 </head>
 <body>
 
-<!-- Background Canvas -->
-<canvas id="bg-canvas"></canvas>
+<!-- Star Canvas -->
+<canvas id="starCanvas"></canvas>
 
-<!-- Navbar -->
-<nav id="navbar">
-  <div class="nav-logo">☪ Islamic Healing</div>
-  <ul class="nav-links">
-    <li><a href="#daily-ayah-section">Daily Ayah</a></li>
-    <li><a href="#problems">Solutions</a></li>
-    <li><a href="#tasbih-section">Tasbih</a></li>
-  </ul>
-</nav>
+<!-- Mosque Silhouette -->
+<svg class="mosque-bg" viewBox="0 0 800 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="320" y="80" width="160" height="240" fill="#c9a84c"/>
+  <ellipse cx="400" cy="80" rx="80" ry="80" fill="#c9a84c"/>
+  <ellipse cx="400" cy="80" rx="60" ry="60" fill="#0a1f0e"/>
+  <rect x="370" y="20" width="8" height="70" fill="#c9a84c"/>
+  <polygon points="374,10 378,22 370,22" fill="#c9a84c"/>
+  <rect x="140" y="140" width="80" height="180" fill="#c9a84c"/>
+  <ellipse cx="180" cy="140" rx="40" ry="40" fill="#c9a84c"/>
+  <ellipse cx="180" cy="140" rx="30" ry="30" fill="#0a1f0e"/>
+  <rect x="172" y="105" width="5" height="44" fill="#c9a84c"/>
+  <rect x="580" y="140" width="80" height="180" fill="#c9a84c"/>
+  <ellipse cx="620" cy="140" rx="40" ry="40" fill="#c9a84c"/>
+  <ellipse cx="620" cy="140" rx="30" ry="30" fill="#0a1f0e"/>
+  <rect x="612" y="105" width="5" height="44" fill="#c9a84c"/>
+  <rect x="0" y="300" width="800" height="20" fill="#c9a84c"/>
+  <rect x="160" y="270" width="20" height="30" fill="#0a1f0e"/>
+  <rect x="200" y="270" width="20" height="30" fill="#0a1f0e"/>
+  <rect x="360" y="200" width="25" height="40" fill="#0a1f0e" rx="12"/>
+  <rect x="415" y="200" width="25" height="40" fill="#0a1f0e" rx="12"/>
+  <rect x="580" y="270" width="20" height="30" fill="#0a1f0e"/>
+  <rect x="620" y="270" width="20" height="30" fill="#0a1f0e"/>
+</svg>
 
-<!-- Landing Page -->
-<section id="landing">
-  <svg class="mosque-silhouette" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg" fill="var(--gold)">
-    <!-- Main Dome -->
-    <ellipse cx="600" cy="200" rx="120" ry="130"/>
-    <rect x="480" y="200" width="240" height="200"/>
-    <!-- Left minaret -->
-    <rect x="360" y="100" width="36" height="300"/>
-    <ellipse cx="378" cy="100" rx="18" ry="30"/>
-    <polygon points="378,60 360,100 396,100"/>
-    <!-- Right minaret -->
-    <rect x="804" y="100" width="36" height="300"/>
-    <ellipse cx="822" cy="100" rx="18" ry="30"/>
-    <polygon points="822,60 804,100 840,100"/>
-    <!-- Side domes -->
-    <ellipse cx="420" cy="270" rx="60" ry="65"/>
-    <rect x="360" y="270" width="120" height="130"/>
-    <ellipse cx="780" cy="270" rx="60" ry="65"/>
-    <rect x="720" y="270" width="120" height="130"/>
-    <!-- Ground -->
-    <rect x="0" y="395" width="1200" height="10"/>
-    <!-- Crescent on main dome -->
-    <path d="M600,90 A30,30 0 1 1 620,90 A20,20 0 1 0 600,90" fill="var(--gold)"/>
-    <polygon points="624,78 630,70 620,72"/>
-  </svg>
+<!-- Floating Particles Container -->
+<div id="particlesContainer"></div>
 
-  <p class="landing-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-  <h1 class="landing-title">Welcome to<br><span>Islamic Healing</span></h1>
-  <p class="landing-sub">Find Peace Through Qur'an</p>
-  <button class="enter-btn" onclick="document.getElementById('daily-ayah-section').scrollIntoView({behavior:'smooth'})">
-    <span>Enter &nbsp;&#10230;</span>
-  </button>
-
-  <div class="scroll-hint">
-    <span>Scroll</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
-
-<!-- Daily Ayah Section -->
-<div id="daily-ayah-section">
-  <div style="max-width:780px; margin:0 auto; text-align:center; padding-bottom:30px;">
-    <span class="section-label">Receive Guidance</span>
-    <h2 class="section-title" style="font-family:'Cinzel Decorative',serif;font-size:clamp(1.4rem,3vw,2.2rem);">Daily <span>Ayah</span></h2>
-    <div class="gold-divider"></div>
-  </div>
-  <div class="ayah-box">
-    <div id="daily-arabic"></div>
-    <div id="daily-roman"></div>
-    <div id="daily-meaning"></div>
-    <div id="daily-ref"></div>
-    <button class="gen-btn" onclick="generateDailyAyah()">✦ New Ayah ✦</button>
-  </div>
-</div>
-
-<!-- Main Problems Section -->
-<section class="section" id="problems">
-  <div class="section-header fade-in-up">
-    <span class="section-label">Qur'anic Solutions</span>
-    <h2 class="section-title">Human Problems &<br><span>Qur'anic Answers</span></h2>
-    <div class="gold-divider"></div>
-    <p style="margin-top:20px;color:var(--text-dim);font-weight:300;font-size:0.95rem;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.8;">The Holy Qur'an is a complete guide — addressing every pain, trial, and struggle of the human heart.</p>
-  </div>
-
-  <!-- Mental Problems -->
-  <div class="category-title fade-in-up">🧠 Mental Problems</div>
-  <div class="cards-grid">
-
-    <div class="card fade-in-up">
-      <span class="card-icon">😔</span>
-      <div class="card-problem">Depression</div>
-      <div class="card-arabic">وَلَا تَيْأَسُوا مِن رَّوْحِ اللَّهِ ۖ إِنَّهُ لَا يَيْأَسُ مِن رَّوْحِ اللَّهِ إِلَّا الْقَوْمُ الْكَافِرُونَ</div>
-      <div class="card-roman">Wa lā tay'asū mir-rawḥillāh, innahū lā yay'asu mir-rawḥillāhi illal-qawmul-kāfirūn</div>
-      <div class="card-meaning">Do not despair of the mercy of Allah. Indeed, none despairs of Allah's mercy except the disbelieving people.</div>
-      <div class="card-ref">Surah Yusuf 12:87</div>
+<!-- ═══════════════════════════════ ENTRY PAGE ═══════════════════════════════ -->
+<div id="entryPage" class="page visible">
+  <div class="entry-content">
+    <div class="crescent-wrap">
+      <svg class="crescent-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="cg" cx="40%" cy="40%">
+            <stop offset="0%" stop-color="#f0d080"/>
+            <stop offset="100%" stop-color="#8a6f2e"/>
+          </radialGradient>
+        </defs>
+        <path d="M50,10 A40,40 0 1,1 10,50 A28,28 0 1,0 50,10 Z" fill="url(#cg)"/>
+        <circle cx="68" cy="22" r="3.5" fill="#f0d080" opacity="0.9"/>
+        <circle cx="82" cy="14" r="2" fill="#f0d080" opacity="0.7"/>
+        <circle cx="75" cy="35" r="1.5" fill="#f0d080" opacity="0.6"/>
+      </svg>
     </div>
 
-    <div class="card fade-in-up">
-      <span class="card-icon">😰</span>
-      <div class="card-problem">Anxiety</div>
-      <div class="card-arabic">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
-      <div class="card-roman">Alā bidhikrillāhi taṭma'innul-qulūb</div>
-      <div class="card-meaning">Verily, in the remembrance of Allah do hearts find rest and peace.</div>
-      <div class="card-ref">Surah Ar-Ra'd 13:28</div>
-    </div>
+    <div class="arabic-deco">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 
-    <div class="card fade-in-up">
-      <span class="card-icon">🌀</span>
-      <div class="card-problem">Overthinking</div>
-      <div class="card-arabic">وَعَلَى اللَّهِ فَتَوَكَّلُوا إِن كُنتُم مُّؤْمِنِينَ</div>
-      <div class="card-roman">Wa 'alallāhi fatawakkalū in kuntum mu'minīn</div>
-      <div class="card-meaning">And put your trust in Allah if you are truly believers.</div>
-      <div class="card-ref">Surah Al-Ma'idah 5:23</div>
-    </div>
+    <h1 class="entry-title">Welcome to<br>Islamic Healing</h1>
+    <p class="entry-subtitle">Find Peace Through Qur'an</p>
 
-    <div class="card fade-in-up">
-      <span class="card-icon">😤</span>
-      <div class="card-problem">Stress</div>
-      <div class="card-arabic">فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
-      <div class="card-roman">Fa-inna ma'al-'usri yusrā, inna ma'al-'usri yusrā</div>
-      <div class="card-meaning">For indeed, with hardship will be ease. Indeed, with hardship will be ease.</div>
-      <div class="card-ref">Surah Ash-Sharh 94:5-6</div>
-    </div>
+    <button class="btn-enter" onclick="goToMain()">✦ Enter Website ✦</button>
 
-    <div class="card fade-in-up">
-      <span class="card-icon">🥺</span>
-      <div class="card-problem">Loneliness</div>
-       <div class="card-arabic">وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ ۚ وَاللَّهُ بِمَا تَعْمَلُونَ بَصِيرٌ</div>
-      <div class="card-roman">Wa huwa ma'akum aynamā kuntum, wallāhu bimā ta'malūna baṣīr</div>
-      <div class="card-meaning">He is with you wherever you may be, and Allah sees all that you do.</div>
-      <div class="card-ref">Surah Al-Hadid 57:4</div>
-    </div>
-
-  </div>
-
-  <!-- Relationship Problems -->
-  <div class="category-title fade-in-up">💔 Relationship Problems</div>
-  <div class="cards-grid">
-
-    <div class="card fade-in-up">
-      <span class="card-icon">💔</span>
-      <div class="card-problem">Heartbreak</div>
-      <div class="card-arabic">عَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ ۖ وَعَسَىٰ أَن تُحِبُّوا شَيْئًا وَهُوَ شَرٌّ لَّكُمْ</div>
-      <div class="card-roman">Asā an takrahū shay'an wa huwa khayrun lakum, wa asā an tuḥibbū shay'an wa huwa sharrun lakum</div>
-      <div class="card-meaning">Perhaps you dislike something which is good for you, and perhaps you love something which is bad for you.</div>
-      <div class="card-ref">Surah Al-Baqarah 2:216</div>
-    </div>
-
-    <div class="card fade-in-up">
-      <span class="card-icon">🤝</span>
-      <div class="card-problem">Trust Issues</div>
-      <div class="card-arabic">وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ</div>
-      <div class="card-roman">Wa man yatawakkal 'alallāhi fahuwa ḥasbuh, innallāha bālighu amrih</div>
-      <div class="card-meaning">Whoever relies upon Allah — then He is sufficient for him. Indeed, Allah will accomplish His purpose.</div>
-      <div class="card-ref">Surah At-Talaq 65:3</div>
-    </div>
-
-  </div>
-
-  <!-- Study Problems -->
-  <div class="category-title fade-in-up">📚 Study Problems</div>
-  <div class="cards-grid">
-
-    <div class="card fade-in-up">
-      <span class="card-icon">🧐</span>
-      <div class="card-problem">Lack of Focus</div>
-      <div class="card-arabic">وَقُل رَّبِّ زِدْنِي عِلْمًا</div>
-      <div class="card-roman">Wa qur Rabbi zidnī 'ilmā</div>
-      <div class="card-meaning">And say: My Lord, increase me in knowledge.</div>
-      <div class="card-ref">Surah Ta-Ha 20:114</div>
-    </div>
-
-    <div class="card fade-in-up">
-      <span class="card-icon">😞</span>
-      <div class="card-problem">Fear of Failure</div>
-      <div class="card-arabic">وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ</div>
-      <div class="card-roman">Wa lā tahinū wa lā taḥzanū wa antumul-a'lawna in kuntum mu'minīn</div>
-      <div class="card-meaning">Do not weaken, do not grieve — you will be superior if you are true believers.</div>
-      <div class="card-ref">Surah Aal-Imran 3:139</div>
-    </div>
-
-  </div>
-
-  <!-- Financial Problems -->
-  <div class="category-title fade-in-up">💰 Financial Problems</div>
-  <div class="cards-grid">
-
-    <div class="card fade-in-up">
-      <span class="card-icon">🌿</span>
-      <div class="card-problem">Rizq / Provision</div>
-      <div class="card-arabic">وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۞ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ</div>
-      <div class="card-roman">Wa man yattaqillāha yaj'al lahū makhraja, wa yarzuqhu min ḥaythu lā yaḥtasib</div>
-      <div class="card-meaning">Whoever fears Allah — He will make a way out for him, and provide for him from where he does not expect.</div>
-      <div class="card-ref">Surah At-Talaq 65:2-3</div>
-    </div>
-
-    <div class="card fade-in-up">
-      <span class="card-icon">🤲</span>
-      <div class="card-problem">Poverty & Hardship</div>
-      <div class="card-arabic">وَإِن تَعُدُّوا نِعْمَةَ اللَّهِ لَا تُحْصُوهَا ۗ إِنَّ اللَّهَ لَغَفُورٌ رَّحِيمٌ</div>
-      <div class="card-roman">Wa in ta'uddū ni'matallāhi lā tuḥṣūhā, innallāha laghafūrun raḥīm</div>
-      <div class="card-meaning">If you were to count the blessings of Allah, you could never enumerate them. Truly Allah is Forgiving, Merciful.</div>
-      <div class="card-ref">Surah An-Nahl 16:18</div>
-    </div>
-
-  </div>
-
-  <!-- Social Problems -->
-  <div class="category-title fade-in-up">👥 Social Problems</div>
-  <div class="cards-grid">
-
-    <div class="card fade-in-up">
-      <span class="card-icon">😨</span>
-      <div class="card-problem">Fear of People</div>
-      <div class="card-arabic">فَلَا تَخَافُوهُمْ وَخَافُونِ إِن كُنتُم مُّؤْمِنِينَ</div>
-      <div class="card-roman">Falā takhāfūhum wa khāfūni in kuntum mu'minīn</div>
-      <div class="card-meaning">So do not fear them, but fear Me, if you are true believers.</div>
-      <div class="card-ref">Surah Aal-Imran 3:175</div>
-    </div>
-
-    <div class="card fade-in-up">
-      <span class="card-icon">😒</span>
-      <div class="card-problem">Jealousy & Envy</div>
-      <div class="card-arabic">وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ</div>
-      <div class="card-roman">Wa min sharri ḥāsidin idhā ḥasad</div>
-      <div class="card-meaning">And from the evil of an envier when he envies — seek refuge in Allah from all such evil.</div>
-      <div class="card-ref">Surah Al-Falaq 113:5</div>
-    </div>
-
-    <div class="card fade-in-up">
-      <span class="card-icon">🕊️</span>
-      <div class="card-problem">Anger & Conflict</div>
-      <div class="card-arabic">وَالْكَاظِمِينَ الْغَيْظَ وَالْعَافِينَ عَنِ النَّاسِ ۗ وَاللَّهُ يُحِبُّ الْمُحْسِنِينَ</div>
-      <div class="card-roman">Wal-kāẓimīnal-ghayẓa wal-'āfīna 'anin-nās, wallāhu yuḥibbul-muḥsinīn</div>
-      <div class="card-meaning">Those who restrain their anger and pardon people — and Allah loves the doers of good.</div>
-      <div class="card-ref">Surah Aal-Imran 3:134</div>
-    </div>
-
-  </div>
-
-  <div class="ornament fade-in-up" style="margin-top:60px;">✦ ✦ ✦</div>
-
-</section>
-
-<!-- Tasbih Section -->
-<div id="tasbih-section">
-  <div style="max-width:500px;margin:0 auto;text-align:center;">
-    <span class="section-label">Dhikr Counter</span>
-    <h2 class="section-title" style="font-family:'Cinzel Decorative',serif;font-size:clamp(1.3rem,3vw,2rem);">Digital <span>Tasbih</span></h2>
-    <div class="gold-divider"></div>
-  </div>
-  <div class="tasbih-inner">
-    <div class="tasbih-word" id="tasbih-word">سُبْحَانَ اللَّه</div>
-    <div class="tasbih-display" id="tasbih-count">0</div>
-    <button class="tasbih-btn" onclick="incrementTasbih()" id="tasbih-btn">
-      ذِكر
-    </button>
-    <div class="tasbih-milestone" id="tasbih-milestone"></div>
-    <div class="tasbih-controls">
-      <button onclick="changeDhikr('subhan')">سُبْحَانَ اللَّه</button>
-      <button onclick="changeDhikr('alhamd')">الْحَمْدُ لِلَّه</button>
-      <button onclick="changeDhikr('allahu')">اللَّهُ أَكْبَر</button>
-      <button onclick="resetTasbih()">↺ Reset</button>
+    <div class="divider-ornament">
+      <span></span>
+      <span class="star">✦</span>
+      <span class="star">☪</span>
+      <span class="star">✦</span>
+      <span></span>
     </div>
   </div>
 </div>
 
-<!-- Footer -->
-<footer>
-  <div class="footer-arabic">اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ</div>
-  <div class="footer-tagline">"Allah is the Light of the Heavens and the Earth" — 24:35</div>
-  <div class="footer-divider"></div>
-  <p class="footer-copy">Islamic Healing · Find Peace Through Qur'an · May Allah guide us all · آمِين</p>
-</footer>
+<!-- ═══════════════════════════════ MAIN PAGE ════════════════════════════════ -->
+<div id="mainPage" class="page hidden">
 
-<!-- Back to Top -->
-<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top">↑</button>
+  <div class="main-header">
+    <div class="header-title">☪ Islamic Healing</div>
+    <button class="btn-home" onclick="goToEntry()">🏠 Home</button>
+  </div>
+
+  <div class="main-intro">
+    <h2>اَللّٰهُ نُوْرُ</h2>
+    <p>Tap on your struggle — let the Qur'an speak to your heart</p>
+  </div>
+
+  <div class="cards-grid" id="cardsGrid"></div>
+</div>
+
+<!-- ═══════════════════════════════ MODAL ═══════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-problem-icon" id="mIcon"></div>
+    <div class="modal-problem-title" id="mTitle"></div>
+    <div class="modal-section-label">Qur'anic Ayah</div>
+    <div class="modal-ayah-arabic" id="mArabic"></div>
+    <div class="modal-section-label">Transliteration</div>
+    <div class="modal-transliteration" id="mTranslit"></div>
+    <div class="modal-section-label">Reflection & Healing</div>
+    <div class="modal-explanation" id="mExplain"></div>
+    <div class="modal-ref" id="mRef"></div>
+  </div>
+</div>
 
 <script>
-// ========== CANVAS STARFIELD & MOON ==========
-(function() {
-  const canvas = document.getElementById('bg-canvas');
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const PROBLEMS = [
+  {
+    id: 'depression',
+    icon: '🌑',
+    title: 'Depression',
+    arabic: 'الاكتئاب',
+    ayah: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',
+    translit: 'Alaa bi-dhikri-Allahi tatma\'innu al-quloob',
+    explanation: 'When the darkness feels endless and your soul is heavy with a weight you cannot name — know this: Allah is not distant. He is closer to you than your jugular vein. This ayah is a divine promise, not just a comfort. It tells us that hearts were designed to find rest ONLY in the remembrance of Allah. Not in people, not in wealth, not in success — only in Him. Start with a single Subhanallah. Then another. Let your tongue move even when your heart feels numb. Slowly, drop by drop, that darkness will crack open. You are not alone. You are deeply, unconditionally loved by the One who created you.',
+    ref: 'Surah Ar-Ra\'d (13:28)'
+  },
+  {
+    id: 'anxiety',
+    icon: '🌊',
+    title: 'Anxiety',
+    arabic: 'القلق',
+    ayah: 'وَلَا تَحْزَنْ عَلَيْهِمْ وَلَا تَكُ فِي ضَيْقٍ مِّمَّا يَمْكُرُونَ',
+    translit: 'Wa laa tahzan \'alayhim wa laa taku fi dayqin mimmaa yamkuroon',
+    explanation: 'Anxiety whispers: "What if everything goes wrong?" But Allah whispers back: "I am Al-Wakeel — the ultimate Trustee. Hand it all to Me." The Qur\'an repeatedly tells us: do not grieve, do not be in distress. This isn\'t toxic positivity — this is the Creator of all realities telling you that He has accounted for every outcome. Your worry cannot change what is written, but your trust in Allah can change how you experience it. Breathe. Make wudu. Pray two raka\'at. Surrender what you cannot control to the One who controls everything. That is not weakness — that is wisdom.',
+    ref: 'Surah An-Naml (27:70)'
+  },
+  {
+    id: 'overthinking',
+    icon: '🌀',
+    title: 'Overthinking',
+    arabic: 'التفكير الزائد',
+    ayah: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',
+    translit: 'Hasbunallahu wa ni\'mal-wakeel',
+    explanation: 'Your mind is running in circles — what if, why not, what next, what happened... The spiral feels inescapable. But this short, powerful phrase — spoken by Ibrahim (AS) when he was thrown into fire, and by the Prophet ﷺ when facing armies alone — is a master key. "Allah is enough for us, and He is the best Disposer of affairs." When you repeat this, you are not just reciting words. You are training your soul to release control. You are acknowledging that your limited mind cannot compute the infinite wisdom of Allah\'s plan. Let go. Say it slowly. Hasbunallahu wa ni\'mal-wakeel. And breathe.',
+    ref: 'Surah Aal-E-Imran (3:173)'
+  },
+  {
+    id: 'stress',
+    icon: '⚡',
+    title: 'Stress',
+    arabic: 'الإجهاد',
+    ayah: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا',
+    translit: 'Fa-inna ma\'al \'usri yusraa. Inna ma\'al \'usri yusraa.',
+    explanation: 'Allah repeated this twice — back to back — in the same surah. Scholars say: there is ONE hardship (al-\'usr — with "al" meaning it is a specific, singular hardship), but TWO easings (yusran — indefinite, meaning many forms of ease). So mathematically, in Allah\'s divine equation, ease always outnumbers difficulty. The hardship you are drowning in right now — it already carries its relief inside it. You are not waiting for ease. You are INSIDE it, you just haven\'t seen it yet. This stress is temporary. This pressure will crack open into something beautiful. Hold on.',
+    ref: 'Surah Ash-Sharh (94:5-6)'
+  },
+  {
+    id: 'loneliness',
+    icon: '🌙',
+    title: 'Loneliness',
+    arabic: 'الوحدة',
+    ayah: 'وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ',
+    translit: 'Wa huwa ma\'akum aynamaa kuntum',
+    explanation: 'You can be surrounded by a hundred people and still feel profoundly alone. Loneliness is a wound in the soul that human company cannot always heal. But Allah says: "And He is WITH you wherever you are." Not watching from a distance. Not indifferent. WITH you — in the same room, in that silent car, on that sleepless night, in that hospital waiting room, in that empty house. The Arabic "ma\'akum" means an intimate, constant companionship. You have never — not once — been truly alone. When you talk to Allah in dua, you are not talking to the sky. You are talking to Someone who hears every whisper of your heart.',
+    ref: 'Surah Al-Hadid (57:4)'
+  },
+  {
+    id: 'heartbreak',
+    icon: '💔',
+    title: 'Heartbreak',
+    arabic: 'انكسار القلب',
+    ayah: 'عَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ',
+    translit: 'Asaa an takrahoo shay\'an wa huwa khayrun lakum',
+    explanation: 'Your heart is shattered. Someone left, something was lost, a dream collapsed. The pain is real — Islam never asks you to pretend it isn\'t. But Allah, with infinite gentleness, says: it may be that you HATE something when it is actually GOOD for you. Not good in the shallow sense — but good in the eternal, big-picture sense that only Allah can see. That person who left? That door that closed? Allah is the best planner. He removed it because He is preparing something you cannot yet imagine. Every heartbreak in this dunya that drives you closer to Allah is not a loss — it is the greatest gift.',
+    ref: 'Surah Al-Baqarah (2:216)'
+  },
+  {
+    id: 'fear',
+    icon: '🕯️',
+    title: 'Fear',
+    arabic: 'الخوف',
+    ayah: 'لَا تَخَافُوا وَلَا تَحْزَنُوا وَأَبْشِرُوا بِالْجَنَّةِ الَّتِي كُنتُمْ تُوعَدُونَ',
+    translit: 'Laa takhaafu wa laa tahzanoo wa absheroo bil-jannati-llatee kuntum too\'adoon',
+    explanation: 'Fear can paralyze you. Fear of failure, fear of the unknown, fear of what people think, fear of death. But Allah sends His angels to the believers saying: "Do not fear, and do not grieve — rejoice in the glad tidings of Paradise that you were promised." In Islamic spirituality, true freedom begins when your fear of Allah surpasses your fear of everything else. Because if you fear the One who controls all things, you need fear nothing else. The fear of Allah is not a scared trembling — it is a loving awe that colibrates your heart. With Allah on your side, what can the world do to you?',
+    ref: 'Surah Fussilat (41:30)'
+  },
+  {
+    id: 'jealousy',
+    icon: '🌿',
+    title: 'Jealousy',
+    arabic: 'الغيرة والحسد',
+    ayah: 'وَلَا تَتَمَنَّوْا مَا فَضَّلَ اللَّهُ بِهِ بَعْضَكُمْ عَلَىٰ بَعْضٍ',
+    translit: 'Wa laa tatamannaw maa faddala-Allahu bihi ba\'dakum \'alaa ba\'din',
+    explanation: 'Jealousy — the secret pain of watching others receive what you desperately want. It is one of the most dangerous soul diseases because it burns the one who carries it. Allah directly addresses this: do not wish for what He has given others over you. Because here is the truth: Allah gave THEM their portion and He gave YOU yours. His provision is not a competition. He is Al-Razzaq — the Provider — and His treasures are infinite. What He gave someone else did not diminish what He has for you. Your rizq is written. Your moment is coming. Instead of coveting, say Masha\'Allah, make dua for them — and watch your own heart heal.',
+    ref: 'Surah An-Nisa (4:32)'
+  }
+];
+
+// ── NAV ───────────────────────────────────────────────────────────────────────
+function goToMain() {
+  document.getElementById('entryPage').classList.replace('visible','hidden');
+  document.getElementById('mainPage').classList.replace('hidden','visible');
+  document.getElementById('mainPage').scrollTop = 0;
+}
+
+function goToEntry() {
+  document.getElementById('mainPage').classList.replace('visible','hidden');
+  document.getElementById('entryPage').classList.replace('hidden','visible');
+}
+
+// ── RENDER CARDS ──────────────────────────────────────────────────────────────
+function renderCards() {
+  const grid = document.getElementById('cardsGrid');
+  grid.innerHTML = '';
+  PROBLEMS.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'problem-card';
+    card.innerHTML = `
+      <span class="card-icon">${p.icon}</span>
+      <div class="card-title">${p.title}</div>
+      <div class="card-arabic">${p.arabic}</div>
+    `;
+    card.addEventListener('click', () => openModal(p));
+    grid.appendChild(card);
+  });
+}
+
+// ── MODAL ─────────────────────────────────────────────────────────────────────
+function openModal(p) {
+  document.getElementById('mIcon').textContent = p.icon;
+  document.getElementById('mTitle').textContent = p.title;
+  document.getElementById('mArabic').textContent = p.ayah;
+  document.getElementById('mTranslit').textContent = p.translit;
+  document.getElementById('mExplain').textContent = p.explanation;
+  document.getElementById('mRef').textContent = '— ' + p.ref;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+// ── STAR CANVAS ───────────────────────────────────────────────────────────────
+(function initStars() {
+  const canvas = document.getElementById('starCanvas');
   const ctx = canvas.getContext('2d');
-  let W, H, stars = [], shootingStars = [];
+  let stars = [];
+  let W, H;
 
   function resize() {
     W = canvas.width = window.innerWidth;
     H = canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  // Create stars
-  for (let i = 0; i < 220; i++) {
-    stars.push({
-      x: Math.random(),
-      y: Math.random(),
-      r: Math.random() * 1.4 + 0.2,
-      twinkle: Math.random() * Math.PI * 2,
-      speed: 0.005 + Math.random() * 0.012,
-      brightness: 0.4 + Math.random() * 0.6
-    });
+    stars = [];
+    for (let i = 0; i < 160; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.4 + 0.2,
+        a: Math.random(),
+        speed: Math.random() * 0.008 + 0.002,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
   }
 
-  function addShootingStar() {
-    shootingStars.push({
-      x: Math.random() * W * 0.7,
-      y: Math.random() * H * 0.4,
-      len: 80 + Math.random() * 120,
-      speed: 6 + Math.random() * 8,
-      opacity: 1,
-      angle: Math.PI / 5 + (Math.random() - 0.5) * 0.3
-    });
-  }
-
-  setInterval(addShootingStar, 4500);
-
-  let moonPhase = 0;
-
-  function draw() {
+  function draw(t) {
     ctx.clearRect(0, 0, W, H);
-
-    // Background gradient
-    const grad = ctx.createRadialGradient(W*0.5, H*0.3, 0, W*0.5, H*0.5, H);
-    grad.addColorStop(0, '#0d2b1a');
-    grad.addColorStop(0.4, '#061810');
-    grad.addColorStop(1, '#030b06');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
-    // Subtle ground glow
-    const gGrad = ctx.createLinearGradient(0, H*0.75, 0, H);
-    gGrad.addColorStop(0, 'rgba(26,77,46,0.08)');
-    gGrad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = gGrad;
-    ctx.fillRect(0, H*0.75, W, H*0.25);
-
-    // Moon
-    const mx = W * 0.82, my = H * 0.15, mr = Math.min(W, H) * 0.06;
-    ctx.save();
-    const moonGlow = ctx.createRadialGradient(mx, my, mr*0.2, mx, my, mr*2.2);
-    moonGlow.addColorStop(0, 'rgba(201,168,76,0.18)');
-    moonGlow.addColorStop(0.4, 'rgba(201,168,76,0.06)');
-    moonGlow.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = moonGlow;
-    ctx.beginPath();
-    ctx.arc(mx, my, mr*2.5, 0, Math.PI*2);
-    ctx.fill();
-
-    // Moon crescent
-    ctx.fillStyle = '#e8d08a';
-    ctx.shadowColor = 'rgba(201,168,76,0.7)';
-    ctx.shadowBlur = 22;
-    ctx.beginPath();
-    ctx.arc(mx, my, mr, 0, Math.PI*2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    // Crescent shadow
-    ctx.fillStyle = '#051008';
-    ctx.beginPath();
-    ctx.arc(mx + mr*0.28, my, mr*0.88, 0, Math.PI*2);
-    ctx.fill();
-    ctx.restore();
-
-    // Stars
-    moonPhase += 0.004;
     stars.forEach(s => {
-      s.twinkle += s.speed;
-      const alpha = s.brightness * (0.55 + 0.45 * Math.sin(s.twinkle));
+      s.a = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
       ctx.beginPath();
-      ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI*2);
-      ctx.fillStyle = `rgba(240,228,190,${alpha})`;
-      ctx.shadowColor = 'rgba(240,228,180,0.6)';
-      ctx.shadowBlur = s.r * 3;
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      const grd = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3);
+      grd.addColorStop(0, `rgba(240,208,128,${s.a})`);
+      grd.addColorStop(1, 'rgba(240,208,128,0)');
+      ctx.fillStyle = grd;
       ctx.fill();
     });
-    ctx.shadowBlur = 0;
-
-    // Shooting stars
-    for (let i = shootingStars.length - 1; i >= 0; i--) {
-      const s = shootingStars[i];
-      ctx.save();
-      ctx.globalAlpha = s.opacity;
-      ctx.strokeStyle = 'rgba(240,228,180,0.9)';
-      ctx.lineWidth = 1.5;
-      ctx.shadowColor = 'rgba(240,228,150,0.7)';
-      ctx.shadowBlur = 8;
-      ctx.beginPath();
-      ctx.moveTo(s.x, s.y);
-      ctx.lineTo(s.x - Math.cos(s.angle)*s.len, s.y - Math.sin(s.angle)*s.len);
-      ctx.stroke();
-      ctx.restore();
-      s.x += Math.cos(s.angle) * s.speed;
-      s.y += Math.sin(s.angle) * s.speed;
-      s.opacity -= 0.018;
-      if (s.opacity <= 0) shootingStars.splice(i, 1);
-    }
-
     requestAnimationFrame(draw);
   }
-  draw();
+
+  window.addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(draw);
 })();
 
-// ========== DAILY AYAH ==========
-const allAyahs = [
-  {
-    arabic: 'إِنَّ مَعَ الْعُسْرِ يُسْرًا',
-    roman: 'Inna ma\'al-\'usri yusrā',
-    meaning: 'Indeed, with every difficulty there is ease.',
-    ref: 'Surah Ash-Sharh 94:6'
-  },
-  {
-    arabic: 'وَاللَّهُ خَيْرُ الرَّازِقِينَ',
-    roman: 'Wallāhu khayrun-rāziqīn',
-    meaning: 'And Allah is the best of providers.',
-    ref: 'Surah Al-Jumu\'ah 62:11'
-  },
-  {
-    arabic: 'وَلَذِكْرُ اللَّهِ أَكْبَرُ',
-    roman: 'Wa ladhikrillāhi akbar',
-    meaning: 'And the remembrance of Allah is greater.',
-    ref: 'Surah Al-Ankabut 29:45'
-  },
-  {
-    arabic: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',
-    roman: 'Ḥasbunallāhu wa ni\'mal-wakīl',
-    meaning: 'Allah is sufficient for us, and He is the best Disposer of affairs.',
-    ref: 'Surah Aal-Imran 3:173'
-  },
-  {
-    arabic: 'رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا',
-    roman: 'Rabbanā lā tuzigh qulūbanā ba\'da idh hadaytanā',
-    meaning: 'Our Lord, do not let our hearts deviate after You have guided us.',
-    ref: 'Surah Aal-Imran 3:8'
-  },
-  {
-    arabic: 'وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا',
-    roman: 'Wa man yattaqillāha yaj\'al lahū makhraja',
-    meaning: 'And whoever fears Allah — He will make for him a way out.',
-    ref: 'Surah At-Talaq 65:2'
-  },
-  {
-    arabic: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',
-    roman: 'Alā bidhikrillāhi taṭma\'innul-qulūb',
-    meaning: 'Verily, in the remembrance of Allah do hearts find rest.',
-    ref: 'Surah Ar-Ra\'d 13:28'
-  },
-  {
-    arabic: 'فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ',
-    roman: 'Fa-innallāha lā yuḍī\'u ajral-muḥsinīn',
-    meaning: 'Indeed, Allah does not allow to be lost the reward of those who do good.',
-    ref: 'Surah Hud 11:115'
-  },
-  {
-    arabic: 'وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ',
-    roman: 'Wa la-sawfa yu\'ṭīka rabbuka fatarḍā',
-    meaning: 'And your Lord is going to give you, and you will be satisfied.',
-    ref: 'Surah Ad-Duha 93:5'
-  },
-  {
-    arabic: 'إِنَّ اللَّهَ مَعَ الصَّابِرِينَ',
-    roman: 'Innallāha ma\'aṣ-ṣābirīn',
-    meaning: 'Indeed, Allah is with the patient.',
-    ref: 'Surah Al-Baqarah 2:153'
-  },
-  {
-    arabic: 'رَبِّ إِنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ',
-    roman: 'Rabbi innī massaniyaḍ-ḍurru wa anta arḥamur-rāḥimīn',
-    meaning: 'My Lord, adversity has touched me, and You are the Most Merciful of the merciful.',
-    ref: 'Surah Al-Anbiya 21:83'
-  },
-  {
-    arabic: 'وَلَا تُفْسِدُوا فِي الْأَرْضِ بَعْدَ إِصْلَاحِهَا',
-    roman: 'Wa lā tufsidū fil-arḍi ba\'da iṣlāḥihā',
-    meaning: 'Do not spread corruption in the land after it has been set in order.',
-    ref: 'Surah Al-A\'raf 7:56'
+// ── FLOATING PARTICLES ────────────────────────────────────────────────────────
+(function initParticles() {
+  const container = document.getElementById('particlesContainer');
+  for (let i = 0; i < 12; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'float-particle';
+    const size = Math.random() * 6 + 2;
+    dot.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*12+8}s;
+      animation-delay:${Math.random()*8}s;
+    `;
+    container.appendChild(dot);
   }
-];
+})();
 
-let lastAyahIndex = -1;
-
-function generateDailyAyah() {
-  let idx;
-  do { idx = Math.floor(Math.random() * allAyahs.length); } while (idx === lastAyahIndex);
-  lastAyahIndex = idx;
-  const a = allAyahs[idx];
-  const fields = ['daily-arabic', 'daily-roman', 'daily-meaning', 'daily-ref'];
-  fields.forEach(id => { document.getElementById(id).style.opacity = 0; });
-  setTimeout(() => {
-    document.getElementById('daily-arabic').textContent = a.arabic;
-    document.getElementById('daily-roman').textContent = a.roman;
-    document.getElementById('daily-meaning').textContent = a.meaning;
-    document.getElementById('daily-ref').textContent = '— ' + a.ref;
-    fields.forEach(id => { document.getElementById(id).style.transition = 'opacity 0.7s'; document.getElementById(id).style.opacity = 1; });
-  }, 350);
-}
-generateDailyAyah();
-
-// ========== TASBIH ==========
-let tasbihCount = 0;
-let currentDhikr = 'subhan';
-const dhikrWords = {
-  subhan: 'سُبْحَانَ اللَّه',
-  alhamd: 'الْحَمْدُ لِلَّه',
-  allahu: 'اللَّهُ أَكْبَر'
-};
-const milestones = [33, 66, 99, 100, 200, 300, 500, 1000];
-const milestoneMessages = {
-  33: '✦ Subḥānallāh 33 times — Sunnah complete!',
-  66: '✦ Alḥamdulillāh 66 — Beautiful!',
-  99: '✦ 99 times — Near perfection!',
-  100: '✦ 100 — MāshāAllāh! Keep going!',
-  200: '✦ 200 — Great dedication!',
-  300: '✦ 300 — Incredible!',
-  500: '✦ 500 — SubḥānAllāh!',
-  1000: '✦ 1000 — AllāhuAkbar! Amazing!'
-};
-
-function incrementTasbih() {
-  tasbihCount++;
-  const el = document.getElementById('tasbih-count');
-  el.textContent = tasbihCount;
-  el.classList.add('pulse');
-  setTimeout(() => el.classList.remove('pulse'), 150);
-  const btn = document.getElementById('tasbih-btn');
-  btn.style.boxShadow = '0 0 40px rgba(201,168,76,0.45), inset 0 0 20px rgba(0,0,0,0.4)';
-  setTimeout(() => { btn.style.boxShadow = '0 0 30px rgba(201,168,76,0.15), inset 0 0 20px rgba(0,0,0,0.4)'; }, 200);
-  const ms = document.getElementById('tasbih-milestone');
-  if (milestoneMessages[tasbihCount]) {
-    ms.textContent = milestoneMessages[tasbihCount];
-    ms.style.color = 'var(--gold)';
-  } else {
-    ms.textContent = '';
-  }
-}
-
-function changeDhikr(type) {
-  currentDhikr = type;
-  document.getElementById('tasbih-word').textContent = dhikrWords[type];
-  tasbihCount = 0;
-  document.getElementById('tasbih-count').textContent = '0';
-  document.getElementById('tasbih-milestone').textContent = '';
-}
-
-function resetTasbih() {
-  tasbihCount = 0;
-  document.getElementById('tasbih-count').textContent = '0';
-  document.getElementById('tasbih-milestone').textContent = '';
-}
-
-// ========== SCROLL ANIMATIONS ==========
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
-
-// ========== BACK TO TOP ==========
-const backTop = document.getElementById('back-top');
-window.addEventListener('scroll', () => {
-  backTop.classList.toggle('visible', window.scrollY > 400);
-});
-
-// ========== ENTER BUTTON ==========
-document.querySelector('.enter-btn').addEventListener('click', function() {
-  document.getElementById('daily-ayah-section').scrollIntoView({ behavior: 'smooth' });
-});
+// ── INIT ──────────────────────────────────────────────────────────────────────
+renderCards();
 </script>
 </body>
 </html>
