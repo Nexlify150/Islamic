@@ -2,762 +2,966 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Islamic Healing — Find Peace Through Qur'an</title>
-<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Cinzel:wght@400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Islamic Healing – Find Peace Through Qur'an</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --gold: #c9a84c;
-    --gold-light: #f0d080;
-    --gold-dim: #8a6f2e;
-    --green-dark: #0a1f0e;
-    --green-mid: #0f2d14;
-    --green-deep: #071509;
-    --green-accent: #1a4a22;
-    --black: #040a05;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: #8a6f30;
+    --green-deep: #0a1a0f;
+    --green-dark: #0d2416;
+    --green-mid: #133220;
+    --green-card: rgba(13,36,22,0.72);
+    --glass: rgba(20,50,30,0.55);
+    --glass-border: rgba(201,168,76,0.22);
     --white: #f5f0e8;
-    --glass: rgba(10,31,14,0.72);
-    --card-bg: rgba(12,36,18,0.82);
+    --text-dim: rgba(245,240,232,0.65);
+    --shadow-gold: 0 0 24px rgba(201,168,76,0.18);
+    --radius: 18px;
   }
 
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
   html, body {
-    height: 100%;
-    font-family: 'Lato', sans-serif;
+    width: 100%; min-height: 100vh;
     background: var(--green-deep);
     color: var(--white);
+    font-family: 'Lato', sans-serif;
     overflow-x: hidden;
   }
 
-  /* ── CANVAS ── */
+  /* ── CANVAS STARS ── */
   #starCanvas {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  /* ── MOSQUE SVG BG ── */
-  .mosque-bg {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(100vw, 600px);
-    opacity: 0.13;
-    z-index: 1;
-    pointer-events: none;
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    pointer-events: none; z-index: 0;
   }
 
   /* ── PAGE SYSTEM ── */
-  .page { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.7s ease, transform 0.7s ease; }
-  .page.hidden { opacity: 0; pointer-events: none; transform: scale(0.97); }
-  .page.visible { opacity: 1; pointer-events: all; transform: scale(1); }
+  .page { display:none; position:relative; z-index:1; min-height:100vh; }
+  .page.active { display:flex; flex-direction:column; }
 
-  /* ── ENTRY PAGE ── */
-  #entryPage { background: transparent; }
+  /* ════════════════════════════
+     ENTRY PAGE
+  ════════════════════════════ */
+  #entryPage {
+    align-items: center; justify-content: center;
+    padding: 32px 20px;
+    text-align: center;
+  }
+
+  .entry-glow-ring {
+    position: absolute; width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(201,168,76,0.12);
+    box-shadow: 0 0 80px 10px rgba(201,168,76,0.07);
+    animation: ringPulse 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .entry-glow-ring:nth-child(2) { width:480px; height:480px; animation-delay:1.3s; }
+
+  @keyframes ringPulse {
+    0%,100% { opacity:0.4; transform:scale(1); }
+    50% { opacity:1; transform:scale(1.04); }
+  }
+
+  .entry-inner { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:22px; }
 
   .crescent-wrap {
-    position: relative;
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative; width: 120px; height: 120px;
+    display: flex; align-items: center; justify-content: center;
+    animation: floatY 3.5s ease-in-out infinite;
+  }
+  @keyframes floatY {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-10px); }
   }
 
-  .crescent-svg {
-    width: 90px;
-    height: 90px;
-    filter: drop-shadow(0 0 18px rgba(201,168,76,0.8));
-    animation: floatCrescent 4s ease-in-out infinite;
+  .crescent-svg { filter: drop-shadow(0 0 18px rgba(201,168,76,0.55)); }
+
+  .star-sparkle {
+    position:absolute; width:8px; height:8px;
+    background: var(--gold-light);
+    clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    animation: sparkle 2s ease-in-out infinite;
+  }
+  .star-sparkle:nth-child(2) { top:10px; right:12px; animation-delay:.6s; width:10px;height:10px; }
+  .star-sparkle:nth-child(3) { bottom:14px; left:8px; animation-delay:1.2s; width:6px;height:6px; }
+  .star-sparkle:nth-child(4) { top:30px; left:5px; animation-delay:.3s; }
+
+  @keyframes sparkle {
+    0%,100% { opacity:0.3; transform:scale(0.8) rotate(0deg); }
+    50% { opacity:1; transform:scale(1.2) rotate(20deg); }
   }
 
-  @keyframes floatCrescent {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-  }
-
-  .entry-content {
-    text-align: center;
-    padding: 2rem 1.5rem;
-    max-width: 420px;
-    width: 100%;
-  }
-
-  .arabic-deco {
-    font-family: 'Scheherazade New', serif;
-    font-size: 2rem;
+  .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 26px;
     color: var(--gold);
-    opacity: 0.85;
-    letter-spacing: 0.05em;
-    margin-bottom: 1.2rem;
-    animation: glowPulse 3s ease-in-out infinite;
-  }
-
-  @keyframes glowPulse {
-    0%,100% { text-shadow: 0 0 8px rgba(201,168,76,0.4); }
-    50% { text-shadow: 0 0 24px rgba(201,168,76,0.9), 0 0 40px rgba(201,168,76,0.4); }
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(201,168,76,0.4);
+    animation: fadeInDown .8s ease both;
   }
 
   .entry-title {
     font-family: 'Cinzel', serif;
-    font-size: clamp(1.6rem, 7vw, 2.4rem);
-    font-weight: 600;
-    color: var(--gold-light);
-    line-height: 1.2;
-    margin-bottom: 0.8rem;
-    text-shadow: 0 2px 20px rgba(201,168,76,0.5);
-    animation: fadeSlideUp 1s ease 0.2s both;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.25;
+    animation: fadeInDown .9s ease .1s both;
   }
+  .entry-title span { color: var(--gold); }
 
-  .entry-subtitle {
-    font-size: clamp(0.95rem, 4vw, 1.15rem);
+  .entry-sub {
+    font-size: 15px;
+    color: var(--text-dim);
     font-weight: 300;
-    color: rgba(245,240,232,0.75);
-    letter-spacing: 0.08em;
-    margin-bottom: 2.5rem;
-    animation: fadeSlideUp 1s ease 0.4s both;
+    letter-spacing: .5px;
+    line-height: 1.6;
+    max-width: 300px;
+    animation: fadeInDown 1s ease .2s both;
   }
 
-  @keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+  .divider-gold {
+    width: 80px; height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: fadeIn 1s ease .3s both;
+  }
+
+  .entry-verse {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    max-width: 320px;
+    backdrop-filter: blur(12px);
+    animation: fadeInUp 1s ease .4s both;
+    box-shadow: var(--shadow-gold);
+  }
+  .entry-verse-ar {
+    font-family: 'Amiri', serif;
+    font-size: 19px; color: var(--gold-light);
+    line-height: 1.8; text-align: right;
+    margin-bottom: 8px;
+  }
+  .entry-verse-tr {
+    font-size: 12px; color: var(--text-dim);
+    font-style: italic; text-align:center;
+    margin-bottom: 4px;
+  }
+  .entry-verse-en {
+    font-size: 13px; color: var(--white);
+    text-align: center; line-height: 1.5;
   }
 
   .btn-enter {
-    display: inline-block;
-    padding: 0.9rem 2.4rem;
-    background: linear-gradient(135deg, var(--gold-dim), var(--gold), var(--gold-light), var(--gold));
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #8a6f30, #C9A84C, #8a6f30);
     background-size: 200% 200%;
-    animation: gradShift 3s ease infinite, fadeSlideUp 1s ease 0.6s both;
-    border: none;
-    border-radius: 50px;
+    animation: btnGradient 3s ease infinite, fadeInUp 1s ease .5s both;
+    border: none; border-radius: 50px;
+    padding: 16px 44px;
     font-family: 'Cinzel', serif;
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 15px; font-weight: 600;
     color: var(--green-deep);
+    letter-spacing: 1.5px;
     cursor: pointer;
-    letter-spacing: 0.12em;
-    box-shadow: 0 4px 24px rgba(201,168,76,0.4), 0 0 0 0 rgba(201,168,76,0.3);
-    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.35);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-enter:active { transform: scale(0.97); }
+  @keyframes btnGradient {
+    0%,100% { background-position:0% 50%; }
+    50% { background-position:100% 50%; }
   }
 
-  .btn-enter:hover, .btn-enter:active {
-    transform: translateY(-2px) scale(1.04);
-    box-shadow: 0 8px 32px rgba(201,168,76,0.6);
+  .mosque-silhouette {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    width: 100%; pointer-events: none; z-index: 0;
+    opacity: 0.12;
   }
 
-  @keyframes gradShift {
-    0%,100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-
-  .divider-ornament {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    margin: 1.8rem auto 0;
-    width: 200px;
-    opacity: 0.5;
-  }
-  .divider-ornament span { flex: 1; height: 1px; background: var(--gold); }
-  .divider-ornament .star { font-size: 0.7rem; color: var(--gold); }
-
-  /* ── MAIN PAGE ── */
-  #mainPage {
-    background: transparent;
-    overflow-y: auto;
-    justify-content: flex-start;
-    padding-bottom: 3rem;
-  }
+  /* ════════════════════════════
+     MAIN PAGE
+  ════════════════════════════ */
+  #mainPage { padding-bottom: 40px; }
 
   .main-header {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 1.2rem;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: rgba(4,10,5,0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(201,168,76,0.2);
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,26,15,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 14px 18px;
+    display: flex; align-items: center; justify-content: space-between;
   }
 
-  .header-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(0.85rem, 3.5vw, 1.1rem);
-    color: var(--gold);
-    letter-spacing: 0.06em;
+  .header-brand {
+    display: flex; align-items: center; gap: 10px;
   }
+  .header-brand svg { width:28px; height:28px; filter:drop-shadow(0 0 8px rgba(201,168,76,0.5)); }
+  .header-brand-text { font-family:'Cinzel',serif; font-size:14px; color:var(--gold); letter-spacing:1px; }
 
   .btn-home {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 1.1rem;
     background: rgba(201,168,76,0.12);
-    border: 1px solid rgba(201,168,76,0.4);
+    border: 1px solid rgba(201,168,76,0.35);
     border-radius: 50px;
-    color: var(--gold);
+    padding: 8px 18px;
     font-family: 'Cinzel', serif;
-    font-size: 0.82rem;
+    font-size: 12px; color: var(--gold);
     cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-    white-space: nowrap;
+    transition: background .2s, box-shadow .2s;
+    letter-spacing: .8px;
   }
-  .btn-home:hover, .btn-home:active { background: rgba(201,168,76,0.25); transform: scale(1.04); }
+  .btn-home:active { background: rgba(201,168,76,0.25); }
 
-  .main-intro {
-    text-align: center;
-    padding: 1.8rem 1.5rem 1rem;
-    max-width: 420px;
-    margin: 0 auto;
-    width: 100%;
+  .main-hero {
+    text-align: center; padding: 32px 20px 18px;
+    animation: fadeInDown .6s ease both;
   }
-
-  .main-intro h2 {
-    font-family: 'Scheherazade New', serif;
-    font-size: 1.8rem;
-    color: var(--gold);
-    margin-bottom: 0.4rem;
-    animation: glowPulse 3s ease-in-out infinite;
+  .main-hero-title {
+    font-family: 'Cinzel', serif; font-size: 22px;
+    color: var(--white); margin-bottom: 8px;
   }
+  .main-hero-title span { color: var(--gold); }
+  .main-hero-sub { font-size: 13px; color: var(--text-dim); line-height:1.6; }
 
-  .main-intro p {
-    font-size: 0.9rem;
-    color: rgba(245,240,232,0.65);
-    letter-spacing: 0.04em;
+  /* Categories */
+  .categories { padding: 0 14px; }
+
+  .category-block { margin-bottom: 28px; }
+
+  .cat-label {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 12px; padding: 0 4px;
   }
+  .cat-label-icon { font-size: 18px; }
+  .cat-label-text {
+    font-family: 'Cinzel', serif; font-size: 13px;
+    color: var(--gold); letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .cat-label-line { flex:1; height:1px; background:linear-gradient(90deg,rgba(201,168,76,0.4),transparent); }
 
-  /* ── CARDS GRID ── */
   .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
-    padding: 0.5rem 1rem 1rem;
-    max-width: 520px;
-    margin: 0 auto;
-    width: 100%;
-  }
-
-  @media (min-width: 600px) {
-    .cards-grid { grid-template-columns: repeat(3, 1fr); max-width: 700px; }
-  }
-  @media (min-width: 900px) {
-    .cards-grid { grid-template-columns: repeat(4, 1fr); max-width: 960px; }
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
   }
 
   .problem-card {
-    background: var(--card-bg);
-    border: 1px solid rgba(201,168,76,0.22);
-    border-radius: 16px;
-    padding: 1.2rem 0.8rem 1rem;
-    text-align: center;
+    background: var(--green-card);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 14px 12px;
     cursor: pointer;
-    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
     backdrop-filter: blur(10px);
-    animation: cardAppear 0.6s ease both;
-    position: relative;
-    overflow: hidden;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+    position: relative; overflow: hidden;
+    animation: fadeInUp .5s ease both;
   }
-
   .problem-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(201,168,76,0.06), transparent);
-    opacity: 0;
-    transition: opacity 0.3s;
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+    opacity:0; transition: opacity .2s;
   }
+  .problem-card:active { transform:scale(0.97); box-shadow: 0 0 20px rgba(201,168,76,0.25); border-color: rgba(201,168,76,0.5); }
+  .problem-card:active::before { opacity:1; }
 
-  .problem-card:hover::before, .problem-card:active::before { opacity: 1; }
-
-  .problem-card:hover, .problem-card:active {
-    transform: translateY(-5px) scale(1.03);
-    box-shadow: 0 8px 28px rgba(201,168,76,0.25);
-    border-color: rgba(201,168,76,0.55);
-  }
-
-  @keyframes cardAppear {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .card-icon { font-size: 2rem; margin-bottom: 0.6rem; display: block; }
-
-  .card-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(0.78rem, 3vw, 0.92rem);
-    color: var(--gold-light);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-
-  .card-arabic {
-    font-family: 'Scheherazade New', serif;
-    font-size: 0.95rem;
-    color: rgba(201,168,76,0.7);
-    margin-top: 0.3rem;
-  }
+  .card-emoji { font-size: 20px; margin-bottom: 6px; display:block; }
+  .card-name { font-size: 13px; font-weight: 700; color: var(--white); line-height:1.3; }
+  .card-tap { font-size: 10px; color: var(--gold-dim); margin-top:4px; }
 
   /* ── MODAL ── */
   .modal-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(4,10,5,0.88);
-    backdrop-filter: blur(8px);
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
+    display: none; position: fixed; inset:0; z-index:200;
+    background: rgba(5,12,8,0.88);
+    backdrop-filter: blur(6px);
+    align-items: flex-end; justify-content: center;
+    padding: 0;
   }
+  .modal-overlay.open { display:flex; animation: fadeIn .25s ease; }
 
-  .modal-overlay.open {
-    opacity: 1;
-    pointer-events: all;
-  }
-
-  .modal-box {
-    background: linear-gradient(160deg, rgba(10,31,14,0.97), rgba(7,21,9,0.99));
-    border: 1px solid rgba(201,168,76,0.35);
-    border-bottom: none;
+  .modal-sheet {
+    background: linear-gradient(160deg, #0d2416 0%, #0a1a0f 100%);
+    border: 1px solid rgba(201,168,76,0.28);
     border-radius: 28px 28px 0 0;
-    padding: 1.8rem 1.4rem 2.4rem;
-    width: 100%;
-    max-width: 540px;
-    max-height: 88vh;
-    overflow-y: auto;
-    transform: translateY(40px);
-    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    width: 100%; max-width: 480px;
+    max-height: 88vh; overflow-y: auto;
+    padding: 10px 20px 40px;
+    animation: slideUp .35s cubic-bezier(.23,1,.32,1) both;
     position: relative;
   }
-
-  .modal-overlay.open .modal-box { transform: translateY(0); }
-
-  .modal-close {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: rgba(201,168,76,0.15);
-    border: 1px solid rgba(201,168,76,0.35);
-    color: var(--gold);
-    font-size: 1.1rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
-  }
-  .modal-close:hover { background: rgba(201,168,76,0.3); }
-
-  .modal-problem-icon { font-size: 2.4rem; text-align: center; margin-bottom: 0.4rem; }
-
-  .modal-problem-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(1.2rem, 5vw, 1.6rem);
-    color: var(--gold-light);
-    text-align: center;
-    margin-bottom: 1.4rem;
-    text-shadow: 0 0 20px rgba(201,168,76,0.4);
-  }
-
-  .modal-section-label {
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    color: var(--gold-dim);
-    text-transform: uppercase;
-    margin-bottom: 0.4rem;
-  }
-
-  .modal-ayah-arabic {
-    font-family: 'Scheherazade New', serif;
-    font-size: clamp(1.4rem, 6vw, 2rem);
-    color: var(--gold);
-    text-align: right;
-    direction: rtl;
-    line-height: 1.8;
-    padding: 1rem;
-    background: rgba(201,168,76,0.06);
-    border: 1px solid rgba(201,168,76,0.18);
-    border-radius: 12px;
-    margin-bottom: 1.2rem;
-    text-shadow: 0 0 12px rgba(201,168,76,0.25);
-  }
-
-  .modal-transliteration {
-    font-size: clamp(0.82rem, 3.5vw, 0.95rem);
-    color: rgba(245,240,232,0.6);
-    font-style: italic;
-    line-height: 1.7;
-    margin-bottom: 1.2rem;
-    padding: 0.8rem 1rem;
-    border-left: 2px solid rgba(201,168,76,0.3);
-  }
-
-  .modal-explanation {
-    font-size: clamp(0.88rem, 3.8vw, 1rem);
-    color: rgba(245,240,232,0.88);
-    line-height: 1.75;
-    background: rgba(26,74,34,0.22);
-    border-radius: 12px;
-    padding: 1rem;
-    border: 1px solid rgba(26,74,34,0.5);
-  }
-    .modal-ref {
-    font-size: 0.78rem;
-    color: var(--gold-dim);
-    text-align: center;
-    margin-top: 1rem;
-    letter-spacing: 0.06em;
+  @keyframes slideUp {
+    from { transform: translateY(100%); opacity:0; }
+    to { transform: translateY(0); opacity:1; }
   }
 
   .modal-handle {
-    width: 40px;
-    height: 4px;
-    background: rgba(201,168,76,0.3);
-    border-radius: 2px;
-    margin: 0 auto 1.4rem;
+    width: 44px; height: 5px;
+    background: rgba(201,168,76,0.35);
+    border-radius: 3px; margin: 10px auto 20px;
   }
 
-  /* card stagger delays */
-  .problem-card:nth-child(1) { animation-delay: 0.05s; }
-  .problem-card:nth-child(2) { animation-delay: 0.1s; }
-  .problem-card:nth-child(3) { animation-delay: 0.15s; }
-  .problem-card:nth-child(4) { animation-delay: 0.2s; }
-  .problem-card:nth-child(5) { animation-delay: 0.25s; }
-  .problem-card:nth-child(6) { animation-delay: 0.3s; }
-  .problem-card:nth-child(7) { animation-delay: 0.35s; }
-  .problem-card:nth-child(8) { animation-delay: 0.4s; }
+  .modal-close {
+    position: absolute; top: 18px; right: 18px;
+    width: 32px; height: 32px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:16px; color:var(--gold);
+    transition: background .2s;
+  }
+  .modal-close:active { background:rgba(201,168,76,0.3); }
 
-  /* scrollbar */
-  ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-track { background: var(--green-deep); }
-  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
-
-  /* floating dots */
-  .float-particle {
-    position: fixed;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(201,168,76,0.5), transparent);
-    pointer-events: none;
-    z-index: 1;
-    animation: particleFloat linear infinite;
+  .modal-problem-name {
+    font-family:'Cinzel',serif; font-size:20px;
+    color: var(--gold); text-align:center;
+    margin-bottom: 6px;
+  }
+  .modal-ref {
+    font-size:11px; color:var(--text-dim); text-align:center;
+    letter-spacing:.8px; margin-bottom:20px;
   }
 
-  @keyframes particleFloat {
-    0% { transform: translateY(100vh) scale(0); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 0.4; }
-    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  .modal-ayah-box {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 14px; padding:18px 16px;
+    margin-bottom: 16px;
+    box-shadow: inset 0 1px 0 rgba(201,168,76,0.1);
+  }
+  .modal-arabic {
+    font-family:'Amiri',serif; font-size:22px;
+    color: var(--gold-light); line-height:2;
+    text-align:right; direction:rtl;
+    margin-bottom: 12px;
+  }
+  .modal-roman {
+    font-size:12px; color:var(--text-dim);
+    font-style:italic; text-align:center;
+    line-height:1.7; margin-bottom:10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+  .modal-english {
+    font-size:14px; color:var(--white);
+    text-align:center; line-height:1.7;
+    font-weight:400;
+  }
+
+  .modal-roman-exp-label {
+    font-family:'Cinzel',serif; font-size:11px;
+    color:var(--gold); letter-spacing:1px;
+    text-transform:uppercase; margin-bottom:8px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .modal-roman-exp-label::before,
+  .modal-roman-exp-label::after {
+    content:''; flex:1; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(201,168,76,0.3),transparent);
+  }
+
+  .modal-roman-exp {
+    background: rgba(10,26,15,0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px; padding:14px 16px;
+    font-size:14px; color:var(--white);
+    line-height:1.75; text-align:center;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes fadeInDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeInUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width:4px; }
+  ::-webkit-scrollbar-track { background:var(--green-deep); }
+  ::-webkit-scrollbar-thumb { background:var(--gold-dim); border-radius:4px; }
+
+  /* Desktop scaling */
+  @media(min-width:480px) {
+    .entry-title { font-size:34px; }
+    .cards-grid { grid-template-columns: repeat(3,1fr); }
+    .modal-sheet { border-radius:28px; margin-bottom:24px; max-height:82vh; }
+    .modal-overlay { align-items:center; }
+  }
+  @media(min-width:768px) {
+    .cards-grid { grid-template-columns: repeat(4,1fr); }
+    .categories { padding:0 24px; }
+    .main-hero { padding:40px 24px 20px; }
+    .main-hero-title { font-size:28px; }
   }
 </style>
 </head>
 <body>
 
-<!-- Star Canvas -->
+<!-- Star canvas -->
 <canvas id="starCanvas"></canvas>
 
-<!-- Mosque Silhouette -->
-<svg class="mosque-bg" viewBox="0 0 800 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="320" y="80" width="160" height="240" fill="#c9a84c"/>
-  <ellipse cx="400" cy="80" rx="80" ry="80" fill="#c9a84c"/>
-  <ellipse cx="400" cy="80" rx="60" ry="60" fill="#0a1f0e"/>
-  <rect x="370" y="20" width="8" height="70" fill="#c9a84c"/>
-  <polygon points="374,10 378,22 370,22" fill="#c9a84c"/>
-  <rect x="140" y="140" width="80" height="180" fill="#c9a84c"/>
-  <ellipse cx="180" cy="140" rx="40" ry="40" fill="#c9a84c"/>
-  <ellipse cx="180" cy="140" rx="30" ry="30" fill="#0a1f0e"/>
-  <rect x="172" y="105" width="5" height="44" fill="#c9a84c"/>
-  <rect x="580" y="140" width="80" height="180" fill="#c9a84c"/>
-  <ellipse cx="620" cy="140" rx="40" ry="40" fill="#c9a84c"/>
-  <ellipse cx="620" cy="140" rx="30" ry="30" fill="#0a1f0e"/>
-  <rect x="612" y="105" width="5" height="44" fill="#c9a84c"/>
-  <rect x="0" y="300" width="800" height="20" fill="#c9a84c"/>
-  <rect x="160" y="270" width="20" height="30" fill="#0a1f0e"/>
-  <rect x="200" y="270" width="20" height="30" fill="#0a1f0e"/>
-  <rect x="360" y="200" width="25" height="40" fill="#0a1f0e" rx="12"/>
-  <rect x="415" y="200" width="25" height="40" fill="#0a1f0e" rx="12"/>
-  <rect x="580" y="270" width="20" height="30" fill="#0a1f0e"/>
-  <rect x="620" y="270" width="20" height="30" fill="#0a1f0e"/>
-</svg>
+<!-- ═══════════════ ENTRY PAGE ═══════════════ -->
+<div class="page active" id="entryPage">
+  <div class="entry-glow-ring"></div>
+  <div class="entry-glow-ring"></div>
 
-<!-- Floating Particles Container -->
-<div id="particlesContainer"></div>
-
-<!-- ═══════════════════════════════ ENTRY PAGE ═══════════════════════════════ -->
-<div id="entryPage" class="page visible">
-  <div class="entry-content">
+  <div class="entry-inner">
     <div class="crescent-wrap">
-      <svg class="crescent-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="cg" cx="40%" cy="40%">
-            <stop offset="0%" stop-color="#f0d080"/>
-            <stop offset="100%" stop-color="#8a6f2e"/>
-          </radialGradient>
-        </defs>
-        <path d="M50,10 A40,40 0 1,1 10,50 A28,28 0 1,0 50,10 Z" fill="url(#cg)"/>
-        <circle cx="68" cy="22" r="3.5" fill="#f0d080" opacity="0.9"/>
-        <circle cx="82" cy="14" r="2" fill="#f0d080" opacity="0.7"/>
-        <circle cx="75" cy="35" r="1.5" fill="#f0d080" opacity="0.6"/>
+      <svg class="crescent-svg" width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 10 C28,10 10,28 10,50 C10,72 28,90 50,90 C36,80 27,66 27,50 C27,34 36,20 50,10Z" fill="#C9A84C"/>
+        <circle cx="72" cy="30" r="5" fill="#E8C97A" opacity="0.9"/>
+        <circle cx="80" cy="52" r="3" fill="#E8C97A" opacity="0.7"/>
+        <circle cx="65" cy="20" r="2.5" fill="#E8C97A" opacity="0.8"/>
       </svg>
+      <div class="star-sparkle"></div>
+      <div class="star-sparkle"></div>
+      <div class="star-sparkle"></div>
+      <div class="star-sparkle"></div>
+    </div>
+    
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+
+    <h1 class="entry-title">Welcome to<br><span>Islamic Healing</span></h1>
+    <p class="entry-sub">Find Peace, Comfort &amp; Guidance Through the Words of Allah ﷻ</p>
+
+    <div class="divider-gold"></div>
+
+    <div class="entry-verse">
+      <div class="entry-verse-ar">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
+      <div class="entry-verse-tr">Alā bidhikrillāhi taṭmaʾinnul qulūb</div>
+      <div class="entry-verse-en">"Verily, in the remembrance of Allah do hearts find rest."<br><small style="color:var(--text-dim);font-size:11px;">Surah Ar-Ra'd 13:28</small></div>
     </div>
 
-    <div class="arabic-deco">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <button class="btn-enter" onclick="showMain()">✦ Enter Website ✦</button>
+  </div>
 
-    <h1 class="entry-title">Welcome to<br>Islamic Healing</h1>
-    <p class="entry-subtitle">Find Peace Through Qur'an</p>
+  <!-- Mosque SVG silhouette -->
+  <svg class="mosque-silhouette" viewBox="0 0 800 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="200" width="800" height="60" fill="#C9A84C"/>
+    <rect x="330" y="100" width="140" height="100" fill="#C9A84C"/>
+    <ellipse cx="400" cy="100" rx="70" ry="60" fill="#C9A84C"/>
+    <rect x="380" y="50" width="40" height="50" fill="#C9A84C"/>
+    <rect x="395" y="30" width="10" height="25" fill="#C9A84C"/>
+    <rect x="140" y="140" width="60" height="60" fill="#C9A84C"/>
+    <ellipse cx="170" cy="140" rx="30" ry="25" fill="#C9A84C"/>
+    <rect x="162" y="118" width="16" height="25" fill="#C9A84C"/>
+    <rect x="168" y="105" width="4" height="15" fill="#C9A84C"/>
+    <rect x="600" y="140" width="60" height="60" fill="#C9A84C"/>
+    <ellipse cx="630" cy="140" rx="30" ry="25" fill="#C9A84C"/>
+    <rect x="622" y="118" width="16" height="25" fill="#C9A84C"/>
+    <rect x="628" y="105" width="4" height="15" fill="#C9A84C"/>
+    <rect x="50" y="180" width="700" height="5" fill="#C9A84C"/>
+  </svg>
+</div>
 
-    <button class="btn-enter" onclick="goToMain()">✦ Enter Website ✦</button>
-
-    <div class="divider-ornament">
-      <span></span>
-      <span class="star">✦</span>
-      <span class="star">☪</span>
-      <span class="star">✦</span>
-      <span></span>
+<!-- ═══════════════ MAIN PAGE ═══════════════ -->
+<div class="page" id="mainPage">
+  <header class="main-header">
+    <div class="header-brand">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 4 C11,4 4,11 4,20 C4,29 11,36 20,36 C14,30 11,25 11,20 C11,15 14,10 20,4Z" fill="#C9A84C"/>
+        <circle cx="28" cy="12" r="3" fill="#E8C97A"/>
+      </svg>
+      <span class="header-brand-text">Islamic Healing</span>
     </div>
+    <button class="btn-home" onclick="showEntry()">⌂ Home</button>
+  </header>
+
+  <div class="main-hero">
+    <h2 class="main-hero-title">Qur'an for Every <span>Human Problem</span></h2>
+    <p class="main-hero-sub">Tap any problem below — receive the healing word of Allah ﷻ</p>
   </div>
+
+  <div class="categories" id="categoriesContainer"></div>
 </div>
 
-<!-- ═══════════════════════════════ MAIN PAGE ════════════════════════════════ -->
-<div id="mainPage" class="page hidden">
-
-  <div class="main-header">
-    <div class="header-title">☪ Islamic Healing</div>
-    <button class="btn-home" onclick="goToEntry()">🏠 Home</button>
-  </div>
-
-  <div class="main-intro">
-    <h2>اَللّٰهُ نُوْرُ</h2>
-    <p>Tap on your struggle — let the Qur'an speak to your heart</p>
-  </div>
-
-  <div class="cards-grid" id="cardsGrid"></div>
-</div>
-
-<!-- ═══════════════════════════════ MODAL ═══════════════════════════════════ -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
-  <div class="modal-box" id="modalBox">
+<!-- ═══════════════ MODAL ═══════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-sheet" id="modalSheet">
     <div class="modal-handle"></div>
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-problem-icon" id="mIcon"></div>
-    <div class="modal-problem-title" id="mTitle"></div>
-    <div class="modal-section-label">Qur'anic Ayah</div>
-    <div class="modal-ayah-arabic" id="mArabic"></div>
-    <div class="modal-section-label">Transliteration</div>
-    <div class="modal-transliteration" id="mTranslit"></div>
-    <div class="modal-section-label">Reflection & Healing</div>
-    <div class="modal-explanation" id="mExplain"></div>
+    <div class="modal-close" onclick="closeModalDirect()">✕</div>
+    <div class="modal-problem-name" id="mProblem"></div>
     <div class="modal-ref" id="mRef"></div>
+    <div class="modal-ayah-box">
+      <div class="modal-arabic" id="mArabic"></div>
+      <div class="modal-roman" id="mRoman"></div>
+      <div class="modal-english" id="mEnglish"></div>
+    </div>
+    <div class="modal-roman-exp-label">Roman English Explanation</div>
+    <div class="modal-roman-exp" id="mRomanExp"></div>
   </div>
 </div>
 
 <script>
-// ── DATA ──────────────────────────────────────────────────────────────────────
-const PROBLEMS = [
-  {
-    id: 'depression',
-    icon: '🌑',
-    title: 'Depression',
-    arabic: 'الاكتئاب',
-    ayah: 'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',
-    translit: 'Alaa bi-dhikri-Allahi tatma\'innu al-quloob',
-    explanation: 'When the darkness feels endless and your soul is heavy with a weight you cannot name — know this: Allah is not distant. He is closer to you than your jugular vein. This ayah is a divine promise, not just a comfort. It tells us that hearts were designed to find rest ONLY in the remembrance of Allah. Not in people, not in wealth, not in success — only in Him. Start with a single Subhanallah. Then another. Let your tongue move even when your heart feels numb. Slowly, drop by drop, that darkness will crack open. You are not alone. You are deeply, unconditionally loved by the One who created you.',
-    ref: 'Surah Ar-Ra\'d (13:28)'
-  },
-  {
-    id: 'anxiety',
-    icon: '🌊',
-    title: 'Anxiety',
-    arabic: 'القلق',
-    ayah: 'وَلَا تَحْزَنْ عَلَيْهِمْ وَلَا تَكُ فِي ضَيْقٍ مِّمَّا يَمْكُرُونَ',
-    translit: 'Wa laa tahzan \'alayhim wa laa taku fi dayqin mimmaa yamkuroon',
-    explanation: 'Anxiety whispers: "What if everything goes wrong?" But Allah whispers back: "I am Al-Wakeel — the ultimate Trustee. Hand it all to Me." The Qur\'an repeatedly tells us: do not grieve, do not be in distress. This isn\'t toxic positivity — this is the Creator of all realities telling you that He has accounted for every outcome. Your worry cannot change what is written, but your trust in Allah can change how you experience it. Breathe. Make wudu. Pray two raka\'at. Surrender what you cannot control to the One who controls everything. That is not weakness — that is wisdom.',
-    ref: 'Surah An-Naml (27:70)'
-  },
-  {
-    id: 'overthinking',
-    icon: '🌀',
-    title: 'Overthinking',
-    arabic: 'التفكير الزائد',
-    ayah: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ',
-    translit: 'Hasbunallahu wa ni\'mal-wakeel',
-    explanation: 'Your mind is running in circles — what if, why not, what next, what happened... The spiral feels inescapable. But this short, powerful phrase — spoken by Ibrahim (AS) when he was thrown into fire, and by the Prophet ﷺ when facing armies alone — is a master key. "Allah is enough for us, and He is the best Disposer of affairs." When you repeat this, you are not just reciting words. You are training your soul to release control. You are acknowledging that your limited mind cannot compute the infinite wisdom of Allah\'s plan. Let go. Say it slowly. Hasbunallahu wa ni\'mal-wakeel. And breathe.',
-    ref: 'Surah Aal-E-Imran (3:173)'
-  },
-  {
-    id: 'stress',
-    icon: '⚡',
-    title: 'Stress',
-    arabic: 'الإجهاد',
-    ayah: 'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا',
-    translit: 'Fa-inna ma\'al \'usri yusraa. Inna ma\'al \'usri yusraa.',
-    explanation: 'Allah repeated this twice — back to back — in the same surah. Scholars say: there is ONE hardship (al-\'usr — with "al" meaning it is a specific, singular hardship), but TWO easings (yusran — indefinite, meaning many forms of ease). So mathematically, in Allah\'s divine equation, ease always outnumbers difficulty. The hardship you are drowning in right now — it already carries its relief inside it. You are not waiting for ease. You are INSIDE it, you just haven\'t seen it yet. This stress is temporary. This pressure will crack open into something beautiful. Hold on.',
-    ref: 'Surah Ash-Sharh (94:5-6)'
-  },
-  {
-    id: 'loneliness',
-    icon: '🌙',
-    title: 'Loneliness',
-    arabic: 'الوحدة',
-    ayah: 'وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ',
-    translit: 'Wa huwa ma\'akum aynamaa kuntum',
-    explanation: 'You can be surrounded by a hundred people and still feel profoundly alone. Loneliness is a wound in the soul that human company cannot always heal. But Allah says: "And He is WITH you wherever you are." Not watching from a distance. Not indifferent. WITH you — in the same room, in that silent car, on that sleepless night, in that hospital waiting room, in that empty house. The Arabic "ma\'akum" means an intimate, constant companionship. You have never — not once — been truly alone. When you talk to Allah in dua, you are not talking to the sky. You are talking to Someone who hears every whisper of your heart.',
-    ref: 'Surah Al-Hadid (57:4)'
-  },
-  {
-    id: 'heartbreak',
-    icon: '💔',
-    title: 'Heartbreak',
-    arabic: 'انكسار القلب',
-    ayah: 'عَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ',
-    translit: 'Asaa an takrahoo shay\'an wa huwa khayrun lakum',
-    explanation: 'Your heart is shattered. Someone left, something was lost, a dream collapsed. The pain is real — Islam never asks you to pretend it isn\'t. But Allah, with infinite gentleness, says: it may be that you HATE something when it is actually GOOD for you. Not good in the shallow sense — but good in the eternal, big-picture sense that only Allah can see. That person who left? That door that closed? Allah is the best planner. He removed it because He is preparing something you cannot yet imagine. Every heartbreak in this dunya that drives you closer to Allah is not a loss — it is the greatest gift.',
-    ref: 'Surah Al-Baqarah (2:216)'
-  },
-  {
-    id: 'fear',
-    icon: '🕯️',
-    title: 'Fear',
-    arabic: 'الخوف',
-    ayah: 'لَا تَخَافُوا وَلَا تَحْزَنُوا وَأَبْشِرُوا بِالْجَنَّةِ الَّتِي كُنتُمْ تُوعَدُونَ',
-    translit: 'Laa takhaafu wa laa tahzanoo wa absheroo bil-jannati-llatee kuntum too\'adoon',
-    explanation: 'Fear can paralyze you. Fear of failure, fear of the unknown, fear of what people think, fear of death. But Allah sends His angels to the believers saying: "Do not fear, and do not grieve — rejoice in the glad tidings of Paradise that you were promised." In Islamic spirituality, true freedom begins when your fear of Allah surpasses your fear of everything else. Because if you fear the One who controls all things, you need fear nothing else. The fear of Allah is not a scared trembling — it is a loving awe that colibrates your heart. With Allah on your side, what can the world do to you?',
-    ref: 'Surah Fussilat (41:30)'
-  },
-  {
-    id: 'jealousy',
-    icon: '🌿',
-    title: 'Jealousy',
-    arabic: 'الغيرة والحسد',
-    ayah: 'وَلَا تَتَمَنَّوْا مَا فَضَّلَ اللَّهُ بِهِ بَعْضَكُمْ عَلَىٰ بَعْضٍ',
-    translit: 'Wa laa tatamannaw maa faddala-Allahu bihi ba\'dakum \'alaa ba\'din',
-    explanation: 'Jealousy — the secret pain of watching others receive what you desperately want. It is one of the most dangerous soul diseases because it burns the one who carries it. Allah directly addresses this: do not wish for what He has given others over you. Because here is the truth: Allah gave THEM their portion and He gave YOU yours. His provision is not a competition. He is Al-Razzaq — the Provider — and His treasures are infinite. What He gave someone else did not diminish what He has for you. Your rizq is written. Your moment is coming. Instead of coveting, say Masha\'Allah, make dua for them — and watch your own heart heal.',
-    ref: 'Surah An-Nisa (4:32)'
-  }
-];
-
-// ── NAV ───────────────────────────────────────────────────────────────────────
-function goToMain() {
-  document.getElementById('entryPage').classList.replace('visible','hidden');
-  document.getElementById('mainPage').classList.replace('hidden','visible');
-  document.getElementById('mainPage').scrollTop = 0;
-}
-
-function goToEntry() {
-  document.getElementById('mainPage').classList.replace('visible','hidden');
-  document.getElementById('entryPage').classList.replace('hidden','visible');
-}
-
-// ── RENDER CARDS ──────────────────────────────────────────────────────────────
-function renderCards() {
-  const grid = document.getElementById('cardsGrid');
-  grid.innerHTML = '';
-  PROBLEMS.forEach(p => {
-    const card = document.createElement('div');
-    card.className = 'problem-card';
-    card.innerHTML = `
-      <span class="card-icon">${p.icon}</span>
-      <div class="card-title">${p.title}</div>
-      <div class="card-arabic">${p.arabic}</div>
-    `;
-    card.addEventListener('click', () => openModal(p));
-    grid.appendChild(card);
-  });
-}
-
-// ── MODAL ─────────────────────────────────────────────────────────────────────
-function openModal(p) {
-  document.getElementById('mIcon').textContent = p.icon;
-  document.getElementById('mTitle').textContent = p.title;
-  document.getElementById('mArabic').textContent = p.ayah;
-  document.getElementById('mTranslit').textContent = p.translit;
-  document.getElementById('mExplain').textContent = p.explanation;
-  document.getElementById('mRef').textContent = '— ' + p.ref;
-  document.getElementById('modalOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeModal() {
-  document.getElementById('modalOverlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-function closeModalOutside(e) {
-  if (e.target === document.getElementById('modalOverlay')) closeModal();
-}
-
-// ── STAR CANVAS ───────────────────────────────────────────────────────────────
-(function initStars() {
+// ══════════════════════════════════════
+// STAR CANVAS
+// ══════════════════════════════════════
+(function(){
   const canvas = document.getElementById('starCanvas');
   const ctx = canvas.getContext('2d');
   let stars = [];
-  let W, H;
-
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
+  function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    initStars();
+  }
+  function initStars(){
     stars = [];
-    for (let i = 0; i < 160; i++) {
+    const count = Math.floor((canvas.width * canvas.height) / 4000);
+    for(let i=0;i<count;i++){
       stars.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 1.4 + 0.2,
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*1.4+0.3,
         a: Math.random(),
-        speed: Math.random() * 0.008 + 0.002,
-        phase: Math.random() * Math.PI * 2
+        speed: Math.random()*0.008+0.003,
+        phase: Math.random()*Math.PI*2
       });
     }
   }
-
-  function draw(t) {
-    ctx.clearRect(0, 0, W, H);
-    stars.forEach(s => {
-      s.a = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+  function draw(t){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach(s=>{
+      const alpha = 0.3 + 0.7*Math.abs(Math.sin(s.phase + t*s.speed));
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      const grd = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3);
-      grd.addColorStop(0, `rgba(240,208,128,${s.a})`);
-      grd.addColorStop(1, 'rgba(240,208,128,0)');
-      ctx.fillStyle = grd;
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(201,168,76,${alpha})`;
       ctx.fill();
     });
     requestAnimationFrame(draw);
   }
-
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize',resize);
   resize();
   requestAnimationFrame(draw);
 })();
 
-// ── FLOATING PARTICLES ────────────────────────────────────────────────────────
-(function initParticles() {
-  const container = document.getElementById('particlesContainer');
-  for (let i = 0; i < 12; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'float-particle';
-    const size = Math.random() * 6 + 2;
-    dot.style.cssText = `
-      width:${size}px;height:${size}px;
-      left:${Math.random()*100}%;
-      animation-duration:${Math.random()*12+8}s;
-      animation-delay:${Math.random()*8}s;
-    `;
-    container.appendChild(dot);
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+const categories = [
+  {
+    icon:'🧠', label:'Mental & Emotional',
+    problems:[
+      {
+        name:'Depression', emoji:'😔',
+        ref:'Surah Az-Zumar 39:53',
+        arabic:'قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ',
+        roman:"Qul yā ʿibādiyalladhīna asrafū ʿalā anfusihim lā taqnaṭū mir raḥmatillāh",
+        english:"Say: O My servants who have exceeded the limits against themselves, do not despair of the mercy of Allah.",
+        romanExp:"Keh do: Aye mere woh bande jo apni jaanon par zyadti kar chuke hain, Allah ki rehmat se na'umeed mat ho."
+      },
+      {
+        name:'Anxiety', emoji:'😰',
+        ref:'Surah Al-Baqarah 2:286',
+        arabic:'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+        roman:"Lā yukallifullaahu nafsan illā wusʿahā",
+        english:"Allah does not burden a soul beyond that it can bear.",
+        romanExp:"Allah kisi bhi insaan par uski taaqat se zyada bojh nahi dalta."
+      },
+      {
+        name:'Overthinking', emoji:'🌀',
+        ref:'Surah Al-Imran 3:154',
+        arabic:'وَتَوَكَّلْ عَلَى اللَّهِ ۚ وَكَفَىٰ بِاللَّهِ وَكِيلًا',
+        roman:"Wa tawakkal ʿalallāh, wa kafā billāhi wakīlā",
+        english:"And put your trust in Allah, and sufficient is Allah as a Disposer of affairs.",
+        romanExp:"Aur Allah par bharosa karo, aur Allah hi kaafi hai kaamdaari karne ke liye."
+      },
+      {
+        name:'Stress', emoji:'😤',
+        ref:'Surah Ash-Sharh 94:5-6',
+        arabic:'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا',
+        roman:"Fa-inna maʿal ʿusri yusrā. Inna maʿal ʿusri yusrā",
+        english:"So verily, with hardship comes ease. Verily, with hardship comes ease.",
+        romanExp:"Yaqeenan mushkil ke saath aasaani bhi hai. Beshak mushkil ke saath aasaani bhi hai."
+      },
+      {
+        name:'Loneliness', emoji:'🌑',
+        ref:'Surah Al-Baqarah 2:186',
+        arabic:'وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ',
+        roman:"Wa idhā saʾalaka ʿibādī ʿannī fa-innī qarīb",
+        english:"And when My servants ask you about Me, indeed I am near.",
+        romanExp:"Aur jab mere bande mujhse mere baare mein poochhen, to beshak main qareeb hoon."
+      },
+      {
+        name:'Sadness', emoji:'💧',
+        ref:'Surah Yusuf 12:86',
+        arabic:'إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ',
+        roman:"Innamā ashkū baththī wa ḥuznī ilallāh",
+        english:"I only complain of my suffering and my grief to Allah.",
+        romanExp:"Main apna dard aur gham sirf Allah ke saamne pesh karta hoon."
+      },
+      {
+        name:'Low Self-Esteem', emoji:'🪞',
+        ref:'Surah At-Tin 95:4',
+        arabic:'لَقَدْ خَلَقْنَا الْإِنسَانَ فِي أَحْسَنِ تَقْوِيمٍ',
+        roman:"Laqad khalaqnal insāna fī aḥsani taqwīm",
+        english:"We have certainly created man in the best of stature.",
+        romanExp:"Hum ne insaan ko beh-tareen saancha mein banaya hai."
+      },
+      {
+        name:'Anger', emoji:'🔥',
+        ref:'Surah Al-Imran 3:134',
+        arabic:'وَالْكَاظِمِينَ الْغَيْظَ وَالْعَافِينَ عَنِ النَّاسِ',
+        roman:"Wal-kāẓimīnal ghayẓa wal-ʿāfīna ʿanin-nās",
+        english:"Those who suppress anger and pardon the people.",
+        romanExp:"Woh log jo gusse ko roke rakhte hain aur logon ko maaf karte hain."
+      },
+      {
+        name:'Regret', emoji:'⏳',
+        ref:'Surah Az-Zumar 39:53',
+        arabic:'إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ',
+        roman:"Innallāha yaghfirudh-dhunūba jamīʿā, innahu huwal ghafūrur raḥīm",
+        english:"Indeed, Allah forgives all sins. Indeed, it is He who is the Forgiving, the Merciful.",
+        romanExp:"Beshak Allah tamam gunaahon ko maaf kar deta hai. Wahi Bakhshne wala, Meherbaan hai."
+      },
+      {
+        name:'Lack of Motivation', emoji:'💤',
+        ref:'Surah Al-Inshirah 94:7-8',
+        arabic:'فَإِذَا فَرَغْتَ فَانصَبْ ۝ وَإِلَىٰ رَبِّكَ فَارْغَب',
+        roman:"Fa-idhā faraghta fanṣab, wa ilā rabbika farghab",
+        english:"So when you have finished your duties, then stand up for worship. And to your Lord direct your longing.",
+        romanExp:"Jab tum ek kaam se farig ho jao, to ibadat mein lag jao. Aur apne Rabb ki taraf raghbat karo."
+      }
+    ]
+  },
+  {
+    icon:'❤️', label:'Relationship',
+    problems:[
+      {
+        name:'Heartbreak', emoji:'💔',
+        ref:'Surah Al-Baqarah 2:216',
+        arabic:'وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ',
+        roman:"Wa ʿasā an takrahū shay'an wa huwa khayrun lakum",
+        english:"Perhaps you dislike a thing and it is good for you.",
+        romanExp:"Shayad tum kisi cheez ko napasand karo aur woh tumhare liye behtar ho."
+      },
+      {
+        name:'Trust Issues', emoji:'🔒',
+        ref:'Surah At-Talaq 65:3',
+        arabic:'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ',
+        roman:"Wa man yatawakkal ʿalallāhi fa-huwa ḥasbuh",
+        english:"And whoever relies upon Allah, then He is sufficient for him.",
+        romanExp:"Aur jo Allah par bharosa kare, to woh uske liye kaafi hai."
+      },
+      {
+        name:'Toxic Relationships', emoji:'⚠️',
+        ref:'Surah Al-Kahf 18:28',
+        arabic:'وَلَا تَعْدُ عَيْنَاكَ عَنْهُمْ تُرِيدُ زِينَةَ الْحَيَاةِ الدُّنْيَا',
+        roman:"Wa lā taʿdu ʿaynāka ʿanhum turīdu zīnatal ḥayātid dunyā",
+        english:"And do not let your eyes pass beyond them, desiring adornments of the worldly life.",
+        romanExp:"Apni aankhen unse hat kar duniya ki zeenat ki taraf mat phera."
+      },
+      {
+        name:'Family Problems', emoji:'🏠',
+        ref:'Surah An-Nisa 4:36',
+        arabic:'وَبِالْوَالِدَيْنِ إِحْسَانًا',
+        roman:"Wa bil-wālidayni iḥsānā",
+        english:"And to parents, do good.",
+        romanExp:"Aur maata-pita ke saath acha bartao karo."
+      },
+      {
+        name:'Friendship Issues', emoji:'🤝',
+        ref:'Surah Al-Hujurat 49:10',
+        arabic:'إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ',
+        roman:"Innamal mu'minūna ikhwatun fa-aṣliḥū bayna akhawaikum",
+        english:"The believers are but brothers, so make peace between your brothers.",
+        romanExp:"Momin to bhai bhai hain, isliye apne dono bhaiyon ke darmiyan sulah kara do."
+      },
+      {
+        name:'One-Sided Love', emoji:'🌹',
+        ref:'Surah Al-Baqarah 2:216',
+        arabic:'وَعَسَىٰ أَن تُحِبُّوا شَيْئًا وَهُوَ شَرٌّ لَّكُمْ',
+        roman:"Wa ʿasā an tuḥibbū shay'an wa huwa sharrun lakum",
+        english:"And perhaps you love a thing and it is bad for you.",
+        romanExp:"Aur shayad tum kisi cheez se mohabbat karo aur woh tumhare liye nuksandeh ho."
+      },
+      {
+        name:'Breakup Pain', emoji:'🌧️',
+        ref:'Surah Al-Baqarah 2:286',
+        arabic:'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',
+        roman:"Lā yukallifullaahu nafsan illā wusʿahā",
+        english:"Allah does not burden a soul beyond that it can bear.",
+        romanExp:"Allah kisi bhi insaan par uski taaqat se zyada bojh nahi dalta."
+      }
+    ]
+  },
+  {
+    icon:'🎓', label:'Study & Career',
+    problems:[
+      {
+        name:'Lack of Focus', emoji:'🎯',
+        ref:'Surah Al-Muzzammil 73:8',
+        arabic:'وَاذْكُرِ اسْمَ رَبِّكَ وَتَبَتَّلْ إِلَيْهِ تَبْتِيلًا',
+        roman:"Wadhkurisma rabbika wa tabattal ilayhi tabteelā",
+        english:"And remember the name of your Lord and devote yourself to Him with complete devotion.",
+        romanExp:"Aur apne Rabb ka naam yaad karo aur puri tarah se ussi ki taraf jhuk jao."
+      },
+      {
+        name:'Procrastination', emoji:'⏰',
+        ref:'Surah Al-Asr 103:1-3',
+        arabic:'وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ',
+        roman:"Wal-ʿaṣr. Innal insāna lafī khusr",
+        english:"By time. Indeed, mankind is in loss.",
+        romanExp:"Waqt ki qasam. Beshak insaan nuksaan mein hai."
+      },
+      {
+        name:'Fear of Failure', emoji:'😨',
+        ref:'Surah At-Talaq 65:3',
+        arabic:'إِنَّ اللَّهَ بَالِغُ أَمْرِهِ ۚ قَدْ جَعَلَ اللَّهُ لِكُلِّ شَيْءٍ قَدْرًا',
+        roman:"Innallāha bālighu amrih, qad jaʿalallāhu likulli shay'in qadrā",
+        english:"Indeed, Allah will accomplish His purpose. Allah has already set for everything a decreed extent.",
+        romanExp:"Beshak Allah apna kaam poora karta hai. Allah ne har cheez ke liye ek andaza muqarrar kar rakha hai."
+      },
+      {
+        name:'Exam Stress', emoji:'📝',
+        ref:'Surah Ash-Sharh 94:5',
+        arabic:'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا',
+        roman:"Fa-inna maʿal ʿusri yusrā",
+        english:"So verily, with hardship comes ease.",
+        romanExp:"Yaqeenan mushkil ke saath aasaani bhi hoti hai."
+      },
+      {
+        name:'Career Confusion', emoji:'🧭',
+        ref:'Surah Al-Baqarah 2:45',
+        arabic:'وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ',
+        roman:"Wastaʿīnū biṣ-ṣabri waṣ-ṣalāh",
+        english:"Seek help through patience and prayer.",
+        romanExp:"Sabr aur namaz ke zariye madad lo."
+      },
+      {
+        name:'Low Productivity', emoji:'📉',
+        ref:'Surah Al-Jumu\'ah 62:10',
+        arabic:'فَانتَشِرُوا فِي الْأَرْضِ وَابْتَغُوا مِن فَضْلِ اللَّهِ',
+        roman:"Fantashirū fil-arḍi wabtaghū min faḍlillāh",
+        english:"Disperse through the land and seek from the bounty of Allah.",
+        romanExp:"Zamin mein phail jao aur Allah ka fazl talash karo."
+      }
+    ]
+  },
+  {
+    icon:'💰', label:'Financial',
+    problems:[
+      {
+        name:'Rizq Stress', emoji:'😟',
+        ref:'Surah Hud 11:6',
+        arabic:'وَمَا مِن دَابَّةٍ فِي الْأَرْضِ إِلَّا عَلَى اللَّهِ رِزْقُهَا',
+        roman:"Wa mā min dābbatin fil-arḍi illā ʿalallāhi rizquhā",
+        english:"And there is no creature on earth but that upon Allah is its provision.",
+        romanExp:"Aur zameen par koi bhi jandar nahi magar uski rizq Allah par hai."
+      },
+      {
+        name:'Poverty', emoji:'🪙',
+        ref:'Surah Ibrahim 14:7',
+        arabic:'لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ',
+        roman:"La-in shakartum la-azīdannakum",
+        english:"If you are grateful, I will surely increase you in favor.",
+        romanExp:"Agar tum shukar karo gay to main tumhe aur zyada doon ga."
+      },
+      {
+        name:'Debt', emoji:'📋',
+        ref:'Surah Al-Baqarah 2:280',
+        arabic:'وَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ',
+        roman:"Wa in kāna dhū ʿusratin fa-naẓiratun ilā maysarah",
+        english:"And if someone is in hardship, then wait until a time of ease.",
+        romanExp:"Aur agar koi tangdast ho to aasaani tak ki mohlat do."
+      },
+      {
+        name:'Joblessness', emoji:'🚪',
+        ref:'Surah Az-Zariyat 51:22',
+        arabic:'وَفِي السَّمَاءِ رِزْقُكُمْ وَمَا تُوعَدُونَ',
+        roman:"Wa fis-samā'i rizqukum wa mā tūʿadūn",
+        english:"And in the heaven is your provision and whatever you are promised.",
+        romanExp:"Aur aasman mein tumhari rizq hai aur woh bhi jo tumse wada kiya gaya hai."
+      },
+      {
+        name:'Financial Insecurity', emoji:'💸',
+        ref:'Surah At-Talaq 65:3',
+        arabic:'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ',
+        roman:"Wa man yatawakkal ʿalallāhi fa-huwa ḥasbuh",
+        english:"And whoever relies upon Allah, then He is sufficient for him.",
+        romanExp:"Aur jo Allah par bharosa kare, to woh uske liye kaafi hai."
+      }
+    ]
+  },
+  {
+    icon:'🌍', label:'Social',
+    problems:[
+      {
+        name:'Fear of People', emoji:'👥',
+        ref:'Surah Al-Ahzab 33:39',
+        arabic:'الَّذِينَ يُبَلِّغُونَ رِسَالَاتِ اللَّهِ وَيَخْشَوْنَهُ وَلَا يَخْشَوْنَ أَحَدًا إِلَّا اللَّهَ',
+        roman:"Alladhīna yuballigūna risālātillāhi wa yakhshawnahu wa lā yakhshawna aḥadan illallāh",
+        english:"Those who convey the messages of Allah and fear Him and do not fear anyone but Allah.",
+        romanExp:"Woh log jo Allah ke paigham pahunchate hain aur sirf ussi se darte hain, kisi aur se nahi."
+      },
+      {
+        name:'Social Anxiety', emoji:'😶',
+        ref:'Surah Al-Imran 3:160',
+        arabic:'إِن يَنصُرْكُمُ اللَّهُ فَلَا غَالِبَ لَكُمْ',
+        roman:"In yanṣurkumullāhu falā ghāliba lakum",
+        english:"If Allah should aid you, no one can overcome you.",
+        romanExp:"Agar Allah tumari madad kare to koi tumpar ghalib nahi ho sakta."
+      },
+      {
+        name:'Comparison', emoji:'⚖️',
+        ref:'Surah An-Nisa 4:32',
+        arabic:'وَلَا تَتَمَنَّوْا مَا فَضَّلَ اللَّهُ بِهِ بَعْضَكُمْ عَلَىٰ بَعْضٍ',
+        roman:"Wa lā tatamannaw mā faḍḍalallāhu bihi baʿḍakum ʿalā baʿḍ",
+        english:"Do not wish for what Allah has given some of you over others.",
+        romanExp:"Dusron ko jo Allah ne diya hai uski tamanna mat karo."
+      },
+      {
+        name:'Jealousy', emoji:'😒',
+        ref:'Surah Al-Falaq 113:5',
+        arabic:'وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ',
+        roman:"Wa min sharri ḥāsidin idhā ḥasad",
+        english:"And from the evil of an envier when he envies.",
+        romanExp:"Aur hasad karne wale ki burai se jab woh hasad kare."
+      },
+      {
+        name:'Feeling Judged', emoji:'👁️',
+        ref:'Surah Al-Hujurat 49:13',
+        arabic:'إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ',
+        roman:"Inna akramakum ʿindallāhi atqākum",
+        english:"Indeed, the most noble of you in the sight of Allah is the most righteous of you.",
+        romanExp:"Beshak Allah ke nazdeek tum mein se izzat wala woh hai jo sabse zyada taqwa wala hai."
+      },
+      {
+        name:'Low Confidence', emoji:'🌱',
+        ref:'Surah Al-Imran 3:139',
+        arabic:'وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ',
+        roman:"Wa lā tahinū wa lā taḥzanū wa antumul aʿlawna in kuntum mu'minīn",
+        english:"Do not weaken and do not grieve, and you will be superior if you are believers.",
+        romanExp:"Kamzor mat paro aur gham mat karo, tum hi ghalib ho agar tum momin ho."
+      }
+    ]
+  },
+   {
+    icon:'🕌', label:'Spiritual',
+    problems:[
+      {
+        name:'Weak Imaan', emoji:'🌙',
+        ref:'Surah Al-Anfal 8:2',
+        arabic:'إِنَّمَا الْمُؤْمِنُونَ الَّذِينَ إِذَا ذُكِرَ اللَّهُ وَجِلَتْ قُلُوبُهُمْ',
+        roman:"Innamal mu'minūnalladhīna idhā dhukurallāhu wajilat qulūbuhum",
+        english:"The believers are only those who, when Allah is mentioned, their hearts tremble.",
+        romanExp:"Woh hi asli momin hain jab Allah ka zikr hota hai to unke dil kaamp jaate hain."
+      },
+      {
+        name:'Lack of Focus in Prayer', emoji:'🙏',
+        ref:'Surah Al-Mu\'minun 23:2',
+        arabic:'الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ',
+        roman:"Alladhīna hum fī ṣalātihim khāshiʿūn",
+        english:"Those who are humbly submissive in their prayers.",
+        romanExp:"Woh jo apni namazoon mein jhuke hue aur khuzu wale hain."
+      },
+      {
+        name:'Habit of Sinning', emoji:'⛓️',
+        ref:'Surah An-Nisa 4:110',
+        arabic:'وَمَن يَعْمَلْ سُوءًا أَوْ يَظْلِمْ نَفْسَهُ ثُمَّ يَسْتَغْفِرِ اللَّهَ يَجِدِ اللَّهَ غَفُورًا رَّحِيمًا',
+        roman:"Wa man yaʿmal sū'an aw yaẓlim nafsahu thumma yastaghfirillāha yajidillāha ghafūran raḥīmā",
+        english:"And whoever does evil or wrongs himself but then seeks forgiveness of Allah will find Allah Forgiving and Merciful.",
+        romanExp:"Jis ne burai ki ya apne aap par zulm kiya, phir Allah se maafi maangi, to Allah ko Bakhshne wala Meherbaan paayega."
+      },
+      {
+        name:'Feeling Far From Allah', emoji:'🌌',
+        ref:'Surah Qaf 50:16',
+        arabic:'وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ حَبْلِ الْوَرِيدِ',
+        roman:"Wa naḥnu aqrabu ilayhi min ḥablil warīd",
+        english:"And We are closer to him than his jugular vein.",
+        romanExp:"Aur Hum usse uski gale ki rag se bhi zyada qareeb hain."
+      },
+      {
+        name:'Doubts (Waswasa)', emoji:'💭',
+        ref:'Surah Al-Hajj 22:54',
+        arabic:'وَإِنَّ اللَّهَ لَهَادِ الَّذِينَ آمَنُوا إِلَىٰ صِرَاطٍ مُّسْتَقِيمٍ',
+        roman:"Wa innallāha la-hādilladhīna āmanū ilā ṣirāṭim mustaqīm",
+        english:"And indeed, Allah is the Guide of those who have believed to a straight path.",
+        romanExp:"Aur beshak Allah imaan waalon ko seedhe raaste ki taraf hidayat deta hai."
+      },
+      {
+        name:'Lack of Trust in Allah', emoji:'🤲',
+        ref:'Surah At-Talaq 65:3',
+        arabic:'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ',
+        roman:"Wa man yatawakkal ʿalallāhi fa-huwa ḥasbuh, innallāha bālighu amrih",
+        english:"And whoever relies upon Allah, then He is sufficient for him. Indeed, Allah will accomplish His purpose.",
+        romanExp:"Jo Allah par tawaakul kare, woh uske liye kaafi hai. Beshak Allah apna kaam zaroor poora karta hai."
+      }
+    ]
   }
-})();
+];
 
-// ── INIT ──────────────────────────────────────────────────────────────────────
-renderCards();
+// ══════════════════════════════════════
+// RENDER CATEGORIES
+// ══════════════════════════════════════
+function renderCategories(){
+  const container = document.getElementById('categoriesContainer');
+  container.innerHTML = '';
+  categories.forEach((cat, ci) => {
+    const block = document.createElement('div');
+    block.className = 'category-block';
+
+    const label = document.createElement('div');
+    label.className = 'cat-label';
+    label.innerHTML = `<span class="cat-label-icon">${cat.icon}</span><span class="cat-label-text">${cat.label}</span><div class="cat-label-line"></div>`;
+    block.appendChild(label);
+
+    const grid = document.createElement('div');
+    grid.className = 'cards-grid';
+
+    cat.problems.forEach((prob, pi) => {
+      const card = document.createElement('div');
+      card.className = 'problem-card';
+      card.style.animationDelay = `${(ci*0.08 + pi*0.05).toFixed(2)}s`;
+      card.innerHTML = `<span class="card-emoji">${prob.emoji}</span><div class="card-name">${prob.name}</div><div class="card-tap">Tap to read Ayah</div>`;
+      card.addEventListener('click', () => openModal(prob));
+      grid.appendChild(card);
+    });
+
+    block.appendChild(grid);
+    container.appendChild(block);
+  });
+}
+
+// ══════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════
+function openModal(prob){
+  document.getElementById('mProblem').textContent = prob.name;
+  document.getElementById('mRef').textContent = '✦ ' + prob.ref + ' ✦';
+  document.getElementById('mArabic').textContent = prob.arabic;
+  document.getElementById('mRoman').textContent = prob.roman;
+  document.getElementById('mEnglish').textContent = '"' + prob.english + '"';
+  document.getElementById('mRomanExp').textContent = prob.romanExp;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModalDirect(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModal(e){
+  if(e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+
+// ══════════════════════════════════════
+// PAGE NAVIGATION
+// ══════════════════════════════════════
+function showMain(){
+  document.getElementById('entryPage').classList.remove('active');
+  const mp = document.getElementById('mainPage');
+  mp.classList.add('active');
+  if(!mp.dataset.rendered){
+    renderCategories();
+    mp.dataset.rendered = '1';
+  }
+  window.scrollTo(0,0);
+}
+function showEntry(){
+  document.getElementById('mainPage').classList.remove('active');
+  document.getElementById('entryPage').classList.add('active');
+  window.scrollTo(0,0);
+}
 </script>
 </body>
 </html>
