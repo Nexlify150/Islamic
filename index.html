@@ -2,793 +2,699 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Islamic Healing — Find Peace Through Qur'an</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --gold: #C9A84C;
-    --gold-light: #F0C96A;
-    --gold-dim: #8B6914;
-    --green-deep: #0A1F0A;
-    --green-dark: #0D2B0D;
-    --green-mid: #14451A;
-    --green-accent: #1E6B27;
-    --black: #050A05;
-    --white: #F5F0E8;
-    --cream: #EAE0CC;
-    --text-muted: #A89070;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:'Lato',sans-serif;
-    background:var(--black);
-    color:var(--white);
-    overflow-x:hidden;
-    min-height:100vh;
-  }
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#d4af37;
+  --gold2:#f0d060;
+  --emerald:#00c47a;
+  --emerald2:#00ff9d;
+  --deep:#0a0a0f;
+  --surface:rgba(255,255,255,0.04);
+  --glass:rgba(255,255,255,0.07);
+  --glow-gold:0 0 20px rgba(212,175,55,0.5);
+  --glow-em:0 0 20px rgba(0,196,122,0.5);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--deep);
+  color:#e8e0cc;
+  font-family:'Lato',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
 
-  /* ── PARTICLES ── */
-  #stars-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+/* ===== CANVAS BACKGROUND ===== */
+#bgCanvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;
+}
 
-  /* ── MOSQUE SVG BG ── */
-  .mosque-bg{
-    position:fixed;bottom:0;left:0;width:100%;z-index:1;pointer-events:none;opacity:0.18;
-  }
+/* ===== PAGES ===== */
+.page{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+}
+.page.active{display:flex}
 
-  /* ── CRESCENT ── */
-  .crescent-fixed{
-    position:fixed;top:30px;right:30px;z-index:2;pointer-events:none;
-    animation:float 6s ease-in-out infinite;
-  }
-  @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+/* ===== ENTRY PAGE ===== */
+#entryPage{
+  justify-content:center;
+  padding:40px 24px;
+  text-align:center;
+}
+.entry-moon{
+  font-size:64px;
+  animation:floatMoon 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 20px var(--gold));
+  margin-bottom:16px;
+}
+@keyframes floatMoon{
+  0%,100%{transform:translateY(0) rotate(-5deg)}
+  50%{transform:translateY(-14px) rotate(5deg)}
+}
+.entry-title{
+  font-family:'Cinzel',serif;
+  font-size:clamp(22px,6vw,34px);
+  font-weight:700;
+  color:var(--gold);
+  text-shadow:0 0 30px rgba(212,175,55,0.8);
+  line-height:1.3;
+  margin-bottom:10px;
+  animation:fadeUp 1s ease both;
+}
+.entry-sub{
+  font-family:'Cinzel',serif;
+  font-size:clamp(13px,3.5vw,18px);
+  color:var(--emerald);
+  text-shadow:0 0 20px rgba(0,196,122,0.7);
+  margin-bottom:8px;
+  animation:fadeUp 1.2s ease both;
+}
+.entry-arabic{
+  font-family:'Amiri',serif;
+  font-size:clamp(18px,5vw,28px);
+  color:rgba(212,175,55,0.7);
+  direction:rtl;
+  margin-bottom:32px;
+  animation:fadeUp 1.4s ease both;
+  line-height:1.8;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.mosque-silhouette{
+  width:100%;max-width:360px;
+  margin:0 auto 32px;
+  animation:fadeUp 1.6s ease both;
+  opacity:0.8;
+}
+.enter-btn{
+  font-family:'Cinzel',serif;
+  font-size:16px;
+  font-weight:600;
+  color:var(--deep);
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border:none;
+  border-radius:50px;
+  padding:16px 48px;
+  cursor:pointer;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  box-shadow:0 0 30px rgba(212,175,55,0.6),0 4px 20px rgba(0,0,0,0.4);
+  animation:fadeUp 1.8s ease both, pulseBtn 2.5s ease-in-out 2s infinite;
+  transition:transform 0.2s,box-shadow 0.2s;
+  position:relative;overflow:hidden;
+}
+.enter-btn::before{
+  content:'';position:absolute;top:-50%;left:-60%;
+  width:40%;height:200%;
+  background:rgba(255,255,255,0.25);
+  transform:skewX(-20deg);
+  animation:shimmer 3s ease-in-out 2s infinite;
+}
+@keyframes shimmer{
+  0%{left:-60%}100%{left:130%}
+}
+@keyframes pulseBtn{
+  0%,100%{box-shadow:0 0 30px rgba(212,175,55,0.6),0 4px 20px rgba(0,0,0,0.4)}
+  50%{box-shadow:0 0 50px rgba(212,175,55,0.9),0 4px 30px rgba(0,0,0,0.5)}
+}
+.enter-btn:active{transform:scale(0.97)}
 
-  /* ──────────────────────────────
-     ENTRY PAGE
-  ────────────────────────────── */
-  #entry-page{
-    position:fixed;inset:0;z-index:100;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    background:radial-gradient(ellipse at 50% 60%, #0D2B0D 0%, #050A05 70%);
-    transition:opacity 0.8s ease, transform 0.8s ease;
-  }
-  #entry-page.hide{opacity:0;transform:scale(1.05);pointer-events:none;}
+/* ===== MAIN PAGE ===== */
+#mainPage{padding:0 0 100px}
+.main-header{
+  width:100%;
+  background:linear-gradient(180deg,rgba(10,10,15,0.98) 0%,rgba(10,10,15,0.85) 100%);
+  border-bottom:1px solid rgba(212,175,55,0.2);
+  padding:20px 20px 16px;
+  text-align:center;
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(20px);
+}
+.header-moon{font-size:28px;line-height:1}
+.header-title{
+  font-family:'Cinzel',serif;
+  font-size:17px;
+  color:var(--gold);
+  text-shadow:0 0 15px rgba(212,175,55,0.6);
+  margin-top:4px;
+}
+.header-sub{
+  font-size:11px;
+  color:var(--emerald);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-top:2px;
+}
 
-  .entry-bismillah{
-    font-family:'Amiri',serif;
-    font-size:clamp(22px,5vw,40px);
-    color:var(--gold);
-    text-align:center;
-    letter-spacing:2px;
-    margin-bottom:18px;
-    text-shadow:0 0 30px rgba(201,168,76,0.5);
-    animation:glow-pulse 3s ease-in-out infinite;
-  }
-  @keyframes glow-pulse{0%,100%{text-shadow:0 0 20px rgba(201,168,76,0.4);}50%{text-shadow:0 0 50px rgba(201,168,76,0.9),0 0 80px rgba(201,168,76,0.3);}}
+/* DAILY AYAH BANNER */
+.daily-ayah{
+  margin:20px 16px 0;
+  background:linear-gradient(135deg,rgba(212,175,55,0.08),rgba(0,196,122,0.08));
+  border:1px solid rgba(212,175,55,0.3);
+  border-radius:16px;
+  padding:16px;
+  text-align:center;
+  backdrop-filter:blur(10px);
+  animation:fadeUp 0.6s ease;
+}
+.da-label{
+  font-size:10px;letter-spacing:3px;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:8px;
+}
+.da-arabic{
+  font-family:'Amiri',serif;
+  font-size:20px;direction:rtl;
+  color:var(--gold2);
+  line-height:1.8;margin-bottom:6px;
+}
+.da-english{
+  font-size:12px;color:#b0a88a;
+  font-style:italic;line-height:1.5;
+}
 
-  .entry-title{
-    font-family:'Cinzel',serif;
-    font-size:clamp(28px,7vw,64px);
-    font-weight:700;
-    text-align:center;
-    background:linear-gradient(135deg,var(--gold-light),var(--gold),var(--gold-dim));
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-    line-height:1.15;
-    margin-bottom:14px;
-    letter-spacing:1px;
-    animation:fadeUp 1s ease 0.3s both;
-  }
-  .entry-subtitle{
-    font-size:clamp(14px,3vw,20px);
-    color:var(--text-muted);
-    text-align:center;
-    letter-spacing:3px;
-    text-transform:uppercase;
-    margin-bottom:50px;
-    animation:fadeUp 1s ease 0.5s both;
-  }
-  @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+/* CATEGORIES */
+.cat-title{
+  font-family:'Cinzel',serif;
+  font-size:13px;
+  color:var(--gold);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:24px 20px 12px;
+  border-bottom:1px solid rgba(212,175,55,0.15);
+  margin:0 16px;
+  display:flex;align-items:center;gap:8px;
+}
+.cat-icon{font-size:18px}
 
-  .enter-btn{
-    font-family:'Cinzel',serif;
-    font-size:15px;
-    letter-spacing:3px;
-    color:var(--black);
-    background:linear-gradient(135deg,var(--gold-light),var(--gold));
-    border:none;
-    padding:16px 50px;
-    border-radius:50px;
-    cursor:pointer;
-    transition:all 0.3s ease;
-    box-shadow:0 0 30px rgba(201,168,76,0.4);
-    animation:fadeUp 1s ease 0.7s both;
-    text-transform:uppercase;
-  }
-  .enter-btn:hover{
-    transform:translateY(-3px) scale(1.04);
-    box-shadow:0 0 60px rgba(201,168,76,0.7);
-  }
-  .entry-crescent{
-    font-size:clamp(60px,15vw,120px);
-    margin-bottom:10px;
-    animation:float 5s ease-in-out infinite;
-    filter:drop-shadow(0 0 30px rgba(201,168,76,0.6));
-  }
+/* PROBLEM CARDS GRID */
+.cards-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  padding:12px 16px 4px;
+}
+.prob-card{
+  background:var(--glass);
+  border:1px solid rgba(212,175,55,0.15);
+  border-radius:14px;
+  padding:14px 12px;
+  cursor:pointer;
+  backdrop-filter:blur(12px);
+  transition:all 0.3s ease;
+  text-align:center;
+  animation:cardIn 0.5s ease both;
+  position:relative;overflow:hidden;
+}
+.prob-card::before{
+  content:'';position:absolute;
+  inset:0;border-radius:14px;
+  background:linear-gradient(135deg,rgba(212,175,55,0.05),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.prob-card:hover::before,.prob-card:active::before{opacity:1}
+.prob-card:hover,.prob-card:active{
+  border-color:rgba(212,175,55,0.5);
+  box-shadow:0 0 20px rgba(212,175,55,0.2),inset 0 0 20px rgba(212,175,55,0.05);
+  transform:translateY(-2px);
+}
+@keyframes cardIn{
+  from{opacity:0;transform:translateY(20px) scale(0.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.card-emoji{font-size:24px;margin-bottom:6px}
+.card-name{
+  font-size:12px;font-weight:700;
+  color:#e8e0cc;line-height:1.3;
+}
+.card-ref{font-size:9px;color:var(--emerald);margin-top:3px;opacity:0.8}
 
-  /* ──────────────────────────────
-     MAIN SITE
-  ────────────────────────────── */
-  #main-site{
-    position:relative;z-index:10;
-    display:none;
-    opacity:0;
-    transition:opacity 0.8s ease;
-  }
-  #main-site.show{display:block;}
-  #main-site.visible{opacity:1;}
+/* ===== MODAL ===== */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.85);
+  z-index:200;
+  display:none;align-items:flex-end;
+  backdrop-filter:blur(8px);
+}
+.modal-overlay.open{display:flex}
+.modal-box{
+  background:linear-gradient(160deg,#0e0e18,#0a0a0f);
+  border:1px solid rgba(212,175,55,0.3);
+  border-radius:28px 28px 0 0;
+  width:100%;
+  max-height:88vh;
+  overflow-y:auto;
+  padding:24px 20px 40px;
+  animation:slideUp 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;
+}
+@keyframes slideUp{
+  from{transform:translateY(100%);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+.modal-handle{
+  width:48px;height:4px;
+  background:rgba(212,175,55,0.3);
+  border-radius:4px;
+  margin:0 auto 20px;
+}
+.modal-close{
+  position:absolute;top:20px;right:20px;
+  background:rgba(255,255,255,0.08);
+  border:none;color:#e8e0cc;
+  width:32px;height:32px;border-radius:50%;
+  font-size:18px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.2s;
+}
+.modal-close:hover{background:rgba(255,255,255,0.15)}
+.modal-problem{
+  font-family:'Cinzel',serif;
+  font-size:22px;
+  color:var(--gold);
+  text-shadow:0 0 20px rgba(212,175,55,0.5);
+  text-align:center;
+  margin-bottom:6px;
+}
+.modal-emoji{font-size:36px;text-align:center;margin-bottom:16px}
 
-  /* ── NAVBAR ── */
-  nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(5,10,5,0.9);
-    backdrop-filter:blur(20px);
-    border-bottom:1px solid rgba(201,168,76,0.2);
-    padding:14px 20px;
-    display:flex;align-items:center;justify-content:space-between;
-    flex-wrap:wrap;gap:10px;
-  }
-  .nav-logo{
-    font-family:'Cinzel',serif;
-    font-size:clamp(14px,3.5vw,20px);
-    font-weight:700;
-    background:linear-gradient(135deg,var(--gold-light),var(--gold));
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-    letter-spacing:1px;
-  }
-  .nav-links{
-    display:flex;gap:6px;flex-wrap:wrap;justify-content:center;
-  }
-  .nav-links a{
-    color:var(--text-muted);
-    text-decoration:none;
-    font-size:11px;
-    letter-spacing:1.5px;
-    text-transform:uppercase;
-    padding:6px 12px;
-    border:1px solid rgba(201,168,76,0.15);
-    border-radius:20px;
-    transition:all 0.3s;
-  }
-  .nav-links a:hover{color:var(--gold);border-color:var(--gold);}
+.ayah-block{
+  background:linear-gradient(135deg,rgba(212,175,55,0.08),rgba(0,196,122,0.05));
+  border:1px solid rgba(212,175,55,0.2);
+  border-radius:16px;
+  padding:20px 16px;
+  margin-bottom:16px;
+}
+.ayah-ref{
+  font-size:10px;letter-spacing:3px;
+  color:var(--emerald);text-transform:uppercase;
+  text-align:center;margin-bottom:14px;
+}
+.ayah-arabic{
+  font-family:'Amiri',serif;
+  font-size:22px;
+  direction:rtl;
+  text-align:right;
+  color:var(--gold2);
+  line-height:2;
+  border-bottom:1px solid rgba(212,175,55,0.15);
+  padding-bottom:14px;margin-bottom:14px;
+}
+.sec-label{
+  font-size:10px;letter-spacing:2px;
+  color:var(--gold);opacity:0.7;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.roman-text{
+  font-style:italic;
+  color:#b8b099;
+  font-size:13px;
+  line-height:1.7;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  padding-bottom:14px;margin-bottom:14px;
+}
+.meaning-text{
+  color:#e0d8c0;
+  font-size:14px;
+  line-height:1.7;
+  font-weight:400;
+}
 
-  /* ── HERO ── */
-  .hero{
-    text-align:center;
-    padding:60px 20px 40px;
-    position:relative;
-  }
-  .hero-arabic{
-    font-family:'Amiri',serif;
-    font-size:clamp(20px,5vw,36px);
-    color:var(--gold);
-    margin-bottom:16px;
-    text-shadow:0 0 20px rgba(201,168,76,0.4);
-  }
-  .hero-title{
-    font-family:'Cinzel',serif;
-    font-size:clamp(22px,6vw,52px);
-    font-weight:700;
-    background:linear-gradient(135deg,var(--gold-light),var(--gold));
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-    margin-bottom:14px;
-    line-height:1.2;
-  }
-  .hero-sub{
-    font-size:clamp(12px,2.5vw,16px);
-    color:var(--text-muted);
-    letter-spacing:2px;
-    text-transform:uppercase;
-  }
-  .gold-divider{
-    width:120px;height:1px;
-    background:linear-gradient(90deg,transparent,var(--gold),transparent);
-    margin:30px auto;
-  }
+.explanation-block{
+  background:rgba(0,196,122,0.06);
+  border:1px solid rgba(0,196,122,0.2);
+  border-radius:16px;
+  padding:18px 16px;
+}
+.exp-label{
+  font-size:10px;letter-spacing:2px;
+  color:var(--emerald);text-transform:uppercase;
+  margin-bottom:10px;display:flex;align-items:center;gap:6px;
+}
+.explanation-text{
+  font-size:14px;
+  line-height:1.8;
+  color:#c8e8d0;
+}
 
-  /* ── DAILY AYAH ── */
-  .daily-ayah-card{
-    max-width:700px;margin:0 auto 50px;
-    background:rgba(14,45,14,0.5);
-    border:1px solid rgba(201,168,76,0.3);
-    border-radius:20px;
-    padding:28px 24px;
-    backdrop-filter:blur(10px);
-    position:relative;overflow:hidden;
-  }
-  .daily-ayah-card::before{
-    content:'';position:absolute;inset:0;
-    background:linear-gradient(135deg,rgba(201,168,76,0.05),transparent);
-    border-radius:20px;
-  }
-  .daily-label{
-    font-size:10px;letter-spacing:3px;text-transform:uppercase;
-    color:var(--gold);margin-bottom:16px;text-align:center;font-weight:700;
-  }
-  .daily-arabic{
-    font-family:'Amiri',serif;
-    font-size:clamp(18px,4vw,28px);
-    text-align:center;
-    color:var(--cream);
-    line-height:1.8;
-    margin-bottom:12px;
-    direction:rtl;
-  }
-  .daily-meaning{
-    font-size:clamp(12px,2.5vw,14px);
-    color:var(--text-muted);
-    text-align:center;
-    font-style:italic;
-    line-height:1.6;
-  }
-  .daily-ref{
-    font-size:11px;color:var(--gold);text-align:center;margin-top:10px;letter-spacing:1px;
-  }
+/* BACK TO TOP */
+#backTop{
+  position:fixed;bottom:24px;right:20px;
+  z-index:100;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border:none;border-radius:50%;
+  width:44px;height:44px;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(212,175,55,0.5);
+  display:none;align-items:center;justify-content:center;
+  transition:all 0.3s;
+}
+#backTop.show{display:flex}
+#backTop:active{transform:scale(0.92)}
 
-  /* ── TASBIH ── */
-  .tasbih-section{
-    text-align:center;
-    padding:0 20px 50px;
-  }
-  .tasbih-card{
-    display:inline-block;
-    background:rgba(14,45,14,0.4);
-    border:1px solid rgba(201,168,76,0.25);
-    border-radius:20px;
-    padding:24px 36px;
-    backdrop-filter:blur(10px);
-  }
-  .tasbih-label{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;}
-  .tasbih-counter-num{
-    font-family:'Cinzel',serif;
-    font-size:clamp(40px,10vw,72px);
-    color:var(--gold);
-    font-weight:700;
-    margin-bottom:10px;
-    transition:transform 0.1s;
-  }
-  .tasbih-counter-num.bump{transform:scale(1.15);}
-  .tasbih-btn{
-    background:linear-gradient(135deg,var(--gold-light),var(--gold));
-    border:none;color:var(--black);
-    font-family:'Cinzel',serif;font-size:13px;letter-spacing:2px;
-    padding:12px 30px;border-radius:50px;cursor:pointer;
-    transition:all 0.2s;font-weight:700;margin-bottom:10px;display:block;margin:0 auto 10px;
-  }
-  .tasbih-btn:hover{transform:scale(1.05);box-shadow:0 0 25px rgba(201,168,76,0.5);}
-  .tasbih-reset{
-    background:none;border:1px solid rgba(201,168,76,0.3);
-    color:var(--text-muted);font-size:11px;letter-spacing:1px;
-    padding:7px 20px;border-radius:20px;cursor:pointer;transition:all 0.2s;
-  }
-  .tasbih-reset:hover{border-color:var(--gold);color:var(--gold);}
-  .tasbih-word{font-size:12px;color:var(--text-muted);margin-bottom:14px;letter-spacing:1px;}
+/* FOOTER */
+.footer{
+  text-align:center;
+  padding:32px 20px 20px;
+  border-top:1px solid rgba(212,175,55,0.1);
+  margin-top:20px;
+}
+.footer-moon{font-size:28px;margin-bottom:8px}
+.footer-text{font-size:12px;color:rgba(212,175,55,0.6);line-height:1.8}
+.footer-ig{
+  color:var(--emerald);font-weight:700;
+  text-decoration:none;
+}
 
-  /* ── CATEGORIES ── */
-  .section{padding:20px 16px 50px;max-width:900px;margin:0 auto;}
-  .section-title{
-    font-family:'Cinzel',serif;
-    font-size:clamp(15px,3.5vw,22px);
-    color:var(--gold);
-    margin-bottom:20px;
-    padding-left:12px;
-    border-left:3px solid var(--gold);
-    display:flex;align-items:center;gap:10px;
-  }
-  .section-emoji{font-size:20px;}
-  .problems-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
-    gap:10px;
-  }
-  .problem-card{
-    background:rgba(14,45,14,0.35);
-    border:1px solid rgba(201,168,76,0.18);
-    border-radius:14px;
-    padding:14px 12px;
-    cursor:pointer;
-    transition:all 0.3s ease;
-    text-align:center;
-    position:relative;overflow:hidden;
-  }
-  .problem-card::before{
-    content:'';position:absolute;inset:0;
-    background:linear-gradient(135deg,rgba(201,168,76,0.08),transparent);
-    opacity:0;transition:opacity 0.3s;
-  }
-  .problem-card:hover{
-    border-color:rgba(201,168,76,0.6);
-    transform:translateY(-4px);
-    box-shadow:0 8px 30px rgba(201,168,76,0.15);
-  }
-  .problem-card:hover::before{opacity:1;}
-  .problem-name{
-    font-size:12px;font-weight:700;color:var(--cream);
-    margin-bottom:5px;line-height:1.3;
-  }
-  .problem-ref{
-    font-size:10px;color:var(--gold);letter-spacing:0.5px;
-  }
-
-  /* ── MODAL ── */
-  .modal-overlay{
-    display:none;
-    position:fixed;inset:0;z-index:200;
-    background:rgba(0,0,0,0.85);
-    backdrop-filter:blur(8px);
-    align-items:center;justify-content:center;
-    padding:20px;
-    overflow-y:auto;
-  }
-  .modal-overlay.open{display:flex;}
-  .modal-box{
-    background:linear-gradient(145deg,#0D2B0D,#050A05);
-    border:1px solid rgba(201,168,76,0.4);
-    border-radius:24px;
-    max-width:680px;
-    width:100%;
-    padding:clamp(24px,5vw,44px);
-    position:relative;
-    animation:modalIn 0.4s ease;
-    margin:auto;
-  }
-  @keyframes modalIn{from{opacity:0;transform:scale(0.9) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
-  .modal-close{
-    position:absolute;top:16px;right:18px;
-    background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);
-    color:var(--gold);font-size:18px;width:36px;height:36px;
-    border-radius:50%;cursor:pointer;transition:all 0.2s;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .modal-close:hover{background:rgba(201,168,76,0.3);}
-  .modal-problem-title{
-    font-family:'Cinzel',serif;
-    font-size:clamp(18px,4vw,28px);
-    color:var(--gold);
-    margin-bottom:8px;
-    text-align:center;
-  }
-  .modal-ref{
-    font-size:12px;letter-spacing:2px;color:var(--text-muted);
-    text-align:center;margin-bottom:24px;text-transform:uppercase;
-  }
-  .modal-divider{
-    height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
-    margin:20px 0;
-  }
-  .modal-section-label{
-    font-size:10px;letter-spacing:3px;text-transform:uppercase;
-    color:var(--gold);margin-bottom:10px;font-weight:700;
-  }
-  .modal-arabic{
-    font-family:'Amiri',serif;
-    font-size:clamp(20px,4.5vw,32px);
-    color:var(--cream);
-    line-height:2;
-    text-align:center;
-    direction:rtl;
-    margin-bottom:16px;
-    padding:16px;
-    background:rgba(201,168,76,0.05);
-    border-radius:12px;
-    border:1px solid rgba(201,168,76,0.1);
-  }
-  .modal-transliteration{
-    font-size:clamp(12px,2.5vw,15px);
-    color:var(--text-muted);
-    font-style:italic;
-    line-height:1.7;
-    margin-bottom:16px;
-    padding:12px 16px;
-    background:rgba(14,45,14,0.4);
-    border-radius:12px;
-    border-left:3px solid var(--gold-dim);
-  }
-  .modal-english{
-    font-size:clamp(13px,2.5vw,16px);
-    color:var(--cream);
-    line-height:1.8;
-    margin-bottom:16px;
-    padding:16px;
-    background:rgba(30,107,39,0.1);
-    border-radius:12px;
-    border:1px solid rgba(30,107,39,0.3);
-  }
-  .modal-simple{
-    font-size:clamp(12px,2.5vw,14px);
-    color:var(--text-muted);
-    line-height:1.8;
-    padding:12px 16px;
-    background:rgba(201,168,76,0.05);
-    border-radius:12px;
-    border-left:3px solid var(--gold);
-    font-style:italic;
-  }
-
-  /* ── BACK TO TOP ── */
-  #back-top{
-    position:fixed;bottom:24px;right:20px;z-index:50;
-    background:linear-gradient(135deg,var(--gold-light),var(--gold));
-    color:var(--black);border:none;width:44px;height:44px;
-    border-radius:50%;cursor:pointer;font-size:18px;
-    display:none;align-items:center;justify-content:center;
-    transition:all 0.3s;box-shadow:0 4px 20px rgba(201,168,76,0.4);
-  }
-  #back-top.visible{display:flex;}
-  #back-top:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(201,168,76,0.6);}
-
-  /* ── FOOTER ── */
-  footer{
-    text-align:center;
-    padding:40px 20px;
-    border-top:1px solid rgba(201,168,76,0.15);
-    margin-top:40px;
-  }
-  .footer-arabic{
-    font-family:'Amiri',serif;
-    font-size:clamp(18px,4vw,28px);
-    color:var(--gold);
-    margin-bottom:12px;
-  }
-  .footer-text{font-size:12px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;}
-  .footer-heart{color:var(--gold);}
-
-  /* MOBILE */
-  @media(max-width:480px){
-    .problems-grid{grid-template-columns:repeat(2,1fr);}
-    .tasbih-card{padding:20px 24px;}
-    .daily-ayah-card{margin:0 8px 40px;}
-    .modal-box{padding:24px 18px;}
-    nav{padding:10px 14px;}
-  }
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,0.03)}
+::-webkit-scrollbar-thumb{background:rgba(212,175,55,0.3);border-radius:3px}
 </style>
 </head>
 <body>
 
-<canvas id="stars-canvas"></canvas>
+<canvas id="bgCanvas"></canvas>
 
-<!-- Mosque BG -->
-<div class="mosque-bg">
-<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg" fill="#1E6B27">
-  <path d="M0,320 L0,200 L60,200 L60,180 L80,160 L80,100 L90,80 L100,60 L110,80 L120,100 L120,160 L140,180 L140,200 L160,200 L160,220 L220,220 L220,200 L240,180 L270,120 L275,80 L285,60 L290,40 L295,20 L300,10 L305,20 L310,40 L315,60 L320,80 L325,120 L350,180 L370,200 L390,200 L390,220 L450,220 L450,200 L470,180 L500,150 L520,120 L530,100 L540,120 L550,150 L580,180 L600,200 L630,200 L630,220 L700,220 L700,200 L720,200 L720,180 L740,160 L740,100 L750,80 L760,60 L770,80 L780,100 L780,160 L800,180 L800,200 L820,200 L820,220 L880,220 L880,200 L900,180 L930,100 L935,80 L945,60 L955,40 L960,20 L965,40 L975,60 L985,80 L990,100 L1015,180 L1035,200 L1060,200 L1060,220 L1120,220 L1120,200 L1140,180 L1170,150 L1190,120 L1200,100 L1210,120 L1220,150 L1250,180 L1270,200 L1300,200 L1300,220 L1370,220 L1370,200 L1390,200 L1390,180 L1410,160 L1410,100 L1420,80 L1440,60 L1440,320 Z"/>
-  <circle cx="295" cy="10" r="8" fill="none" stroke="#C9A84C" stroke-width="2"/>
-  <circle cx="960" cy="20" r="8" fill="none" stroke="#C9A84C" stroke-width="2"/>
-  <line x1="295" y1="0" x2="295" y2="10" stroke="#C9A84C" stroke-width="2"/>
-  <line x1="960" y1="8" x2="960" y2="20" stroke="#C9A84C" stroke-width="2"/>
-</svg>
-</div>
+<!-- ENTRY PAGE -->
+<div id="entryPage" class="page active">
+  <div class="entry-moon">🌙</div>
+  <div class="entry-title">Welcome to<br>Islamic Healing</div>
+  <div class="entry-sub">Find Peace Through Qur'an</div>
+  <div class="entry-arabic">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
 
-<!-- Fixed Crescent -->
-<div class="crescent-fixed">
-  <svg width="50" height="50" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M38,8 C30,10 24,18 24,28 C24,40 32,50 44,52 C36,54 28,52 22,46 C14,38 14,26 20,18 C24,12 30,8 38,8 Z" fill="#C9A84C" opacity="0.9"/>
+  <svg class="mosque-silhouette" viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mosqueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#d4af37;stop-opacity:0.6"/>
+        <stop offset="100%" style="stop-color:#d4af37;stop-opacity:0.1"/>
+      </linearGradient>
+    </defs>
+    <!-- Main dome -->
+    <ellipse cx="180" cy="80" rx="55" ry="50" fill="url(#mosqueGrad)"/>
+    <!-- Main building -->
+    <rect x="100" y="100" width="160" height="60" rx="4" fill="url(#mosqueGrad)"/>
+    <!-- Left minaret -->
+    <rect x="82" y="50" width="16" height="110" rx="4" fill="url(#mosqueGrad)"/>
+    <ellipse cx="90" cy="45" rx="12" ry="18" fill="url(#mosqueGrad)"/>
+    <polygon points="90,22 84,45 96,45" fill="#d4af37" opacity="0.7"/>
+    <!-- Right minaret -->
+    <rect x="262" y="50" width="16" height="110" rx="4" fill="url(#mosqueGrad)"/>
+    <ellipse cx="270" cy="45" rx="12" ry="18" fill="url(#mosqueGrad)"/>
+    <polygon points="270,22 264,45 276,45" fill="#d4af37" opacity="0.7"/>
+    <!-- Windows -->
+    <ellipse cx="155" cy="120" rx="10" ry="14" fill="rgba(212,175,55,0.3)"/>
+    <ellipse cx="180" cy="120" rx="10" ry="14" fill="rgba(212,175,55,0.3)"/>
+    <ellipse cx="205" cy="120" rx="10" ry="14" fill="rgba(212,175,55,0.3)"/>
+        <!-- Door arch -->
+    <path d="M165,160 L165,130 Q180,115 195,130 L195,160" fill="rgba(0,196,122,0.25)"/>
+    <!-- Crescent on dome -->
+    <text x="180" y="72" text-anchor="middle" font-size="22" fill="#d4af37" opacity="0.9">☽</text>
   </svg>
+
+  <button class="enter-btn" onclick="enterMain()">✦ Enter Website ✦</button>
 </div>
 
-<!-- ══ ENTRY PAGE ══ -->
-<div id="entry-page">
-  <div class="entry-crescent">🌙</div>
-  <div class="entry-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
-  <div class="entry-title">Islamic Healing</div>
-  <div class="entry-subtitle">Find Peace Through Qur'an</div>
-  <button class="enter-btn" onclick="enterSite()">Enter the Sanctuary</button>
-</div>
-
-<!-- ══ MAIN SITE ══ -->
-<div id="main-site">
-
-  <nav>
-    <div class="nav-logo">🌙 Islamic Healing</div>
-    <div class="nav-links">
-      <a href="#mental">Mental</a>
-      <a href="#heart">Heart</a>
-      <a href="#study">Study</a>
-      <a href="#finance">Finance</a>
-      <a href="#social">Social</a>
-      <a href="#spiritual">Spiritual</a>
-      <a href="#modern">Modern</a>
-    </div>
-  </nav>
-
-  <div class="hero">
-    <div class="hero-arabic">اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ</div>
-    <div class="hero-title">Healing Through the Qur'an</div>
-    <div class="hero-sub">Every pain has a divine remedy</div>
-    <div class="gold-divider"></div>
+<!-- MAIN PAGE -->
+<div id="mainPage" class="page">
+  <div class="main-header">
+    <div class="header-moon">🌙</div>
+    <div class="header-title">Islamic Healing</div>
+    <div class="header-sub">✦ Qur'anic Solutions ✦</div>
   </div>
 
-  <!-- Daily Ayah -->
-  <div style="max-width:900px;margin:0 auto;padding:0 16px;">
-    <div class="daily-ayah-card" id="daily-ayah-card">
-      <div class="daily-label">✦ Daily Ayah ✦</div>
-      <div class="daily-arabic" id="daily-arabic"></div>
-      <div class="daily-meaning" id="daily-meaning"></div>
-      <div class="daily-ref" id="daily-ref"></div>
+  <div class="daily-ayah" id="dailyAyah"></div>
+
+  <div id="categoriesContainer"></div>
+
+  <div class="footer">
+    <div class="footer-moon">☪️</div>
+    <div class="footer-text">
+      Made with ❤️ for the Ummah<br>
+      Created by <strong style="color:var(--gold)">md.farhan</strong><br>
+      Follow on Instagram: <a class="footer-ig" href="https://instagram.com/mdfarhan_313_" target="_blank">@mdfarhan_313_</a>
     </div>
   </div>
+</div>
 
-  <!-- Tasbih -->
-  <div class="tasbih-section">
-    <div class="tasbih-card">
-      <div class="tasbih-label">✦ Tasbih Counter ✦</div>
-      <div class="tasbih-counter-num" id="tasbih-num">0</div>
-      <div class="tasbih-word" id="tasbih-word">سُبْحَانَ اللَّهِ</div>
-      <button class="tasbih-btn" onclick="tasbihClick()">SubhanAllah</button>
-      <br><button class="tasbih-reset" onclick="resetTasbih()">Reset</button>
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal-emoji" id="mEmoji"></div>
+    <div class="modal-problem" id="mProblem"></div>
+    <div class="ayah-block">
+      <div class="ayah-ref" id="mRef"></div>
+      <div class="ayah-arabic" id="mArabic"></div>
+      <div class="sec-label">Roman Transliteration</div>
+      <div class="roman-text" id="mRoman"></div>
+      <div class="sec-label">English Meaning</div>
+      <div class="meaning-text" id="mMeaning"></div>
+    </div>
+    <div class="explanation-block">
+      <div class="exp-label">💬 Simple Explanation</div>
+      <div class="explanation-text" id="mExplanation"></div>
     </div>
   </div>
-
-  <!-- MENTAL & EMOTIONAL -->
-  <div class="section" id="mental">
-    <div class="section-title"><span class="section-emoji">🧠</span> Mental &amp; Emotional</div>
-    <div class="problems-grid" id="grid-mental"></div>
-  </div>
-
-  <!-- RELATIONSHIP -->
-  <div class="section" id="heart">
-    <div class="section-title"><span class="section-emoji">❤️</span> Relationship</div>
-    <div class="problems-grid" id="grid-heart"></div>
-  </div>
-
-  <!-- STUDY & CAREER -->
-  <div class="section" id="study">
-    <div class="section-title"><span class="section-emoji">🎓</span> Study &amp; Career</div>
-    <div class="problems-grid" id="grid-study"></div>
-  </div>
-
-  <!-- FINANCIAL -->
-  <div class="section" id="finance">
-    <div class="section-title"><span class="section-emoji">💰</span> Financial</div>
-    <div class="problems-grid" id="grid-finance"></div>
-  </div>
-
-  <!-- SOCIAL -->
-  <div class="section" id="social">
-    <div class="section-title"><span class="section-emoji">🌍</span> Social</div>
-    <div class="problems-grid" id="grid-social"></div>
-  </div>
-
-  <!-- SPIRITUAL -->
-  <div class="section" id="spiritual">
-    <div class="section-title"><span class="section-emoji">🕌</span> Spiritual</div>
-    <div class="problems-grid" id="grid-spiritual"></div>
-  </div>
-
-  <!-- MODERN PROBLEMS -->
-  <div class="section" id="modern">
-    <div class="section-title"><span class="section-emoji">⚡</span> Modern Problems</div>
-    <div class="problems-grid" id="grid-modern"></div>
-  </div>
-
-  <footer>
-    <div class="footer-arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً</div>
-    <div class="gold-divider"></div>
-    <div class="footer-text">Created with <span class="footer-heart">♥</span> for Islamic Reminder &nbsp;|&nbsp; May Allah guide us all</div>
-  </footer>
 </div>
 
-  <!-- MODAL -->
-<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
-  <div class="modal-box">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-problem-title" id="m-title"></div>
-    <div class="modal-ref" id="m-ref"></div>
-    <div class="modal-divider"></div>
-    <div class="modal-section-label">Arabic Ayah</div>
-    <div class="modal-arabic" id="m-arabic"></div>
-    <div class="modal-section-label">Transliteration</div>
-    <div class="modal-transliteration" id="m-translit"></div>
-    <div class="modal-divider"></div>
-    <div class="modal-section-label">English Translation</div>
-    <div class="modal-english" id="m-english"></div>
-    <div class="modal-section-label">Simple Understanding</div>
-    <div class="modal-simple" id="m-simple"></div>
-  </div>
-</div>
-
-<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
-/* ═══════════════════════════════
-   STARS / PARTICLES
-═══════════════════════════════ */
-const canvas=document.getElementById('stars-canvas');
+// ============================
+// DATA
+// ============================
+const DATA = {
+  "🧠 Mental Health":[
+    {name:"Depression",emoji:"😔",ref:"Surah Az-Zumar 39:53",arabic:"قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ",roman:"Qul yaa 'ibaadiyal-lazeena asrafoo 'alaa anfusihim laa taqnatoo mir-rahmatil-laah; innal-laaha yaghfirudh-dhunooba jamee'aa; innahoo huwal-Ghafoorur-Raheem",meaning:"Say: O My slaves who have wronged their own souls, do not despair of Allah's mercy. Truly Allah forgives all sins. He is the Most Forgiving, Most Merciful.",explanation:"Yaar, jo bhi tune galat kiya ho, chahe kitna bhi bada gunah lage — Allah ka darwaza kabhi band nahi hota. Ye Ayah seedha kehti hai: KABHI mayoos mat hona. Allah SARE gunah maaf karta hai. Bas sachchi tauba karo aur umeed rakhna. Depression ka ilaaj yahi hai — Allah ki rehmat par trust karna."},
+    {name:"Anxiety",emoji:"😰",ref:"Surah At-Talaq 65:3",arabic:"وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ ۚ قَدْ جَعَلَ اللَّهُ لِكُلِّ شَيْءٍ قَدْرًا",roman:"Wa many-yatawakkal 'alal-laahi fahuwa hasbuh; innal-laaha baalighu amrih; qad ja'alal-laahu likulli shay'in qadraa",meaning:"And whoever puts their trust in Allah — He will be sufficient for him. Indeed, Allah will accomplish His purpose. Allah has already set a decreed term for everything.",explanation:"Tension mat lo, yaar! Ye Ayah ek simple cheez kehti hai: Agar tu Allah par bharosa rakhta hai, toh Allah KHUD tere liye kaafi hai. Har cheez ka ek time fix hai — na zyada na kam. Jo hona hai woh hoga. Bas apna kaam karo aur result Allah par chhod do. Anxiety isliye hoti hai kyunki hum sab kuch control karna chahte hain — par control sirf Allah ke haath mein hai."},
+    {name:"Overthinking",emoji:"🌀",ref:"Surah Ar-Ra'd 13:28",arabic:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",roman:"Alaa bidhikril-laahi tatma'innul-quloob",meaning:"Verily, in the remembrance of Allah do hearts find rest.",explanation:"Bhai, zyada sochna band karo — bas Allah ka zikr karo. Ye Ayah seedha kehti hai: Dil ka sukoon sirf Allah ke dhyan mein hai. Jab overthinking aaye, zaban par Allah ka naam lo. Subhan Allah, Alhamdulillah, Allahu Akbar — yehi tera tension killer hai. Koi therapy nahi chahiye — sirf zikr."},
+    {name:"Stress",emoji:"😤",ref:"Surah Ash-Sharh 94:5-6",arabic:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا",roman:"Fa-inna ma'al-'usri yusraa. Inna ma'al-'usri yusraa.",meaning:"Indeed, with hardship comes ease. Indeed, with hardship comes ease.",explanation:"Yaar, Allah ne ek hi baat 2 baar repeat ki — yaani ye pakka wala promise hai! Har takleef ke saath relief bhi aata hai. 'Maa'a' matlab SAATH SAATH — matlab mushkil aur aasaani dono ek waqt chal rahi hain. Stress mein yaad rakhna: ye bhi guzar jaayega. Allah ka waada hai."},
+    {name:"Loneliness",emoji:"🤍",ref:"Surah Al-Baqarah 2:186",arabic:"وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ",roman:"Wa idhaa sa-alaka 'ibaadee 'annee fa-innee qareeb; ujeebu da'watad-daa'i idhaa da'aan",meaning:"And when My servants ask you about Me — Indeed I am near. I respond to the call of the one who calls upon Me.",explanation:"Akela feel ho raha hai? Yaar, Allah kehta hai: Main QARIB hoon! Tu door nahi hai Mujhse. Jab bhi tu dua maangta hai, Main sunta hoon. Koi bhi insaan sath nahi hai — koi baat nahi. Allah hamesha hai, 24/7, bina kisi wait ke. Seedha baat karo Usse — dua karo. Ye Ayah guarantee hai ki tu kabhi truly akela nahi."},
+    {name:"Sadness",emoji:"😢",ref:"Surah At-Tawbah 9:40",arabic:"لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا",roman:"Laa tahzan innallaaha ma'anaa",meaning:"Do not grieve; indeed Allah is with us.",explanation:"Allah ne Apne Nabi ﷺ ko kaha: 'Gham mat kar, Allah hamare saath hai.' Yahi baat aaj tere liye bhi hai. Dukh hota hai, aansu aate hain — sab normal hai. Par yaad rakho: Allah SAATH hai. Is baat se zyada kya taasalli chahiye? Gham mein bhi akela nahi hoon — Allah maujood hai."},
+    {name:"Low Confidence",emoji:"💪",ref:"Surah Aal-e-Imran 3:139",arabic:"وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",roman:"Wa laa tahinoo wa laa tahzanoo wa antumul-a'lawna in kuntum mu'mineen",meaning:"Do not lose heart or grieve — you will be superior if you are true believers.",explanation:"Bhai, himmat mat haaro! Allah khud keh raha hai: Tum UPAR ho, tum strong ho — agar imaan rakho toh. Confidence kisi se maango mat — Allah ne diya hai. Tu believer hai? Toh tu naturally strong hai. Apne aap ko chhota mat samjho. Ye Ayah ek war cry hai Mumins ke liye."},
+    {name:"Anger",emoji:"😡",ref:"Surah Ash-Shura 42:37",arabic:"وَالَّذِينَ يَجْتَنِبُونَ كَبَائِرَ الْإِثْمِ وَالْفَوَاحِشَ وَإِذَا مَا غَضِبُوا هُمْ يَغْفِرُونَ",roman:"Walladheena yajtaniboona kabaa'iral-ithmi wal-fawahisha wa idhaa maa ghadiboo hum yaghfiroon",meaning:"And those who avoid the major sins and indecencies, and when they are angry, they forgive.",explanation:"Allah achhe logon ki sifat batata hai — aur unme se ek hai: GUSSE MEIN MAAF KAR DENA. Gussa aana natural hai, par Allah kehta hai — jo sachcha Momin hai woh gusse mein bhi forgive karta hai. Teri strength yahi hai ki tu gusse mein control rakhta hai. Shaytan chahta hai tu gusse mein galat kare — mat karna."},
+    {name:"Regret",emoji:"😞",ref:"Surah Az-Zumar 39:56",arabic:"أَن تَقُولَ نَفْسٌ يَا حَسْرَتَىٰ عَلَىٰ مَا فَرَّطتُ فِي جَنبِ اللَّهِ",roman:"An taqoola nafsun yaa hasrataa 'alaa maa farrattu fee jambil-laah",meaning:"So that a soul does not say: 'Alas, how I neglected my duty towards Allah.'",explanation:"Ye Ayah ek warning hai ki future mein regret na ho. Matlab abhi waqt hai — apni zindagi theek karo. Jo kal hua, hua — ab aaj se shuru karo. Pichle gunaah par rote raho mat, Allah se tawba karo aur aage badho. Regret tabhi hoti hai jab banda Allah ki taraf nahin moda — toh abhi mod lo."},
+    {name:"Fear",emoji:"😨",ref:"Surah Aal-e-Imran 3:175",arabic:"إِنَّمَا ذَٰلِكُمُ الشَّيْطَانُ يُخَوِّفُ أَوْلِيَاءَهُ فَلَا تَخَافُوهُمْ وَخَافُونِ إِن كُنتُم مُّؤْمِنِينَ",roman:"Innamaa dhaalikumush-shaytaanu yukhawwifu awliyaa'ahoo falaa takhaafoohum wa khaafooni in kuntum mu'mineen",meaning:"That is only Satan who frightens his followers. So fear them not, and fear Me, if you are believers.",meaning:"Ye Ayah seedha kehti hai: Jo dar tujhe aa raha hai — woh Shaytan ki trick hai. Shaytan log ko darata hai taaki woh Allah se door ho jaayein. Sirf Allah ka dar rakho, baaki sab ka nahi. Agar tu Momin hai toh teri hifazat Allah karta hai — phir dar kaisa?"},
+    {name:"Hopelessness",emoji:"🌑",ref:"Surah Az-Zumar 39:53",arabic:"قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ",roman:"Qul yaa 'ibaadiyal-lazeena asrafoo 'alaa anfusihim laa taqnatoo mir-rahmatil-laah",meaning:"Say: O My servants who have transgressed against themselves, do not despair of Allah's mercy.",explanation:"Umeed kabhi mat chhodo — ye Allah ka direct command hai. Chahe sab kuch barbaad lag raha ho, Allah ki rehmat isse badi hai. Hopelessness mein khud ko akela samajhte ho — par Allah ne kabhi chhoda nahi. Ek bhi baar sachche dil se dua karo — Allah zaroor sunta hai."},
+    {name:"Lack of Motivation",emoji:"🔋",ref:"Surah An-Najm 53:39",arabic:"وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ",roman:"Wa al-laysa lil-insaani illaa maa sa'aa",meaning:"And that there is nothing for the human except what he has striven for.",explanation:"Yaar, ek simple rule hai: Jo mehnat karega, wahi paayega. Allah ne clearly bata diya — koi shortcut nahi, koi luck nahi. Teri koshish ka seedha result milega. Motivation isliye nahi aati kyunki hum result chaahte hain bina kaam kiye. Par ye Ayah kehti hai: Uth aur laga de — Allah ne waada kiya hai tera effort akarta nahi jaayega."}
+  ],
+  "❤️ Relationships":[
+    {name:"Heartbreak",emoji:"💔",ref:"Surah Ash-Sharh 94:5-6",arabic:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا",roman:"Fa-inna ma'al-'usri yusraa. Inna ma'al-'usri yusraa.",meaning:"Indeed, with hardship comes ease. Indeed, with hardship comes ease.",explanation:"Dil toot gaya? Allah kehta hai: Har mushkil ke SAATH aasaani bhi aati hai. Dono saath chalta hai. Ye dard bhi guzar jaayega, aur Allah ke plan mein jo hai woh teri soch se behtar hai. Toot ne ke baad hi naya raasta khulta hai."},
+    {name:"Breakup Pain",emoji:"🥀",ref:"Surah At-Talaq 65:2-3",arabic:"وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۞ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ",roman:"Wa may-yattaqil-laaha yaj'al-lahoo makhrajaa. Wa yarzuqhu min haythu laa yahtasib.",meaning:"Whoever fears Allah, He will make a way out for him, and will provide for him from where he does not expect.",explanation:"Taqwa rakh — yahi solution hai. Allah kehta hai: Agar tu Mujhse darta hai (respect karta hai), toh Main tere liye aisa raasta nikaalunga jo tune socha bhi nahi. Aur rizq (relationships, khushi) wahaan se milegi jahan tune soch bhi nahi rakkha tha. Better hai aage aayega — bas Allah par chhod."},
+    {name:"One-sided Love",emoji:"💧",ref:"Surah Al-Baqarah 2:216",arabic:"وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ",roman:"Wa 'asaaa an takrahoo shay'an wa huwa khayrul-lakum",meaning:"Perhaps you dislike something while it is good for you.",explanation:"Wo nahi mila jisko tu chahta tha — par shayad yahi TERE liye better tha. Allah ka plan tere plan se bada hai. Jo teri aankhon ko pasand aaya, zaroori nahi tha ki woh tere liye theek hota. Allah tujhse zyada jaanta hai ki tere liye kya acha hai. Umeed rakh — jo tere liye hai, woh mil ke rahega."},
+    {name:"Trust Issues",emoji:"🔒",ref:"Surah Aal-e-Imran 3:159",arabic:"فَتَوَكَّلْ عَلَى اللَّهِ ۚ إِنَّ اللَّهَ يُحِبُّ الْمُتَوَكِّلِينَ",roman:"Fatawakkal 'alal-laah; innal-laaha yuhibbul-mutawakkileen",meaning:"Then put your trust in Allah. Indeed, Allah loves those who put their trust in Him.",explanation:"Logon ne dhoka diya — toh banda Allah par trust karta hai. Allah kehta hai: Jo Mujh par bharosa rakhta hai — Main use PYAAR karta hoon. Insaan ko 100% trust mat do — woh galti karta hai. Par Allah kabhi dhoka nahi deta. Trust shift karo — logon se Allah ki taraf."},
+    {name:"Toxic Relationship",emoji:"⚠️",ref:"Surah Al-Furqan 25:28",arabic:"يَا وَيْلَتَىٰ لَيْتَنِي لَمْ أَتَّخِذْ فُلَانًا خَلِيلًا",roman:"Yaa waylataaa laytanee lam attakhidh fulaanan khaleelaa",meaning:"Oh woe to me! I wish I had not taken so-and-so as a close friend.",explanation:"Ye Ayah ek future regret dikhata hai — jab log pachtaayenge buri sangat ki wajah se. Matlab abhi jaago. Toxic insaan tujhe Allah se door kar raha hai, tujhe neeche gira raha hai — chhod do. Koi relationship worth nahi hai agar woh tujhe duniya aur aakhirat mein nuksan pahuncha rahi ho."},
+    {name:"Family Problems",emoji:"🏠",ref:"Surah An-Nisa 4:19",arabic:"وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ",roman:"Wa 'aashiroohunna bil-ma'roof",meaning:"And live with them in kindness.",explanation:"Ghar mein tension hai? Allah ka solution simple hai: Ek doosre ke saath achhe se raho — 'Ma'roof' matlab recognizable goodness. Family problems mein seedha pehla kadam hai — khud achha behav karo. Tum judge mat bano, pehle apna apna khyal rakho. Achhai se rehna — yahi Allah ka command hai family ke liye."},
+    {name:"Friendship Problems",emoji:"🤝",ref:"Surah Az-Zukhruf 43:67",arabic:"الْأَخِلَّاءُ يَوْمَئِذٍ بَعْضُهُمْ لِبَعْضٍ عَدُوٌّ إِلَّا الْمُتَّقِينَ",roman:"Al-akhillaaa'u yawma'idhin ba'duhum liba'din 'aduwwun illal-muttaqeen",meaning:"Close friends that Day will be enemies of each other, except for the righteous.",explanation:"Qiyamat ke din, ghalat doost dushman ban jayenge — sirf woh dost kaam aayenge jo Allah wale the. Ye Ayah kehti hai: Dost dhyaan se chuno. Agar koi dost tujhe bura kaam karaata hai, yaad rakh — woh Qiyamat mein tere kaam nahi aayega. Aisi dosti rakho jo duniya aur aakhirat mein sahi ho."},
+    {name:"Betrayal",emoji:"🗡️",ref:"Surah Al-Anfal 8:58",arabic:"إِنَّ اللَّهَ لَا يُحِبُّ الْخَائِنِينَ",roman:"Innal-laaha laa yuhibbul-khaa'ineen",meaning:"Indeed, Allah does not love the treacherous.",explanation:"Dhoka khaaya? Yaad rakh — Allah khud kehta hai: Woh khaain (betrayers) ko PASAND NAHI karta. Jo tune dhoka kiya, woh Allah ke saath jawab dega. Tera kaam hai sabr karna aur ek koi bhi action lena jo Allah ki madad se ho. Badla mat le — Allah khud hisaab karta hai."},
+    {name:"Jealousy",emoji:"😒",ref:"Surah An-Nisa 4:32",arabic:"وَلَا تَتَمَنَّوْا مَا فَضَّلَ اللَّهُ بِهِ بَعْضَكُمْ عَلَىٰ بَعْضٍ",roman:"Wa laa tatamannaw maa fadddalal-laahu bihee ba'dakum 'alaa ba'd",meaning:"And do not wish for what Allah has given some of you over others.",explanation:"Doosron ko dekhke jalana band karo — ye Allah ka seedha hukm hai. Allah ne jisko jo diya hai woh uske hisaab se diya hai. Teri apni kismat alag hai — kisi se compare mat karo. Apna rizq maango, kisi ki naimat par nazar mat rakho. Hasad sirf tujhe khaayi jaayegi, doosre ko koi nuqsaan nahi."}
+  ],
+  "🎓 Studies":[
+    {name:"Lack of Focus",emoji:"📚",ref:"Surah Al-Kahf 18:28",arabic:"وَاصْبِرْ نَفْسَكَ مَعَ الَّذِينَ يَدْعُونَ رَبَّهُم",roman:"Wasbir nafsaka ma'alladheena yad'oona rabbahum",meaning:"And keep yourself patient with those who call upon their Lord.",explanation:"Focus nahi aata? Ayah kehti hai: Khud ko rok — apne aap ko ussi jagah rakho jahan Allah ki yaad ho. Pehle apna mahaul theek karo — jahan tu baithta hai, jis cheez ke paas rehta hai — woh sab affect karta hai teri focus par. Allah ki taraf rukne wale logon ke saath raho."},
+    {name:"Procrastination",emoji:"⏳",ref:"Surah Al-Asr 103:1-3",arabic:"وَالْعَصْرِ ۞ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۞ إِلَّا الَّذِينَ آمَنُوا",roman:"Wal-'asr. Innal-insaana lafee khusr. Illal-ladheena aamanoo",meaning:"By time, indeed mankind is in loss — except those who believe and do righteous deeds.",explanation:"Allah ne waqt ki QASAM khaai — matlab waqt kitna important hai! Insan naturally nuksaan mein hai — kyunki woh waqt waste karta hai. Bas kuch cheezein bachati hain: imaan, achhe kaam, sach, sabr. Kal pe chhod dena — time ki barbaadi hai. Abhi shuru karo — aaj ka kaam kal pe mat dalo."},
+    {name:"Exam Stress",emoji:"📝",ref:"Surah Ash-Sharh 94:5-6",arabic:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۞ إِنَّ مَعَ الْعُسْرِ يُسْرًا",roman:"Fa-inna ma'al-'usri yusraa. Inna ma'al-'usri yusraa.",meaning:"Indeed, with hardship comes ease. Indeed, with hardship comes ease.",explanation:"Exam se pehle ghabrahat normal hai — par yaad rakhna: Ye mushkil AKELA nahi aati, aasaani bhi saath hai. Allah ne 2 baar repeat kiya — pakka waada hai. Padho, koshish karo, aur result Allah par chhodo. Mushkil ke baad hi rahat aati hai."},
+    {name:"Fear of Failure",emoji:"😟",ref:"Surah Al-Baqarah 2:286",arabic:"لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",roman:"Laa yukallifal-laahu nafsan illaa wus'ahaa",meaning:"Allah does not burden a soul beyond that it can bear.",explanation:"Allah ne tujhe wahi diya hai jo tu uthaa sakta hai — isse zyada nahi. Fail hone ka dar isliye aata hai kyunki hum sochte hain ki hum kaafi nahi — par Allah tujhe tujhse zyada jaanta hai. Jo tere zimme hai, tu kar sakta hai. Bas apni poori koshish lagao — result mein fail ka koi matlab nahi agar tune puri mehnat ki."},
+    {name:"Career Confusion",emoji:"🧭",ref:"Surah Al-Qasas 28:56",arabic:"إِنَّكَ لَا تَهْدِي مَنْ أَحْبَبْتَ وَلَٰكِنَّ اللَّهَ يَهْدِي مَن يَشَاءُ",roman:"Innaka laa tahdee man ahbabta wa laakinnal-laaha yahdee man yashaa",meaning:"Indeed, you cannot guide whom you love, but Allah guides whom He wills.",explanation:"Career ka rasta tujhe khud decide nahi karna — guidance sirf Allah deta hai. Istikhara karo, dua maango, aur jo raasta Allah dikhaye uspe chalo. Confusion mein Allah se maango hidayat — woh best guide hai. Insaan ki soch limited hai, Allah ka ilm unlimited."},
+    {name:"Distraction",emoji:"📱",ref:"Surah Ta-Ha 20:124",arabic:"وَمَنْ أَعْرَضَ عَن ذِكْرِي فَإِنَّ لَهُ مَعِيشَةً ضَنكًا",roman:"Wa man a'rada 'an dhikree fa-inna lahoo ma'eeshatan dankaa",meaning:"Whoever turns away from My remembrance will have a difficult life.",explanation:"Yaar, agar Allah ka dhyan chhoot jaaye — zindagi tang hone lagti hai. Distraction basically Allah se duri ka nateeja hai. Phone, entertainment, baaki sab — inme ghoom gaye toh dil chain nahi paata. Solution simple hai: Allah ka zikr wapas laao. Focus theek ho jaayegi."}
+  ],
+  "💰 Finance":[
+    {name:"Rizq Stress",emoji:"💸",ref:"Surah Hud 11:6",arabic:"وَمَا مِن دَابَّةٍ فِي الْأَرْضِ إِلَّا عَلَى اللَّهِ رِزْقُهَا",roman:"Wa maa min daaabbatin fil-ardi illaa 'alal-laahi rizquhaa",meaning:"There is no creature on earth but that its provision is upon Allah.",explanation:"Har zinda cheez ka rizq — Allah ki zimmedari hai! Yaar tu think karo — insects, birds, fish — sab khaa rahe hain, koi unhe deta hai? Allah. Phir teri zimmedari kyun nahi hogi? Rizq ki tension chhod, mehnat karo, Allah par bharosa rakho. Tera hissa zaroor aayega."},
+    {name:"Poverty",emoji:"😔",ref:"Surah Al-Isra 17:31",arabic:"وَلَا تَقْتُلُوا أَوْلَادَكُمْ خَشْيَةَ إِمْلَاقٍ ۖ نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ",roman:"Wa laa taqtulooo awlaadakum khashyata imlaaq; nahnu narzuquhum wa iyyaakum",meaning:"Do not kill your children fearing poverty — We provide for them and for you.",explanation:"Allah kehta hai: MAIN rizq deta hoon — tujhe bhi aur unhe bhi. Garebi ka dar natural hai par Allah iska guarantee deta hai. Halal koshish karo, sabr rakho, dua maango — Allah ka waada hai ki teri zaroorat poori hogi. Teri taqat se baahar ki chinta Allah le leta hai."},
+    {name:"Debt",emoji:"📉",ref:"Surah Al-Baqarah 2:280",arabic:"وَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ",roman:"Wa in kaana dhu 'usratin fanaziratun ilaa maysarah",meaning:"If the debtor is in hardship, then let there be postponement until a time of ease.",explanation:"Qarz ka bojh bhaari lagta hai — par Allah kehta hai: Mushkil mein wahaan tak ka intezaar hai jab tak aasaani aaye. Matlab: raaste nikalte hain, ek dum nahi ghambrate. Seedha koshish karo halal tarike se, apne zarooratmand logon ko bhi samjhao, aur Allah se madad maango."},
+    {name:"Joblessness",emoji:"🔍",ref:"Surah At-Talaq 65:2-3",arabic:"وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۞ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ",roman:"Wa may-yattaqil-laaha yaj'al-lahoo makhrajaa. Wa yarzuqhu min haythu laa yahtasib.",meaning:"Whoever fears Allah, He will make a way out for him and provide from where he does not expect.",explanation:"Naukri nahi hai? Allah ka promise: Jo taqwa rakhega, Allah uske liye aisa raasta nikaale ga jo banda soch bhi nahi sakta. Rizq aise jagah se aata hai jahan tune socha bhi nahi. Koshish band mat karo, Allah par bharosa rakho — woh unexpected se bhi de sakta hai."},
+    {name:"Financial Loss",emoji:"📊",ref:"Surah Al-Baqarah 2:155",arabic:"وَلَنَبْلُوَنَّكُم بِشَيْءٍ مِّنَ الْخَوْفِ وَالْجُوعِ وَنَقْصٍ مِّنَ الْأَمْوَالِ",roman:"Wa lanabluwannakum bishay'im minal-khawfi wal-joo'i wa naqsim minal-amwaal",meaning:"And We will surely test you with something of fear and hunger and a loss of wealth.",explanation:"Financial loss ek Imtehaan hai — Allah ne khud kaha. Matlab: ye nuksaan punishment nahi, PARIKSHA hai. Sabr karo — jo imtehaan mein uthta hai, woh award paata hai. Allah aware hai teri situation se. Ye bhi ek phase hai, permanent nahi."}
+  ],
+  "🌍 Social":[
+    {name:"Social Anxiety",emoji:"😶",ref:"Surah Yunus 10:62",arabic:"أَلَا إِنَّ أَوْلِيَاءَ اللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ",roman:"Alaaa inna awliyaa'al-laahi laa khawfun 'alayhim wa laa hum yahzanoon",meaning:"Unquestionably, the allies of Allah — there will be no fear concerning them, nor will they grieve.",explanation:"Allah ke dost ko koi dar nahi, koi gham nahi. Social anxiety mein aisa lagta hai sab judge kar rahe hain — par agar tu Allah ka wali ban jaaye (taqwa se), toh ek inner strength aati hai. Log ki nazar se zyada Allah ki nazar matter karti hai. Apne aap ko Allah se connect karo — fear kam ho jaayega."},
+    {name:"Fear of People",emoji:"👥",ref:"Surah Al-Ma'idah 5:44",arabic:"فَلَا تَخْشَوُا النَّاسَ وَاخْشَوْنِ",roman:"Falaa takhshawan-naasa wakhshawn",meaning:"So do not fear people, but fear Me.",explanation:"Seedha Allah ka hukm: Logo se mat daro, sirf Mujhse daro. Logon ki approval mat dhoondo itni zyada ki tum sahi kaam karne se ruk jao. Allah ki nazar mein sahi hona kaafi hai. Logon ki baatein hawa mein ghul jaayengi — Allah ka hukm hamesha rahega."},
+    {name:"Feeling Judged",emoji:"🎭",ref:"Surah Al-Hujurat 49:12",arabic:"وَلَا يَغْتَب بَّعْضُكُم بَعْضًا",roman:"Wa laa yaghtab ba'dukum ba'daa",meaning:"And do not backbite each other.",explanation:"Jo tujhe judge karta hai woh khud bhi Allah ke saamne jawabdeh hai. Ye Ayah seedha ghibat (backbiting) ko roka hai. Log tujhe judge kar rahe hain — toh woh apna gunah le rahe hain. Tu apni asli identity par focus kar, Allah ke saamne apna account sahi rakho — logon ka kya, unhe bhi jawab dena hai."},
+    {name:"Comparison",emoji:"⚖️",ref:"Surah An-Nisa 4:32",arabic:"وَلَا تَتَمَنَّوْا مَا فَضَّلَ اللَّهُ بِهِ بَعْضَكُمْ عَلَىٰ بَعْضٍ",roman:"Wa laa tatamannaw maa fadddalal-laahu bihee ba'dakum 'alaa ba'd",meaning:"And do not wish for what Allah has given some of you over others.",explanation:"Comparison karna band karo — ye seedha Allah ka hukm hai. Kisi ke paas zyada hai, kisi ke paas kam — yeh Allah ka plan hai. Tu apna hissa maang, kisi ki cheez par nazar mat rakh. Apni khushiyan doosron ke life se compare karna teri apni khushiyan barbaad kar deta hai."},
+    {name:"Bullying",emoji:"🛡️",ref:"Surah Al-Humazah 104:1",arabic:"وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ",roman:"Waylul likulli humazatil-lumazah",meaning:"Woe to every scorner and mocker.",explanation:"Jo tujhe bully karta hai, Allah ne uske liye 'Waylun' (destruction/woe) kaha hai — ye bahut strong word hai. Matlab Allah bully ko seriously leta hai. Tu akela nahi — Allah aware hai jo tere saath ho raha hai. Zulm sehna alag baat hai, par tu apni hifazat karo aur jaano ki Allah zalim ko chhodata nahi."}
+  ],
+  "🕌 Spiritual":[
+    {name:"Weak Imaan",emoji:"🌿",ref:"Surah Al-Anfal 8:2",arabic:"إِنَّمَا الْمُؤْمِنُونَ الَّذِينَ إِذَا ذُكِرَ اللَّهُ وَجِلَتْ قُلُوبُهُمْ",roman:"Innamal-mu'minoonal-ladheena idhaa dhukiral-laahu wajilat quloobuhum",meaning:"The believers are only those who, when Allah is mentioned, their hearts tremble.",explanation:"Imaan weak lagta hai? Check karo — jab Allah ka naam liya jaata hai, kya tera dil halta hai? Ye Ayah batati hai asli imaan ki pehchaan. Imaan fix karne ka tarika: Allah ka zikr zyada karo. Qur'an padho. Astaghfar karo. Imaan ek baar nahi banta — roz taaza karna padta hai."},
+    {name:"No Focus in Salah",emoji:"🤲",ref:"Surah Al-Mu'minun 23:1-2",arabic:"قَدْ أَفْلَحَ الْمُؤْمِنُونَ ۞ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ",roman:"Qad aflahal-mu'minoon. Alladheena hum fee salaatihim khaashi'oon.",meaning:"Certainly the believers have succeeded — those who are humble in their prayers.",explanation:"Kamiyabi unhi ki hai jo Namaz mein jhuke hue hain — khushu wale. Matlab Namaz mein dil ka haazir hona sabse zyada important hai. Focus laane ke liye: Seedhi jagah baitho, meanings samjho, duniya bhool jaao un 5 minute ke liye. Allah ke saamne khade ho — woh dekh raha hai, tune feel karna hai."},
+    {name:"Sinning Habit",emoji:"🔄",ref:"Surah Az-Zumar 39:53",arabic:"لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا",roman:"Laa taqnatoo mir-rahmatil-laah; innal-laaha yaghfirudh-dhunooba jamee'aa",meaning:"Do not despair of Allah's mercy. Indeed Allah forgives all sins.",explanation:"Bar bar ek hi gunah ho jaata hai? Mayoos mat ho. Allah kehta hai: SARE gunah maaf karta hoon — sirf maango. Tawba karo, sachchi niyyat se, phir chhorne ki koshish karo. Ek baar tawba fail ho gayi? Dobara karo. Allah ka darwaza band nahi hota — kabhi bhi aa ke maango. Woh Ghafoor ur Raheem hai."},
+    {name:"Far from Allah",emoji:"🌌",ref:"Surah Al-Baqarah 2:186",arabic:"فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ",roman:"Fa-innee qareeb; ujeebu da'watad-daa'i idhaa da'aan",meaning:"Indeed I am near. I respond to the call of the one who calls upon Me.",explanation:"Lagta hai Allah se door ho gaye? Nahin yaar — Allah ne kaha: MAIN QARIB HOON. Door tum hue ho, Allah nahi gaya. Ek kadam tum uthao Allah ki taraf — woh baanh faila ke milta hai. Dua karo, Qur'an kholo, Namaz padho — connection wapas aa jaayega. Allah kabhi nahi chhodta."},
+    {name:"Doubts",emoji:"❓",ref:"Surah An-Nas 114:1-3",arabic:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلَٰهِ النَّاسِ",roman:"Qul a'oodhu birabbin-naas. Malikin-naas. Ilaahin-naas.",meaning:"Say: I seek refuge with the Lord of mankind, the King of mankind, the God of mankind.",explanation:"Waswase aate hain? Shak aata hai? Seedha Allah ki panah maango — yahi Surah An-Nas batata hai. 'A'udhu birabbin-naas' padho — ye shaytan ke waswase ka antidote hai. Shaytan dil mein doubt daalta hai — Allah ki panah mein aana hi solution hai. Ye shak aaya aur gaya — tera imaan koi nahi chheen sakta agar tu Allah se pakda hua hai."},
+    {name:"Lack of Tawakkul",emoji:"🌊",ref:"Surah At-Talaq 65:3",arabic:"وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",roman:"Wa many-yatawakkal 'alal-laahi fahuwa hasbuh",meaning:"And whoever puts their trust in Allah, He will be sufficient for him.",explanation:"Tawakkul ka matlab hai: Tu apna kaam kar, phir result Allah par chhod de. Tawakkul laziness nahi — iska matlab hai koshish ke baad Allah par yakeen rakhna. Allah kaafi hai — isse zyada kya chahiye? Uska hona hi KAAFI hai teri zindagi ke liye."},
+    {name:"Lack of Sabr",emoji:"⏸️",ref:"Surah Al-Baqarah 2:153",arabic:"يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",roman:"Yaaa ayyuhal-ladheena aamanusta'eenoo bis-sabri was-salaat; innal-laaha ma'as-saabireen",meaning:"O believers, seek help through patience and prayer. Indeed Allah is with the patient.",explanation:"Sabr nahi hota? Allah ka formula diya hai: Sabr + Namaz. Dono milao — phir dekho. 'Allah SAATH hai sabr karne waalon ke' — ye guarantee hai. Sabr karna weakness nahi — bahut badi strength hai. Namaz padho, dil thanda hoga, sabr aayega."}
+  ]
+};
+
+const DAILY_AYAHS=[
+  {arabic:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",english:"Verily, in the remembrance of Allah do hearts find rest. (13:28)"},
+  {arabic:"وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",english:"Whoever puts their trust in Allah — He will be sufficient for him. (65:3)"},
+  {arabic:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",english:"Indeed, with hardship comes ease. (94:5)"},
+  {arabic:"لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ",english:"Do not despair of Allah's mercy. (39:53)"},
+  {arabic:"إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",english:"Indeed, Allah is with the patient. (2:153)"},
+  {arabic:"لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",english:"Allah does not burden a soul beyond that it can bear. (2:286)"},
+  {arabic:"فَلَا تَخْشَوُا النَّاسَ وَاخْشَوْنِ",english:"So fear not people, but fear Me. (5:44)"}
+];
+
+// ============================
+// CANVAS ANIMATION
+// ============================
+const canvas=document.getElementById('bgCanvas');
 const ctx=canvas.getContext('2d');
-let stars=[];
-function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;initStars();}
+let W,H,stars=[],particles=[];
+
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+
 function initStars(){
   stars=[];
-  const count=Math.floor((canvas.width*canvas.height)/4000);
-  for(let i=0;i<count;i++){
+  for(let i=0;i<120;i++){
     stars.push({
-      x:Math.random()*canvas.width,
-      y:Math.random()*canvas.height,
+      x:Math.random()*W,y:Math.random()*H,
       r:Math.random()*1.5+0.2,
-      a:Math.random(),
-      da:(Math.random()-0.5)*0.008,
-      speed:Math.random()*0.2+0.05,
-      dy:Math.random()-0.5
+      a:Math.random(),da:Math.random()*0.005+0.002,
+      speed:Math.random()*0.1
     });
   }
 }
-function drawStars(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+function initParticles(){
+  particles=[];
+  for(let i=0;i<25;i++){
+    particles.push({
+      x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,
+      r:Math.random()*2+1,
+      color:Math.random()>0.5?'rgba(212,175,55,':'rgba(0,196,122,',
+      a:Math.random()*0.4+0.1
+    });
+  }
+}
+
+let t=0;
+function drawFrame(){
+  ctx.clearRect(0,0,W,H);
+  // Gradient bg
+  const grad=ctx.createRadialGradient(W*0.5,H*0.3,0,W*0.5,H*0.5,W*0.8);
+  grad.addColorStop(0,'rgba(15,20,40,1)');
+  grad.addColorStop(0.5,'rgba(10,12,25,1)');
+  grad.addColorStop(1,'rgba(5,5,10,1)');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+
+  // Stars
   stars.forEach(s=>{
-    s.a+=s.da;
-    if(s.a<=0||s.a>=1)s.da*=-1;
-    ctx.beginPath();
-    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-    ctx.fillStyle=`rgba(201,168,76,${s.a*0.8})`;
-    ctx.fill();
-    s.y+=s.dy*s.speed;
-    if(s.y<0)s.y=canvas.height;
-    if(s.y>canvas.height)s.y=0;
+    s.a+=s.da;if(s.a>1||s.a<0)s.da*=-1;
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,240,200,${s.a})`;ctx.fill();
   });
-  requestAnimationFrame(drawStars);
-}
-window.addEventListener('resize',resize);
-resize();
-drawStars();
 
-/* ═══════════════════════════════
-   ENTRY PAGE
-═══════════════════════════════ */
-function enterSite(){
-  document.getElementById('entry-page').classList.add('hide');
-  const ms=document.getElementById('main-site');
-  ms.classList.add('show');
-  setTimeout(()=>ms.classList.add('visible'),50);
-}
-
-/* ═══════════════════════════════
-   DATA
-═══════════════════════════════ */
-const DATA={
-  "Depression":{ref:"Qur'an 39:53",arabic:"قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ",translit:"Qul yā ʿibādī alladhīna asrafū ʿalā anfusihim lā taqnaṭū min raḥmati Llāh, inna Llāha yaghfiru dh-dhunūba jamīʿan, innahu huwa l-Ghafūru r-Raḥīm.",english:"Say: O My servants who have transgressed against their own souls, do not despair of Allah's mercy. Indeed, Allah forgives all sins. Indeed, it is He who is the Forgiving, the Merciful.",simple:"Allah is telling you directly — do not lose hope, no matter what you have done. His mercy covers everything. You are never too far gone."},
-  "Anxiety":{ref:"Qur'an 65:3",arabic:"وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ ۚ قَدْ جَعَلَ اللَّهُ لِكُلِّ شَيْءٍ قَدْرًا",translit:"Wa man yatawakkal ʿalā Llāhi fa-huwa ḥasbuh, inna Llāha bālighu amrih, qad jaʿala Llāhu li-kulli shay'in qadrā.",english:"And whoever relies upon Allah — then He is sufficient for him. Indeed, Allah will accomplish His purpose. Allah has already set for everything a decreed extent.",simple:"When you trust Allah completely, He takes care of everything for you. He has already planned every outcome. Your worrying cannot change what He has already decided."},
-  "Overthinking":{ref:"Qur'an 13:28",arabic:"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",translit:"Alā bi-dhikri Llāhi taṭmaʾinnu l-qulūb.",english:"Verily, in the remembrance of Allah do hearts find rest.",simple:"Your mind keeps spinning because it is searching for peace. That peace is only found in remembering Allah. When you remember Him, your heart will finally calm down."},
-  "Stress":{ref:"Qur'an 94:5-6",arabic:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",translit:"Fa-inna maʿa l-ʿusri yusrā. Inna maʿa l-ʿusri yusrā.",english:"For indeed, with hardship will be ease. Indeed, with hardship will be ease.",simple:"Allah repeated it twice in one breath — with your difficulty, ease is already coming. Not after it. With it. Your relief is already on the way."},
-  "Loneliness":{ref:"Qur'an 2:186",arabic:"وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ",translit:"Wa idhā saʾalaka ʿibādī ʿannī fa-innī qarīb, ujību daʿwata d-dāʿī idhā daʿān.",english:"And when My servants ask you concerning Me — indeed I am near. I respond to the invocation of the supplicant when he calls upon Me.",simple:"You are never truly alone. Allah is closer to you than anyone else. The moment you call out to Him, He hears you. He is always there."},
-  "Sadness":{ref:"Qur'an 9:40",arabic:"لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا",translit:"Lā taḥzan, inna Llāha maʿanā.",english:"Do not grieve; indeed Allah is with us.",simple:"These are the words of the Prophet ﷺ in his hardest moment. Allah is with you in your sadness too. You are not forgotten."},
-  "Low Confidence":{ref:"Qur'an 3:139",arabic:"وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",translit:"Wa lā tahinu wa lā taḥzanū wa antumu l-aʿlawna in kuntum muʾminīn.",english:"So do not weaken and do not grieve, and you will be superior if you are true believers.",simple:"Do not give up on yourself. A believer has a dignity and honor that nothing can take away. If you hold on to your faith, you are already at the highest level."},
-  "Anger":{ref:"Qur'an 42:37",arabic:"وَالَّذِينَ يَجْتَنِبُونَ كَبَائِرَ الْإِثْمِ وَالْفَوَاحِشَ وَإِذَا مَا غَضِبُوا هُمْ يَغْفِرُونَ",translit:"Wa lladhīna yajtanibūna kabāʾira l-ithmi wa l-fawāḥisha wa idhā mā ghaḍibū hum yaghfirūn.",english:"And those who avoid the major sins and immoralities, and when they are angry, they forgive.",simple:"One of the signs of a true believer is that when anger comes, they choose forgiveness. Controlling anger is not weakness; it is one of the highest qualities in Islam."},
-  "Regret":{ref:"Qur'an 39:56",arabic:"أَن تَقُولَ نَفْسٌ يَا حَسْرَتَىٰ عَلَىٰ مَا فَرَّطتُ فِي جَنبِ اللَّهِ",translit:"An taqūla nafsun yā ḥasratā ʿalā mā farraṭtu fī janbi Llāh.",english:"Lest a soul should say: Alas, my grief that I fell short in my duty to Allah.",simple:"This ayah reminds us that the greatest regret will be on the Day of Judgment — not returning to Allah when we had the chance. Today you still have that chance. Return to Him now."},
-  "Fear":{ref:"Qur'an 3:175",arabic:"إِنَّمَا ذَٰلِكُمُ الشَّيْطَانُ يُخَوِّفُ أَوْلِيَاءَهُ فَلَا تَخَافُوهُمْ وَخَافُونِ إِن كُنتُم مُّؤْمِنِينَ",translit:"Innamā dhālikumu sh-shayṭānu yukhawwifu awliyāʾah fa-lā takhāfūhum wa khāfūni in kuntum muʾminīn.",english:"That is only Satan who frightens his allies. So fear them not, but fear Me, if you are true believers.",simple:"The fear gripping your heart is from Shaytan. When you place your fear in Allah alone, all other fears become small. Nothing can harm you without His permission."},
-  "Hopelessness":{ref:"Qur'an 39:53",arabic:"لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ",translit:"Lā taqnaṭū min raḥmati Llāh.",english:"Do not despair of Allah's mercy.",simple:"No matter how dark things feel, Allah's mercy is bigger than any darkness. This is not just comfort — it is a command from Allah: do not give up."},
-  "Lack of Motivation":{ref:"Qur'an 53:39",arabic:"وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ",translit:"Wa an laysa li-l-insāni illā mā saʿā.",english:"And that there is not for man except that for which he strives.",simple:"You only get the reward of what you put in. Allah has tied results to effort. When you work for His sake, every small step counts and nothing is wasted."},
-  "Heartbreak":{ref:"Qur'an 94:5-6",arabic:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",translit:"Fa-inna maʿa l-ʿusri yusrā. Inna maʿa l-ʿusri yusrā.",english:"For indeed, with hardship will be ease. Indeed, with hardship will be ease.",simple:"This pain in your heart is a hardship, and Allah promises that ease comes with it. Something better is being prepared for you by the One who knows your heart best."},
-  "Breakup Pain":{ref:"Qur'an 65:2",arabic:"وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا",translit:"Wa man yattaqi Llāha yajʿal lahu makhrajan.",english:"And whoever fears Allah — He will make for him a way out.",simple:"When you hold on to Allah during your most painful moments, He opens a door you could not see before. Taqwa creates a way out of every pain."},
-  "One-sided Love":{ref:"Qur'an 2:216",arabic:"وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ",translit:"Wa ʿasā an takrahū shayʾan wa huwa khayrun lakum.",english:"But perhaps you hate a thing and it is good for you.",simple:"What you are not getting right now may be the very thing that would have hurt you. Allah's refusal is sometimes His greatest protection. What He sends instead will be better."},
-  "Trust Issues":{ref:"Qur'an 3:159",arabic:"فَتَوَكَّلْ عَلَى اللَّهِ ۚ إِنَّ اللَّهَ يُحِبُّ الْمُتَوَكِّلِينَ",translit:"Fa-tawakkal ʿalā Llāh, inna Llāha yuḥibbu l-mutawakkilīn.",english:"And rely upon Allah. Indeed, Allah loves those who rely upon Him.",simple:"People will sometimes let you down, but Allah never does. Place your ultimate trust in Allah and you will find a peace that no person can give or take away."},
-  "Toxic Relationship":{ref:"Qur'an 25:28",arabic:"يَا وَيْلَتَىٰ لَيْتَنِي لَمْ أَتَّخِذْ فُلَانًا خَلِيلًا",translit:"Yā waylātā laytanī lam attakhidh fulānan khalīlā.",english:"Oh, woe to me! I wish I had not taken so-and-so as a friend.",simple:"This is the cry of a person on the Day of Judgment who chose the wrong companion. The people around you now are shaping who you will become. Choose those who bring you closer to Allah."},
-  "Family Problems":{ref:"Qur'an 4:19",arabic:"وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ",translit:"Wa ʿāshirūhunna bi-l-maʿrūf.",english:"And live with them in kindness.",simple:"Allah commands that family relationships must be built on kindness, even when it is difficult. Treat those around you with goodness, even when they make it hard."},
-  "Friendship Problems":{ref:"Qur'an 43:67",arabic:"الْأَخِلَّاءُ يَوْمَئِذٍ بَعْضُهُمْ لِبَعْضٍ عَدُوٌّ إِلَّا الْمُتَّقِينَ",translit:"Al-akhill āʾu yawmaʾidhin baʿḍuhum li-baʿḍin ʿaduwwun illā l-muttaqīn.",english:"Close friends, that Day, will be enemies to each other, except for the righteous.",simple:"Most friendships built without Allah will become painful. Only those built on faith and righteousness will remain as true bonds in this life and the next."},
-  "Betrayal":{ref:"Qur'an 8:58",arabic:"إِنَّ اللَّهَ لَا يُحِبُّ الْخَائِنِينَ",translit:"Inna Llāha lā yuḥibbu l-khāʾinīn.",english:"Indeed, Allah does not love traitors.",simple:"The one who betrayed you will answer to Allah. You do not need to carry revenge in your heart. Allah sees all betrayal and He is the ultimate judge."},
-  "Jealousy in Love":{ref:"Qur'an 4:32",arabic:"وَلَا تَتَمَنَّوْا مَا فَضَّلَ اللَّهُ بِهِ بَعْضَكُمْ عَلَىٰ بَعْضٍ",translit:"Wa lā tatamannaw mā faḍḍala Llāhu bihi baʿḍakum ʿalā baʿḍ.",english:"And do not wish for that by which Allah has made some of you exceed others.",simple:"What someone else has was given by Allah for them, not for you. Your portion is also being prepared. Ask Allah for your own blessings instead of longing for theirs."},
-  "Lack of Focus":{ref:"Qur'an 18:28",arabic:"وَلَا تُطِعْ مَنْ أَغْفَلْنَا قَلْبَهُ عَن ذِكْرِنَا وَاتَّبَعَ هَوَاهُ",translit:"Wa lā tuṭiʿ man aghfalnā qalbahu ʿan dhikrinā wa ttabaʿa hawāh.",english:"And do not obey one whose heart We have made heedless of Our remembrance and who follows his desire.",simple:"A heart that forgets Allah loses its ability to focus. When you reconnect with Allah's remembrance, your heart and mind find their center again."},
-  "Procrastination":{ref:"Qur'an 103:1-3",arabic:"وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ",translit:"Wa l-ʿaṣr. Inna l-insāna lafī khusr. Illā lladhīna āmanū wa ʿamilū ṣ-ṣāliḥāt.",english:"By time, indeed, mankind is in loss — except for those who have believed and done righteous deeds.",simple:"Allah swears by time itself to warn us that we are losing. Every moment you delay is a moment of that loss. The only escape is to believe and act — now, not later."},
-  "Exam Stress":{ref:"Qur'an 94:5-6",arabic:"فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا",translit:"Fa-inna maʿa l-ʿusri yusrā. Inna maʿa l-ʿusri yusrā.",english:"For indeed, with hardship will be ease. Indeed, with hardship will be ease.",simple:"This difficulty of studying and exams comes with ease built into it. Prepare with effort, then trust Allah for the outcome. He is sufficient."},
-  "Fear of Failure":{ref:"Qur'an 2:286",arabic:"لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",translit:"Lā yukallifu Llāhu nafsan illā wusʿahā.",english:"Allah does not burden a soul beyond that it can bear.",simple:"Allah knows exactly what you are capable of, and He will never put more on you than you can handle. If you are in this situation, it means He knows you can get through it."},
-  "Career Confusion":{ref:"Qur'an 28:56",arabic:"إِنَّكَ لَا تَهْدِي مَنْ أَحْبَبْتَ وَلَٰكِنَّ اللَّهَ يَهْدِي مَن يَشَاءُ",translit:"Innaka lā tahdī man aḥbabta wa lākinna Llāha yahdī man yashāʾ.",english:"Indeed, you do not guide whom you love, but Allah guides whom He wills.",simple:"Guidance in your path and direction in life comes from Allah, not from your own planning alone. Ask Him to guide you, and He will show you the way that is right for you."},
-  "No Goals":{ref:"Qur'an 53:39",arabic:"وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ",translit:"Wa an laysa li-l-insāni illā mā saʿā.",english:"And that there is not for man except that for which he strives.",simple:"You receive the fruit of your striving. Start with the intention of pleasing Allah, then take one step. Allah rewards every step taken for His sake."},
-  "Distraction":{ref:"Qur'an 20:124",arabic:"وَمَنْ أَعْرَضَ عَن ذِكْرِي فَإِنَّ لَهُ مَعِيشَةً ضَنكًا",translit:"Wa man aʿraḍa ʿan dhikrī fa-inna lahu maʿīshatan ḍankā.",english:"And whoever turns away from My remembrance — indeed, he will have a depressed life.",simple:"The constant distraction and emptiness in your daily life is tied to turning away from Allah's remembrance. When you reconnect with Him, life gains its meaning back."},
-  "Low Productivity":{ref:"Qur'an 53:39",arabic:"وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ",translit:"Wa an laysa li-l-insāni illā mā saʿā.",english:"And that there is not for man except that for which he strives.",simple:"What you produce comes from your effort and intention. Make your effort sincere and for Allah's sake, and He adds barakah — blessings — into your work."},
-  "Rizq Stress":{ref:"Qur'an 11:6",arabic:"وَمَا مِن دَابَّةٍ فِي الْأَرْضِ إِلَّا عَلَى اللَّهِ رِزْقُهَا",translit:"Wa mā min dābbatin fī l-arḍi illā ʿalā Llāhi rizquhā.",english:"And there is no creature on earth but that upon Allah is its provision.",simple:"Every creature on this earth — from the smallest ant to you — has its provision guaranteed by Allah. Your rizq is already written. Trust Him and it will reach you."},
-  "Poverty":{ref:"Qur'an 17:31",arabic:"وَلَا تَقْتُلُوا أَوْلَادَكُمْ خَشْيَةَ إِمْلَاقٍ ۖ نَّحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ",translit:"Wa lā taqtulū awlādakum khashyata imlāq, naḥnu narzuquhum wa iyyākum.",english:"And do not kill your children for fear of poverty. We provide for them and for you.",simple:"Allah provides for those who cannot even ask for themselves. He is already providing for you too. Fear of having nothing is whispered by Shaytan; Allah is the true Provider."},
-  "Debt":{ref:"Qur'an 2:280",arabic:"وَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ",translit:"Wa in kāna dhū ʿusratin fa-naẓiratun ilā maysarah.",english:"And if someone is in hardship, then let there be postponement until a time of ease.",simple:"Allah acknowledges financial hardship and commands patience and gentleness. Ease is coming. Make duʿā, be honest, and trust Allah's timing for your financial relief."},
-  "Joblessness":{ref:"Qur'an 65:2-3",arabic:"وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ",translit:"Wa man yattaqi Llāha yajʿal lahu makhrajan wa yarzuqhu min ḥaythu lā yaḥtasib.",english:"And whoever fears Allah — He will make for him a way out. And will provide for him from where he does not expect.",simple:"When you hold on to taqwa during your hardest time, Allah opens doors you never knew existed. Your provision will come from places you cannot imagine."},
-  "Financial Loss":{ref:"Qur'an 2:155",arabic:"وَلَنَبْلُوَنَّكُم بِشَيْءٍ مِّنَ الْخَوْفِ وَالْجُوعِ وَنَقْصٍ مِّنَ الْأَمْوَالِ",translit:"Wa la-nablu wannakum bi-shayʾin mina l-khawfi wa l-jūʿi wa naqṣin mina l-amwāl.",english:"And We will surely test you with something of fear and hunger and a loss of wealth.",simple:"Allah tells us openly: financial loss is a test. He knows you are going through it. Bearing it with patience is an act of worship that He will reward."},
-  "No Barakah":{ref:"Qur'an 7:96",arabic:"وَلَوْ أَنَّ أَهْلَ الْقُرَىٰ آمَنُوا وَاتَّقَوْا لَفَتَحْنَا عَلَيْهِم بَرَكَاتٍ مِّنَ السَّمَاءِ وَالْأَرْضِ",translit:"Wa law anna ahla l-qurā āmanū wa ttaqaw la-fataḥnā ʿalayhim barakātin mina s-samāʾi wa l-arḍ.",english:"And if only the people of the cities had believed and feared Allah, We would have opened upon them blessings from the heaven and the earth.",simple:"Barakah — blessing — is directly tied to iman and taqwa. If something feels lacking or nothing is growing, returning to Allah is the source of all abundance."},
-  "Social Anxiety":{ref:"Qur'an 10:62",arabic:"أَلَا إِنَّ أَوْلِيَاءَ اللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ",translit:"Alā inna awliyāʾa Llāhi lā khawfun ʿalayhim wa lā hum yaḥzanūn.",english:"Unquestionably, [for] the allies of Allah there will be no fear concerning them, nor will they grieve.",simple:"Those who are close to Allah carry no fear of people or situations. The closer you get to Allah, the more peace replaces your anxiety around others."},
-  "Fear of People":{ref:"Qur'an 5:44",arabic:"فَلَا تَخْشَوُا النَّاسَ وَاخْشَوْنِ",translit:"Fa-lā takhshaw n-nāsa wa khshawn.",english:"So do not fear the people but fear Me.",simple:"When you fear what people think more than what Allah thinks, you lose your freedom. When you shift that fear to Allah alone, people's opinions stop having power over you."},
-  "Feeling Judged":{ref:"Qur'an 49:12",arabic:"يَا أَيُّهَا الَّذِينَ آمَنُوا اجْتَنِبُوا كَثِيرًا مِّنَ الظَّنِّ إِنَّ بَعْضَ الظَّنِّ إِثْمٌ",translit:"Yā ayyuhā lladhīna āmanū jtanibū kathīran mina ẓ-ẓanni inna baʿḍa ẓ-ẓanni ithm.",english:"O you who have believed, avoid much suspicion, for indeed, some suspicion is sin.",simple:"Allah commands people not to assume bad about others. The judgment you fear from others is often their own sin. Do not carry the weight of other people's assumptions."},
-  "Comparison":{ref:"Qur'an 4:32",arabic:"وَلَا تَتَمَنَّوْا مَا فَضَّلَ اللَّهُ بِهِ بَعْضَكُمْ عَلَىٰ بَعْضٍ",translit:"Wa lā tatamannaw mā faḍḍala Llāhu bihi baʿḍakum ʿalā baʿḍ.",english:"And do not wish for that by which Allah has made some of you exceed others.",simple:"Allah distributed gifts differently on purpose. What they have was given for them. Your own gifts are also coming. Ask Allah for your portion, not theirs."},
-    "Jealousy":{ref:"Qur'an 4:32",arabic:"وَلَا تَتَمَنَّوْا مَا فَضَّلَ اللَّهُ بِهِ بَعْضَكُمْ عَلَىٰ بَعْضٍ",translit:"Wa lā tatamannaw mā faḍḍala Llāhu bihi baʿḍakum ʿalā baʿḍ.",english:"And do not wish for that by which Allah has made some of you exceed others.",simple:"Wanting what others have eats your happiness. Instead, Allah directs us to ask Him for our own blessings. Be grateful for what you have, and ask Him for more."},
-  "Bullying":{ref:"Qur'an 104:1",arabic:"وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ",translit:"Waylun li-kulli humazatin lumazah.",english:"Woe to every scorner and mocker.",simple:"Allah directly warns and condemns those who mock, humiliate, or bully others. The one harming you is answerable to Allah. His punishment for oppressors is severe."},
-  "Isolation":{ref:"Qur'an 6:68",arabic:"وَإِذَا رَأَيْتَ الَّذِينَ يَخُوضُونَ فِي آيَاتِنَا فَأَعْرِضْ عَنْهُمْ حَتَّىٰ يَخُوضُوا فِي حَدِيثٍ غَيْرِهِ",translit:"Wa idhā raʾayta lladhīna yakhūḍūna fī āyātinā fa-aʿriḍ ʿanhum.",english:"When you see those who engage in disrespectful talk about Our revelations, turn away from them.",simple:"Sometimes distance from harmful environments is a command, not a weakness. Choosing who you sit with and what you are around is an act of protecting your faith."},
-  "Weak Imaan":{ref:"Qur'an 8:2",arabic:"إِنَّمَا الْمُؤْمِنُونَ الَّذِينَ إِذَا ذُكِرَ اللَّهُ وَجِلَتْ قُلُوبُهُمْ",translit:"Innamā l-muʾminūna lladhīna idhā dhukira Llāhu wajilat qulūbuhum.",english:"The believers are only those who, when Allah is mentioned, their hearts tremble with awe.",simple:"Imaan is felt in the heart when Allah is mentioned. If your imaan feels weak, begin by returning to His remembrance. Let your heart be moved by His name again."},
-  "No Focus in Salah":{ref:"Qur'an 23:1-2",arabic:"قَدْ أَفْلَحَ الْمُؤْمِنُونَ ۝ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ",translit:"Qad aflaḥa l-muʾminūn. Alladhīna hum fī ṣalātihim khāshiʿūn.",english:"Certainly will the believers have succeeded. They who are during their prayer humbly submissive.",simple:"The believers who truly succeed are described as being deeply present and humble in their salah. Khushūʿ — deep focus — is what makes salah the key to success."},
-  "Sinning Habit":{ref:"Qur'an 39:53",arabic:"لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا",translit:"Lā taqnaṭū min raḥmati Llāh, inna Llāha yaghfiru dh-dhunūba jamīʿan.",english:"Do not despair of Allah's mercy. Indeed, Allah forgives all sins.",simple:"The door of tawbah is open. No sin is too many or too big for Allah's forgiveness. The habit of sinning is broken one sincere return to Allah at a time."},
-  "Addiction to Sin":{ref:"Qur'an 12:53",arabic:"إِنَّ النَّفْسَ لَأَمَّارَةٌ بِالسُّوءِ إِلَّا مَا رَحِمَ رَبِّي",translit:"Inna n-nafsa la-ammāratun bi-s-sūʾi illā mā raḥima rabbī.",english:"Indeed, the soul is a persistent enjoiner of evil, except those upon whom my Lord has mercy.",simple:"Even the greatest prophets acknowledged that the soul pulls toward sin. The mercy of Allah is what rescues us from it. Ask for His mercy and keep returning to Him."},
-  "Feeling Far from Allah":{ref:"Qur'an 2:186",arabic:"فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ",translit:"Fa-innī qarīb, ujību daʿwata d-dāʿī idhā daʿān.",english:"Indeed I am near. I respond to the invocation of the supplicant when he calls upon Me.",simple:"The distance you feel is not from Allah's side. He is still near. The moment you turn back and call on Him, He answers. You are one duʿā away from feeling close again."},
-  "Doubts/Waswasa":{ref:"Qur'an 114:1-6",arabic:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ",translit:"Qul aʿūdhu bi-rabbi n-nās, maliki n-nās, ilāhi n-nās, min sharri l-waswāsi l-khannās.",english:"Say: I seek refuge in the Lord of mankind, the Sovereign of mankind, the God of mankind, from the evil of the retreating whisperer.",simple:"When doubts attack your mind, Allah gave us the direct cure in this surah. Seek refuge in Him from the whispering of Shaytan. These doubts are from outside you, not from your heart."},
-  "Lack of Tawakkul":{ref:"Qur'an 65:3",arabic:"وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",translit:"Wa man yatawakkal ʿalā Llāhi fa-huwa ḥasbuh.",english:"And whoever relies upon Allah — then He is sufficient for him.",simple:"Tawakkul is not doing nothing — it is doing your best and then fully trusting that Allah handles the rest. He is enough. He has always been enough."},
-  "Lack of Sabr":{ref:"Qur'an 2:153",arabic:"يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",translit:"Yā ayyuhā lladhīna āmanū staʿīnū bi-ṣ-ṣabri wa ṣ-ṣalāh, inna Llāha maʿa ṣ-ṣābirīn.",english:"O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.",simple:"When you have no strength left, Allah tells you where to find it: sabr and salah. In those two things, you find Allah's direct company. He is with those who are patient."},
-  "Mobile Addiction":{ref:"Qur'an 25:43",arabic:"أَرَأَيْتَ مَنِ اتَّخَذَ إِلَٰهَهُ هَوَاهُ",translit:"Ara-ayta mani ttakhadha ilāhahu hawāh.",english:"Have you seen the one who takes as his god his own desire?",simple:"When a screen controls your time, attention, and mood, it becomes what your heart revolves around. Allah asks us to reflect on what we have truly given control of our heart to."},
-  "Social Media Addiction":{ref:"Qur'an 18:28",arabic:"وَلَا تُطِعْ مَنْ أَغْفَلْنَا قَلْبَهُ عَن ذِكْرِنَا وَاتَّبَعَ هَوَاهُ",translit:"Wa lā tuṭiʿ man aghfalnā qalbahu ʿan dhikrinā wa ttabaʿa hawāh.",english:"And do not follow one whose heart We have made heedless of Our remembrance and who follows his desire.",simple:"Endless scrolling makes the heart forget Allah. This ayah warns against following anything — including content — that pulls the heart away from His remembrance."},
-  "Gaming Addiction":{ref:"Qur'an 57:20",arabic:"اعْلَمُوا أَنَّمَا الْحَيَاةُ الدُّنْيَا لَعِبٌ وَلَهْوٌ",translit:"Iʿlamū annamā l-ḥayātu d-dunyā laʿibun wa lahw.",english:"Know that the life of this world is but amusement and diversion.",simple:"Allah describes this life itself as play and distraction. When we spend it in play within play, we lose what is real. This life is short and the afterlife is what truly counts."},
-  "Laziness":{ref:"Qur'an 4:142",arabic:"وَإِذَا قَامُوا إِلَى الصَّلَاةِ قَامُوا كُسَالَىٰ",translit:"Wa idhā qāmū ilā ṣ-ṣalāti qāmū kusālā.",english:"And when they stand for prayer, they stand lazily.",simple:"Allah describes the hypocrites as those who perform worship lazily, only to be seen. True laziness in worship is a warning sign. Let sincerity be what drives you to rise and act."},
-  "Sleep Problems":{ref:"Qur'an 78:9-11",arabic:"وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا ۝ وَجَعَلْنَا اللَّيْلَ لِبَاسًا ۝ وَجَعَلْنَا النَّهَارَ مَعَاشًا",translit:"Wa jaʿalnā nawmakum subātā, wa jaʿalnā l-layla libāsā, wa jaʿalnā n-nahāra maʿāshā.",english:"And We made your sleep for rest. And We made the night as clothing. And We made the day for livelihood.",simple:"Allah designed sleep as a mercy and a gift. Night is for rest and covering, day is for living. When this balance is broken, life loses its rhythm. Reconnect with this divine design."},
-  "Overeating":{ref:"Qur'an 7:31",arabic:"وَكُلُوا وَاشْرَبُوا وَلَا تُسْرِفُوا ۚ إِنَّهُ لَا يُحِبُّ الْمُسْرِفِينَ",translit:"Wa kulū wa shrabū wa lā tusrifū, innahu lā yuḥibbu l-musrifīn.",english:"And eat and drink, but be not excessive. Indeed, He does not like those who commit excess.",simple:"Allah permits all good food and drink, but draws a clear boundary at excess. Moderation in eating is an act of worship and a sign of gratitude for His blessings."},
-  "No Discipline":{ref:"Qur'an 91:9-10",arabic:"قَدْ أَفْلَحَ مَن زَكَّاهَا ۝ وَقَدْ خَابَ مَن دَسَّاهَا",translit:"Qad aflaḥa man zakkāhā. Wa qad khāba man dassāhā.",english:"He has succeeded who purifies it, and he has failed who instills it with corruption.",simple:"Your soul can either be purified and grown, or corrupted and suppressed. Discipline is the process of purifying the soul. The one who does this succeeds; the one who neglects it loses."}
-};
-
-const CATEGORIES={
-  mental:["Depression","Anxiety","Overthinking","Stress","Loneliness","Sadness","Low Confidence","Anger","Regret","Fear","Hopelessness","Lack of Motivation"],
-  heart:["Heartbreak","Breakup Pain","One-sided Love","Trust Issues","Toxic Relationship","Family Problems","Friendship Problems","Betrayal","Jealousy in Love"],
-  study:["Lack of Focus","Procrastination","Exam Stress","Fear of Failure","Career Confusion","No Goals","Distraction","Low Productivity"],
-  finance:["Rizq Stress","Poverty","Debt","Joblessness","Financial Loss","No Barakah"],
-  social:["Social Anxiety","Fear of People","Feeling Judged","Comparison","Jealousy","Bullying","Isolation"],
-  spiritual:["Weak Imaan","No Focus in Salah","Sinning Habit","Addiction to Sin","Feeling Far from Allah","Doubts/Waswasa","Lack of Tawakkul","Lack of Sabr"],
-  modern:["Mobile Addiction","Social Media Addiction","Gaming Addiction","Laziness","Sleep Problems","Overeating","No Discipline"]
-};
-
-/* BUILD GRIDS */
-Object.entries(CATEGORIES).forEach(([cat,items])=>{
-  const grid=document.getElementById('grid-'+cat);
-  items.forEach(name=>{
-    const d=DATA[name];
-    if(!d)return;
-    const card=document.createElement('div');
-    card.className='problem-card';
-    card.innerHTML=`<div class="problem-name">${name}</div><div class="problem-ref">${d.ref}</div>`;
-    card.onclick=()=>openModal(name);
-    grid.appendChild(card);
+  // Particles
+  particles.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.color+p.a+')';ctx.fill();
   });
-});
 
-/* MODAL */
-function openModal(name){
-  const d=DATA[name];
-  if(!d)return;
-  document.getElementById('m-title').textContent=name;
-  document.getElementById('m-ref').textContent=d.ref;
-  document.getElementById('m-arabic').textContent=d.arabic;
-  document.getElementById('m-translit').textContent=d.translit;
-  document.getElementById('m-english').textContent=d.english;
-  document.getElementById('m-simple').textContent=d.simple;
-  document.getElementById('modal').classList.add('open');
+  // Crescent moon glow
+  const mx=W*0.75,my=80;
+  const moonGlow=ctx.createRadialGradient(mx,my,0,mx,my,60);
+  moonGlow.addColorStop(0,'rgba(212,175,55,0.15)');
+  moonGlow.addColorStop(1,'rgba(212,175,55,0)');
+  ctx.fillStyle=moonGlow;ctx.beginPath();ctx.arc(mx,my,60,0,Math.PI*2);ctx.fill();
+
+  t+=0.01;
+  requestAnimationFrame(drawFrame);
+}
+
+window.addEventListener('resize',()=>{resize();initStars();initParticles()});
+resize();initStars();initParticles();drawFrame();
+
+// ============================
+// PAGES
+// ============================
+function enterMain(){
+  document.getElementById('entryPage').classList.remove('active');
+  document.getElementById('mainPage').classList.add('active');
+  buildMain();
+}
+
+function buildMain(){
+  // Daily ayah
+  const da=DAILY_AYAHS[Math.floor(Math.random()*DAILY_AYAHS.length)];
+  document.getElementById('dailyAyah').innerHTML=`
+    <div class="da-label">✦ Daily Ayah ✦</div>
+    <div class="da-arabic">${da.arabic}</div>
+    <div class="da-english">${da.english}</div>`;
+
+  // Categories
+  const cont=document.getElementById('categoriesContainer');
+  cont.innerHTML='';
+  Object.entries(DATA).forEach(([cat,probs],ci)=>{
+    const secEl=document.createElement('div');
+    const [icon,...words]=cat.split(' ');
+    secEl.innerHTML=`<div class="cat-title"><span class="cat-icon">${icon}</span>${words.join(' ')}</div>`;
+    const grid=document.createElement('div');grid.className='cards-grid';
+    probs.forEach((p,pi)=>{
+      const card=document.createElement('div');
+      card.className='prob-card';
+      card.style.animationDelay=(pi*0.07)+'s';
+      card.innerHTML=`<div class="card-emoji">${p.emoji}</div><div class="card-name">${p.name}</div><div class="card-ref">${p.ref}</div>`;
+      card.onclick=()=>openModal(p);
+      grid.appendChild(card);
+    });
+    secEl.appendChild(grid);
+    cont.appendChild(secEl);
+  });
+}
+
+// ============================
+// MODAL
+// ============================
+function openModal(p){
+  document.getElementById('mEmoji').textContent=p.emoji;
+  document.getElementById('mProblem').textContent=p.name;
+  document.getElementById('mRef').textContent=p.ref;
+  document.getElementById('mArabic').textContent=p.arabic;
+  document.getElementById('mRoman').textContent=p.roman;
+  document.getElementById('mMeaning').textContent=p.meaning;
+  document.getElementById('mExplanation').textContent=p.explanation;
+  const overlay=document.getElementById('modalOverlay');
+  overlay.classList.add('open');
   document.body.style.overflow='hidden';
 }
-function closeModal(){
-  document.getElementById('modal').classList.remove('open');
+function closeModal(e){
+  if(e.target===document.getElementById('modalOverlay'))closeModalBtn();
+}
+function closeModalBtn(){
+  document.getElementById('modalOverlay').classList.remove('open');
   document.body.style.overflow='';
 }
-function closeModalOutside(e){if(e.target===document.getElementById('modal'))closeModal();}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 
-/* DAILY AYAH */
-const DAILY_AYAHS=[
-  {arabic:"إِنَّ مَعَ الْعُسْرِ يُسْرًا",meaning:"Indeed, with hardship will be ease.",ref:"Qur'an 94:6"},
-  {arabic:"اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ",meaning:"Allah is the light of the heavens and the earth.",ref:"Qur'an 24:35"},
-  {arabic:"وَإِن تَعُدُّوا نِعْمَتَ اللَّهِ لَا تُحْصُوهَا",meaning:"And if you should count the favors of Allah, you could not enumerate them.",ref:"Qur'an 14:34"},
-  {arabic:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",meaning:"Allah is sufficient for us, and He is the best Disposer of affairs.",ref:"Qur'an 3:173"},
-  {arabic:"رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",meaning:"My Lord, I am in need of whatever good You would send down to me.",ref:"Qur'an 28:24"},
-  {arabic:"وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ",meaning:"And He is with you wherever you are.",ref:"Qur'an 57:4"},
-  {arabic:"رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا",meaning:"Our Lord, do not impose blame upon us if we have forgotten or erred.",ref:"Qur'an 2:286"}
-];
-const today=DAILY_AYAHS[new Date().getDay()%DAILY_AYAHS.length];
-document.getElementById('daily-arabic').textContent=today.arabic;
-document.getElementById('daily-meaning').textContent=today.meaning;
-document.getElementById('daily-ref').textContent=today.ref;
-
-/* TASBIH */
-let count=0;
-const TASBIHS=["سُبْحَانَ اللَّهِ","الْحَمْدُ لِلَّهِ","اللَّهُ أَكْبَرُ","لَا إِلَٰهَ إِلَّا اللَّهُ"];
-function tasbihClick(){
-  count++;
-  const num=document.getElementById('tasbih-num');
-  num.textContent=count;
-  num.classList.add('bump');
-  setTimeout(()=>num.classList.remove('bump'),150);
-  document.getElementById('tasbih-word').textContent=TASBIHS[(count-1)%TASBIHS.length];
-}
-function resetTasbih(){count=0;document.getElementById('tasbih-num').textContent='0';document.getElementById('tasbih-word').textContent='سُبْحَانَ اللَّهِ';}
-
-/* BACK TO TOP */
+// ============================
+// BACK TO TOP
+// ============================
 window.addEventListener('scroll',()=>{
-  const btn=document.getElementById('back-top');
-  btn.classList.toggle('visible',window.scrollY>400);
+  const btn=document.getElementById('backTop');
+  window.scrollY>300?btn.classList.add('show'):btn.classList.remove('show');
+});
+
+// Swipe down modal close
+let touchStart=0;
+document.getElementById('modalBox').addEventListener('touchstart',e=>{touchStart=e.touches[0].clientY});
+document.getElementById('modalBox').addEventListener('touchend',e=>{
+  if(e.changedTouches[0].clientY-touchStart>80)closeModalBtn();
 });
 </script>
 </body>
